@@ -44,3 +44,8 @@ export function videoThumbnail(raw: string | null | undefined): string | null {
   const id = embed?.match(/youtube-nocookie\.com\/embed\/([\w-]+)/)?.[1];
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
 }
+
+/** YouTube Shorts are vertical (9:16); the article page sizes the player for them. */
+export function isVerticalVideo(raw: string | null | undefined): boolean {
+  return /youtube\.com\/shorts\//i.test(raw ?? '');
+}

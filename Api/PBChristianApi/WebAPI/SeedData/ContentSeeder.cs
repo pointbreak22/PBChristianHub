@@ -5,7 +5,8 @@ using Microsoft.EntityFrameworkCore;
 namespace WebAPI.SeedData;
 
 /// <summary>
-/// Starter categories and one welcome article, inserted only into an empty database so the
+/// Starter categories and articles (a welcome article and the first real one, based on the
+/// author's video "Что такое Библия"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -101,7 +102,63 @@ public static class ContentSeeder
             PublishedAt = now,
         });
 
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = studies.Id,
+            Slug = "what-is-the-bible",
+            TitleRu = "Что такое Библия",
+            TitleEn = "What is the Bible",
+            SummaryRu = "Почему Библия — самая недооценённая книга: исторический документ, книга будущего, книга жизни и Слово Божие.",
+            SummaryEn = "Why the Bible is the most underrated book: a historical document, a book of the future, a book of life and the Word of God.",
+            BodyRu = """
+                Библия — самая недооценённая книга. Она одновременно и **книга будущего**, и **исторический документ**, а её замысел, по словам самого Писания, принадлежит Богу.
+
+                ## Как писалась Библия
+
+                Библия создавалась на протяжении примерно **1500 лет** — начиная с Моисея и заканчивая учениками Иисуса Христа, которые видели Его дела и были их свидетелями. Каждое событие, описанное в Библии, охватывает реальность, а каждое слово исполняется с большой точностью.
+
+                ## Библия и наука
+
+                Библия всегда была впереди науки и стала одним из двигателей научного прогресса. В ней показаны устройство и происхождение Вселенной, а археологические находки последних лет подтверждают написанное в ней.
+
+                ## Книга жизни
+
+                Библия — это ещё и книга жизни. В ней показаны нормы морали, и она учит тому, что является добром, а что — злом. Изначальный автор этих норм — Бог.
+
+                ## Слово Божие
+
+                Библия описывает Бога как Автора и Творца всего мироздания. В ней буквально и с точностью записано Слово Божие, и каждое её слово — истина. Библия не нуждается в оправдании: она говорит сама за себя.
+                """,
+            BodyEn = """
+                The Bible is the most underrated book there is. It is at once a **book of the future** and a **historical document**, and, as Scripture itself says, its design comes from God.
+
+                ## How the Bible was written
+
+                The Bible was written over roughly **1,500 years** — from Moses to the disciples of Jesus Christ, who saw His works and were their witnesses. Every event it describes is grounded in reality, and every word is fulfilled with great precision.
+
+                ## The Bible and science
+
+                The Bible has always been ahead of science and has been one of the engines of scientific progress. It shows how the universe is structured and where it came from, and recent archaeological finds confirm what is written in it.
+
+                ## A book of life
+
+                The Bible is also a book of life. It sets out moral standards and teaches what is good and what is evil. The original author of those standards is God.
+
+                ## The Word of God
+
+                The Bible describes God as the Author and Creator of all that exists. It records the Word of God literally and precisely, and every word of it is truth. The Bible needs no defence: it speaks for itself.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16).
+            VideoUrl = "https://youtube.com/shorts/oiwzjAas6ak",
+            Tags = ["библия", "bible"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
         await db.SaveChangesAsync();
-        logger.LogInformation("Seeded {Count} starter categories and a welcome article.", categories.Length);
+        logger.LogInformation("Seeded {Count} starter categories and starter articles.", categories.Length);
     }
 }

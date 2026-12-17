@@ -22,7 +22,7 @@
 
       @if (videoEmbed(); as embed) {
         <section class="mt-6" [attr.aria-label]="t().article.video">
-          <div class="aspect-video overflow-hidden rounded-2xl border border-border bg-surface">
+          <div class="overflow-hidden rounded-2xl border border-border bg-surface" [class]="verticalVideo() ? 'aspect-[9/16] max-w-xs' : 'aspect-video'">
             <iframe
               [src]="embed"
               [title]="title()"

@@ -14,7 +14,7 @@ import { ArticleDetails, ArticleLink } from '../../interfaces/content';
 import { localizePath } from '../../shared/locale-path';
 import { hasTranslation, pick } from '../../shared/localized';
 import { plainText, renderMarkdown } from '../../shared/markdown';
-import { toEmbedUrl, videoThumbnail } from '../../shared/video-embed';
+import { isVerticalVideo, toEmbedUrl, videoThumbnail } from '../../shared/video-embed';
 import { ContentService } from '../../services/content.service';
 import { LocaleStore } from '../../stores/locale.store';
 
@@ -60,6 +60,7 @@ export class ArticlePage {
     // Only URLs built by toEmbedUrl from whitelisted hosts reach the iframe.
     return embed ? this.sanitizer.bypassSecurityTrustResourceUrl(embed) : null;
   });
+  protected readonly verticalVideo = computed(() => isVerticalVideo(this.article()?.videoUrl));
   protected readonly crumbs = computed<BreadcrumbItem[]>(() => {
     const a = this.article();
     if (!a) return [];

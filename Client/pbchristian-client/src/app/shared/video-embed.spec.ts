@@ -3,6 +3,7 @@ import { toEmbedUrl } from './video-embed';
 describe('toEmbedUrl', () => {
   it('handles YouTube links', () => {
     expect(toEmbedUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42')).toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?start=42');
+    expect(toEmbedUrl('https://youtube.com/shorts/oiwzjAas6ak?si=x')).toBe('https://www.youtube-nocookie.com/embed/oiwzjAas6ak');
     expect(toEmbedUrl('https://youtu.be/dQw4w9WgXcQ')).toBe('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
   });
 
