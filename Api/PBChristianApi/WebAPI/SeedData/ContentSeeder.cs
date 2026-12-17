@@ -709,7 +709,9 @@ public static class ContentSeeder
 
                 **View — Слово**, через которое всё сотворено: «В начале было Слово… Всё через Него начало быть» (Ин. 1:1–3). Это Слово было создано Богом — Писание называет Его «первенцем всякой твари» (Кол. 1:15), — и оно же «стало плотью» (Ин. 1:14). Его назвали Сыном.
 
-                По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику». Если говорить языком программиста, Слово — это что-то вроде языка программирования, через который описано и создано всё остальное. Сюда же относятся и другие Его именования: Сын Человеческий, Учитель, Агнец, Пророк, Мессия.
+                По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику». Если говорить языком программиста, Слово — это что-то вроде языка программирования, через который описано и создано всё остальное.
+
+                Сюда же относятся и другие Его именования: Сын Человеческий, Учитель, Агнец, Пророк, Мессия.
 
                 И это не все возможные отображения. Бог являл Себя:
 
@@ -790,7 +792,9 @@ public static class ContentSeeder
 
                 **View — the Word**, through whom all things were made: "In the beginning was the Word… All things were made through Him" (John 1:1–3). This Word was brought forth by God — Scripture calls Him "the firstborn over all creation" (Colossians 1:15) — and He "became flesh" (John 1:14). He was called the Son.
 
-                In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic". In a programmer's terms, the Word is something like the programming language through which everything else was described and created. His other titles belong here too: Son of Man, Teacher, Lamb, Prophet, Messiah.
+                In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic". In a programmer's terms, the Word is something like the programming language through which everything else was described and created.
+
+                His other titles belong here too: Son of Man, Teacher, Lamb, Prophet, Messiah.
 
                 And these are not all the possible displays. God revealed Himself:
 
