@@ -965,6 +965,12 @@ public static class ContentSeeder
 
                 Туда попадают нечистые духи (Мф. 25:41) и души людей, не записанные в книге жизни, то есть люди, у которых нет Божьей природы.
 
+                ## Мёртвые при жизни
+
+                Есть и ещё одно упоминание смерти. Павел пишет живым людям: «и вас, мёртвых по преступлениям и грехам вашим» (Еф. 2:1). Он обращается явно не к умершим телам, а к тем, кто ходит, говорит и читает его письмо. Значит, человек может быть мёртв ещё при жизни — когда в нём нет настоящей жизни и его дела не ведут к жизни. Похожие слова есть и в Откровении: «ты носишь имя, будто жив, но ты мёртв» (Откр. 3:1).
+
+                И тут же Павел говорит, что из этого состояния есть выход: Бог «нас, мёртвых по преступлениям, оживотворил со Христом» (Еф. 2:5).
+
                 ## Кто наследует жизнь
 
                 Люди, у которых есть Божья природа, наследуют Царство Небесное (Мф. 25:34), новые совершенные тела и вечную жизнь: «сеется в тлении, восстаёт в нетлении… сеется тело душевное, восстаёт тело духовное» (1 Кор. 15:42–44). Апостол Пётр пишет, что через обетования мы можем стать «причастниками Божеского естества» (2 Пет. 1:4).
@@ -999,6 +1005,12 @@ public static class ContentSeeder
                 The second death is **the lake of fire**: "Death and Hades were cast into the lake of fire. This is the second death. And anyone not found written in the Book of Life was cast into the lake of fire" (Revelation 20:14–15).
 
                 Unclean spirits go there (Matthew 25:41), and so do the souls of people not written in the Book of Life — that is, people who do not have God's nature.
+
+                ## Dead while alive
+
+                There is one more mention of death. Paul writes to living people: "And you He made alive, who were dead in trespasses and sins" (Ephesians 2:1). He is clearly not addressing dead bodies but people who walk, talk and read his letter. So a person can be dead while still alive — when there is no real life in them and their deeds do not lead to life. Revelation has similar words: "you have a name that you are alive, but you are dead" (Revelation 3:1).
+
+                And Paul immediately shows the way out of this state: God "made us alive together with Christ, even when we were dead in trespasses" (Ephesians 2:5).
 
                 ## Who inherits life
 
