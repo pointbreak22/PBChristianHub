@@ -6,7 +6,7 @@ namespace WebAPI.SeedData;
 
 /// <summary>
 /// Starter categories and articles (a welcome article and the first real ones, based on the
-/// author's videos "Что такое Библия", "Какая церковь правильная" and "Как появилась нефть"), inserted only into an empty database so the
+/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть" and "Шум Перлина"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -280,6 +280,74 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Как появилась нефть".
             VideoUrl = "https://youtube.com/shorts/dX1JZkc7epQ",
             Tags = ["нефть", "потоп", "oil", "flood"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "perlin-noise-and-the-origin-of-the-universe",
+            TitleRu = "Шум Перлина и происхождение Вселенной",
+            TitleEn = "Perlin noise and the origin of the universe",
+            SummaryRu = "Алгоритм, который строит рельеф, звёзды и галактики «случайно», но по одному ключу всегда одинаково. Что он говорит об Авторе мироздания.",
+            SummaryEn = "An algorithm that builds terrain, stars and galaxies \"at random\", yet always the same way from one key. What it says about the Author of creation.",
+            BodyRu = """
+                **Шум Перлина** — компьютерный алгоритм, который автоматически создаёт объекты или текстуры, расположенные псевдослучайно. Так можно получить рельеф Земли, залежи химических элементов под землёй, расположение молекул, звёзд и галактик относительно друг друга — и в 2D, и в 3D. Каждому созданному объекту можно задать ещё и собственный вектор движения.
+
+                ## Главная особенность: один и тот же результат
+
+                У алгоритма есть важное свойство: в определённом месте он всегда создаёт **один и тот же объект**, независимо от того, с какой точки начал работу. А таких точек в пространстве может быть бесконечное множество — мир можно «достраивать» в любом направлении, и он всегда будет одинаковым.
+
+                ## Ключ
+
+                Для этого в алгоритм изначально должен быть заложен **ключ** (в программировании его называют *seed*). Это может быть слово или любой другой набор символов. По одному и тому же ключу алгоритм каждый раз создаёт одну и ту же картину:
+
+                ```
+                noise(ключ, x, y)  →  всегда одно и то же значение для этой точки
+                ```
+
+                Поменяйте ключ — и получится совсем другой мир, но тоже неизменный.
+
+                ## Кто проектирует отображение
+
+                Само отображение напрямую зависит от того, кто его проектирует и какие элементы он закладывает в алгоритм. Случайность здесь только кажущаяся: за ней стоят замысел, правила и ключ, выбранные автором.
+
+                ## Автор
+
+                Если даже псевдослучайный мир в компьютере требует автора, правил и ключа, то тем более — настоящая Вселенная с её рельефом, элементами, звёздами и галактиками. Изначальный автор этого «алгоритма» — Бог, Которым всё сотворено: «Всё через Него начало быть, и без Него ничто не начало быть, что начало быть» (Ин. 1:3).
+                """,
+            BodyEn = """
+                **Perlin noise** is a computer algorithm that automatically generates objects or textures arranged in a pseudo-random way. It can produce the Earth's terrain, deposits of chemical elements underground, and the arrangement of molecules, stars and galaxies relative to each other — in both 2D and 3D. Each generated object can also be given its own motion vector.
+
+                ## The key property: the same result every time
+
+                The algorithm has an important property: at a given location it always produces **the same object**, no matter where it started working. And there can be an infinite number of such points in space — the world can be "extended" in any direction, and it will always be the same.
+
+                ## The key
+
+                For this to work, a **key** (programmers call it a *seed*) has to be built into the algorithm from the start. It can be a word or any other set of characters. With the same key the algorithm produces the same picture every time:
+
+                ```
+                noise(key, x, y)  →  always the same value for this point
+                ```
+
+                Change the key and you get a completely different world — but one that is just as unchanging.
+
+                ## Who designs the picture
+
+                The picture itself depends directly on who designs it and which elements they put into the algorithm. The randomness is only apparent: behind it stand the design, the rules and the key chosen by the author.
+
+                ## The Author
+
+                If even a pseudo-random world inside a computer needs an author, rules and a key, how much more does the real universe, with its terrain, elements, stars and galaxies. The original author of this "algorithm" is God, through whom all things were made: "All things were made through Him, and without Him nothing was made that was made" (John 1:3).
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Шум Перлина и происхождение вселенной".
+            VideoUrl = "https://youtube.com/shorts/pxH0j00qotE",
+            Tags = ["шум перлина", "алгоритмы", "perlin noise", "algorithms"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
