@@ -713,7 +713,7 @@ public static class ContentSeeder
 
                 По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику».
 
-                Сюда же относятся и другие Его именования: **Сын Человеческий** (Дан. 7:13; Мф. 16:13), **Адонай** — «сказал Господь Господу моему» (Пс. 109:1), Учитель, Агнец, Пророк, Мессия.
+                Сюда же относятся и другие Его именования: **Сын Человеческий** (Дан. 7:13; Мф. 16:13), **Адонай** — «сказал Господь Господу моему» (Пс. 109:1), **Учитель** — «Вы называете Меня Учителем… и правильно говорите» (Ин. 13:13), **Агнец** — «вот Агнец Божий» (Ин. 1:29), **Пророк** — «Сей есть Иисус, Пророк из Назарета» (Мф. 21:11), **Мессия** — «мы нашли Мессию» (Ин. 1:41).
 
                 И это не все возможные отображения. Бог являл Себя:
 
@@ -798,7 +798,7 @@ public static class ContentSeeder
 
                 In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic".
 
-                His other titles belong here too: **Son of Man** (Daniel 7:13; Matthew 16:13), **Adonai** — "The Lord said to my Lord" (Psalm 110:1), Teacher, Lamb, Prophet, Messiah.
+                His other titles belong here too: **Son of Man** (Daniel 7:13; Matthew 16:13), **Adonai** — "The Lord said to my Lord" (Psalm 110:1), **Teacher** — "You call me Teacher… and you are right" (John 13:13), **Lamb** — "Behold, the Lamb of God" (John 1:29), **Prophet** — "This is the prophet Jesus, from Nazareth" (Matthew 21:11), **Messiah** — "We have found the Messiah" (John 1:41).
 
                 And these are not all the possible displays. God revealed Himself:
 
