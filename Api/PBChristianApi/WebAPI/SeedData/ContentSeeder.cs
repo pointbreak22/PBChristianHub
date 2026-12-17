@@ -32,7 +32,10 @@ public static class ContentSeeder
         var mvc = Cat("model-view-controller", "layers", "Шаблон Model View Controller", "Model View Controller pattern",
             "Цикл статей: человек, грех, смерть, церковь и Бог через шаблон MVC.",
             "A series: the human being, sin, death, the church and God through the MVC pattern.", 1, programming);
-        var categories = new[] { science, programming, studies, mvc };
+        var nature = Cat("how-human-nature-changes", "leaf", "Как меняется внутренняя природа человека", "How a person's inner nature changes",
+            "Через шаблон MVC: отношения, адаптация и формирование.",
+            "Through the MVC pattern: relationships, adaptation and formation.", 1, mvc);
+        var categories = new[] { science, programming, studies, mvc, nature };
         db.Categories.AddRange(categories);
 
         var now = DateTime.UtcNow;
@@ -1332,10 +1335,10 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = mvc.Id,
+            CategoryId = nature.Id,
             Slug = "how-human-nature-changes-relationships",
-            TitleRu = "Как меняется природа человека, часть 1: отношения",
-            TitleEn = "How human nature changes, part 1: relationships",
+            TitleRu = "Отношения — как меняется природа человека, часть 1",
+            TitleEn = "Relationships — how human nature changes, part 1",
             SummaryRu = "Природа человека меняется через отношения и через адаптацию и формирование. Первая часть: как в отношениях дух одного человека передаётся другому — через шаблон Model–View–Controller.",
             SummaryEn = "Human nature changes through relationships and through adaptation and formation. Part one: how in a relationship the spirit of one person passes to another, through the Model–View–Controller pattern.",
             BodyRu = """
@@ -1434,10 +1437,10 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = mvc.Id,
+            CategoryId = nature.Id,
             Slug = "how-human-nature-changes-adaptation-formation",
-            TitleRu = "Как меняется природа человека, часть 2: адаптация и формирование",
-            TitleEn = "How human nature changes, part 2: adaptation and formation",
+            TitleRu = "Адаптация и формирование — как меняется природа человека, часть 2",
+            TitleEn = "Adaptation and formation — how human nature changes, part 2",
             SummaryRu = "Ещё два пути, которыми меняется внутренняя природа человека: адаптация (человек наблюдает, и в нём формируется дух) и формирование (один человек передаёт свой дух другому) — через шаблон Model–View–Controller.",
             SummaryEn = "Two more ways a person's inner nature changes: adaptation (a person observes and a spirit forms in them) and formation (one person passes their spirit to another), through the Model–View–Controller pattern.",
             BodyRu = """
