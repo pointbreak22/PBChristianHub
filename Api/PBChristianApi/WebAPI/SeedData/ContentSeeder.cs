@@ -425,20 +425,29 @@ public static class ContentSeeder
             Slug = "neural-network-and-the-soul",
             TitleRu = "Нейросеть и душа",
             TitleEn = "The neural network and the soul",
-            SummaryRu = "Нейросеть выбирает и расставляет приоритеты — как душа человека. Чем они похожи, чем отличаются и что из этого следует о Создателе.",
-            SummaryEn = "A neural network chooses and sets priorities — like the human soul. How they are alike, how they differ, and what that says about the Creator.",
+            SummaryRu = "Компьютер и нейросеть устроены как копия человека: электричество — душа, процессор — мозг, нейросеть — нейроны. Все совпадения и что из них следует о Создателе.",
+            SummaryEn = "The computer and the neural network are built as a copy of the human being: electricity — soul, processor — brain, neural network — neurons. All the parallels, and what they say about the Creator.",
             BodyRu = """
-                **Нейронная сеть** — компьютерная технология, на которой строится искусственный интеллект. Она работает на основе выбора и приоритетов: шаг за шагом взвешивает варианты, пока не придёт к определённому результату. Чтобы понять, чем нейросеть похожа на человека, полезно посмотреть на компьютер целиком.
+                **Нейронная сеть** — компьютерная технология, на которой строится искусственный интеллект. Она работает на основе выбора и приоритетов: шаг за шагом взвешивает варианты, пока не придёт к определённому результату.
 
-                ## Аналогия: компьютер и человек
+                Но если присмотреться, не только нейросеть, а весь компьютер устроен как **копия человека**. Создавая технику, люди раз за разом повторяют то, как устроены сами, — и почти у каждой части компьютера есть своё соответствие в нас.
 
-                Это не буквальное сравнение, а образ, который помогает увидеть сходство замысла:
+                ## Компьютер — копия человека
 
                 | Компьютер | Человек |
                 |---|---|
                 | **Электричество** — без него железо мёртвое | **Душа** — дыхание жизни, благодаря которому мы живём |
                 | **Процессор** — выполняет вычисления | **Мозг** — обрабатывает то, что мы воспринимаем |
                 | **Нейросеть** — связи, которые складываются в комбинации и выбирают результат | **Нейроны** — связи, через которые мы выбираем и расставляем приоритеты |
+                | **Оперативная память** — то, с чем компьютер работает прямо сейчас | **Кратковременная память** — то, что мы держим в уме в данный момент |
+                | **Жёсткий диск** — хранит всё надолго | **Долговременная память** — опыт и знания на годы |
+                | **Устройства ввода** — камера, микрофон, клавиатура, датчики | **Органы чувств** — зрение, слух, осязание |
+                | **Устройства вывода** — экран, динамики | **Речь, мимика и поступки** |
+                | **Операционная система** — правила, по которым работает всё остальное | **Совесть** — закон, «написанный в сердцах» (Рим. 2:15) |
+                | **Программы** — готовые сценарии действий | **Навыки и привычки** |
+                | **Сеть и интернет** — обмен данными с другими компьютерами | **Общение** с другими людьми |
+                | **Вирусы** — чужой код, который портит систему | **Ложь и соблазны**, от которых «повреждаются умы» (2 Кор. 11:3) |
+                | **Разработчик** — тот, кто всё это спроектировал | **Создатель** — Бог |
 
                 Компьютер без электричества — просто набор деталей. Так же и «тело без духа мертво» (Иак. 2:26).
 
@@ -454,11 +463,11 @@ public static class ContentSeeder
 
                 Душа — это дыхание жизни: «И создал Господь Бог человека из праха земного, и вдунул в лице его дыхание жизни, и стал человек душою живою» (Быт. 2:7). Она имеет доступ к духовному измерению.
 
-                Как и нейросеть, душа не может возникнуть сама по себе. Её невозможно собрать из материи — она передаётся только через естественное рождение. Отсюда вывод: душа, как и нейросеть, была кем-то спроектирована.
+                Как и нейросеть, душа не может возникнуть сама по себе. Её невозможно собрать из материи — она передаётся только через естественное рождение. Отсюда вывод: если даже копию — компьютер и нейросеть — кто-то спроектировал, то тем более оригинал, человека и его душу.
 
-                ## В чём разница
+                ## Где сходство заканчивается
 
-                Аналогия помогает, но у неё есть предел:
+                Копия повторяет оригинал, но не равна ему:
 
                 - в компьютере электричество — просто энергия, а душа живая;
                 - нейросеть выбирает так, как её обучили, а человеку Бог дал свободу выбора: «Жизнь и смерть предложил я тебе… избери жизнь» (Втор. 30:19);
@@ -471,17 +480,26 @@ public static class ContentSeeder
                 Создатель изначально задумал нашу жизнь без распрей и разногласий, без болезней и проклятий, без войн и разрушений — и обещает такую жизнь, где «не будет уже ни смерти, ни плача, ни вопля, ни болезни» (Откр. 21:4). Познайте Создателя, чтобы получить то, что Он для вас запланировал.
                 """,
             BodyEn = """
-                A **neural network** is the computer technology on which artificial intelligence is built. It works by choice and priority: step by step it weighs the options until it arrives at a particular result. To see how a neural network resembles a human being, it helps to look at the computer as a whole.
+                A **neural network** is the computer technology on which artificial intelligence is built. It works by choice and priority: step by step it weighs the options until it arrives at a particular result.
 
-                ## An analogy: the computer and the human being
+                But look closer, and it is not only the neural network — the whole computer is built as a **copy of the human being**. In creating technology, people again and again reproduce the way they themselves are made, and almost every part of a computer has its counterpart in us.
 
-                This is not a literal comparison but an image that helps us see a similarity of design:
+                ## The computer — a copy of the human being
 
                 | Computer | Human being |
                 |---|---|
                 | **Electricity** — without it the hardware is dead | **The soul** — the breath of life by which we live |
                 | **Processor** — carries out the computation | **Brain** — processes what we perceive |
                 | **Neural network** — connections that form combinations and choose a result | **Neurons** — connections through which we choose and set priorities |
+                | **RAM** — what the computer is working with right now | **Short-term memory** — what we hold in mind at the moment |
+                | **Hard drive** — stores everything for the long term | **Long-term memory** — experience and knowledge kept for years |
+                | **Input devices** — camera, microphone, keyboard, sensors | **The senses** — sight, hearing, touch |
+                | **Output devices** — screen, speakers | **Speech, expressions and actions** |
+                | **Operating system** — the rules by which everything else runs | **Conscience** — the law "written in their hearts" (Romans 2:15) |
+                | **Programs** — ready-made scripts of action | **Skills and habits** |
+                | **Network and internet** — exchanging data with other computers | **Communication** with other people |
+                | **Viruses** — foreign code that corrupts the system | **Lies and temptations** by which "minds are corrupted" (2 Corinthians 11:3) |
+                | **Developer** — the one who designed it all | **The Creator** — God |
 
                 A computer without electricity is just a set of parts. In the same way, "the body without the spirit is dead" (James 2:26).
 
@@ -497,11 +515,11 @@ public static class ContentSeeder
 
                 The soul is the breath of life: "And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul" (Genesis 2:7). It has access to the spiritual dimension.
 
-                Like a neural network, the soul cannot come into being by itself. It cannot be assembled from matter — it is passed on only through natural birth. From this we can conclude that the soul, like a neural network, was designed by someone.
+                Like a neural network, the soul cannot come into being by itself. It cannot be assembled from matter — it is passed on only through natural birth. From this we can conclude: if even the copy — the computer and the neural network — had to be designed by someone, how much more the original, the human being and the soul.
 
-                ## The difference
+                ## Where the likeness ends
 
-                The analogy helps, but it has its limits:
+                A copy follows the original, but it is not equal to it:
 
                 - in a computer electricity is just energy, whereas the soul is alive;
                 - a neural network chooses the way it was trained, whereas God gave people freedom of choice: "I have set before you life and death… therefore choose life" (Deuteronomy 30:19);
