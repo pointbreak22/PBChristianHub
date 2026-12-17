@@ -6,7 +6,7 @@ namespace WebAPI.SeedData;
 
 /// <summary>
 /// Starter categories and articles (a welcome article and the first real ones, based on the
-/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина", "Кто такие всадники апокалипсиса", "Нейросеть и душа" and "Model View Controller и строение человека"), inserted only into an empty database so the
+/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина", "Кто такие всадники апокалипсиса", "Нейросеть и душа", "Model View Controller и строение человека" and "Model View Controller и Библия"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -623,7 +623,185 @@ public static class ContentSeeder
                 """,
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16). First of the MVC series.
             VideoUrl = "https://youtube.com/shorts/Gz0n1AY6E6s",
+            Videos = [new ArticleVideo { Url = "https://www.youtube.com/watch?v=t-RsxbJMZN8", TitleRu = "Model View Controller и Библия (полная версия)", TitleEn = "Model View Controller and the Bible (full version)" }],
             Tags = ["mvc", "душа", "дух", "тело", "soul", "spirit", "body"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "model-view-controller-and-the-bible",
+            TitleRu = "Model View Controller и Библия",
+            TitleEn = "Model View Controller and the Bible",
+            SummaryRu = "Шаблон MVC на примерах дерева, бронзы, воды и компьютера — а затем со стороны человека (дух, душа, тело) и Бога (Отец, Сын, Святой Дух).",
+            SummaryEn = "The MVC pattern through a tree, bronze, water and a computer — and then from the side of the human being (spirit, soul, body) and of God (Father, Son, Holy Spirit).",
+            BodyRu = """
+                **Model–View–Controller (MVC)** — шаблон, который активно используется в программировании. Его суть — разделить программный код на три взаимосвязанных компонента: отдельно описать **внутреннюю структуру** объекта (Model), отдельно его **отображение** (View) и отдельно **взаимодействие с внешним миром** (Controller), а затем соединить всё это в одно целое.
+
+                На протяжении всей статьи схема одна и та же — меняется только текст в блоках. Сначала посмотрим, как шаблон работает на простых примерах, а потом — со стороны человека и Бога.
+
+                ## Дерево
+
+                Возьмём дерево. Сначала описываем его внутреннюю структуру — это **Model**. Потом внешний вид — **View**. И взаимодействие с внешним миром — **Controller**.
+
+                ![MVC: дерево и топор](/images/articles/mvc-bible-tree.ru.svg)
+
+                Теперь возьмём топор. Сначала он воздействует на контроллер: изменится ли внутренняя структура? Затем меняется внутренняя структура, а уже от неё зависит отображение. После топора дерево может выглядеть как доски, а из досок может получиться стол.
+
+                ## Бронзовые часы
+
+                Бронза — это сплав двух металлов, меди и олова. Значит, внутреннюю структуру описываем через эти два металла, контроллер — как для бронзы, а отображением будут часы.
+
+                ![MVC: бронзовые часы](/images/articles/mvc-bible-bronze.ru.svg)
+
+                ## Вода
+
+                Вода состоит из атомов водорода и кислорода — на их основе и описываем внутреннюю структуру. Контроллер — сама вода. А отображение напрямую зависит от того, что на неё воздействует: при холоде расстояние между молекулами уменьшается и образуется лёд, при нагреве — увеличивается, и образуется пар.
+
+                ![MVC: вода, лёд и пар](/images/articles/mvc-bible-water.ru.svg)
+
+                Это пример того, как у одного объекта может быть несколько отображений.
+
+                ## Компьютер
+
+                Компьютер работает на электричестве — это его контроллер. Внутренняя структура — операционная система, где хранится информация. Отображение — корпус и рабочий стол.
+
+                ![MVC: компьютер](/images/articles/mvc-bible-computer.ru.svg)
+
+                Когда мы передаём компьютеру данные, они приходят через электричество, затем меняется операционная система, а за ней — отображение. Шаблон работает и в обратную сторону: чтобы что-то отправить, мы сначала меняем отображение — нажимаем кнопку «Отправить», — берём информацию из операционной системы и передаём её по электричеству на другой компьютер.
+
+                ## Человек
+
+                Библия говорит, что человек состоит из духа, души и тела (1 Фес. 5:23). Это тоже можно описать через MVC:
+
+                - **Model — душа**: чувства, эмоции, характер;
+                - **View — тело**, а вместе с ним одежда и всё, как человек выглядит;
+                - **Controller — дух человека**.
+
+                ![MVC: человек](/images/articles/mvc-bible-human.ru.svg)
+
+                Дух человека напрямую зависит от того, с кем он общается. Через общение передаётся дух, затем в душе меняются чувства и эмоции, а потом и отображение: человек может смеяться, плакать — в зависимости от того, какую информацию он впитал и что в нём заложено.
+
+                - Если человек общается с людьми, через них передаётся **дух человека**.
+                - Если источник — сатана, через него передаётся **нечистый дух**, в человеке формируется грех, и отображение зависит от того, кто им управляет.
+                - Если источник — Бог, передаётся **Дух Божий**, и тогда характер и отображение становятся такими, как задумал Бог.
+
+                ## Бог
+
+                Теперь можно описать и Бога. Бог — Отец, Сын и Святой Дух.
+
+                ![MVC: Бог](/images/articles/mvc-bible-god.ru.svg)
+
+                **Controller — Святой Дух.** Через Него Бог действует в мире и в человеке.
+
+                **Model — Отец**, и в модели — все черты характера Бога, которые открываются в Его именах:
+
+                - **Яхве** — имя Бога (Исх. 3:14–15);
+                - **Эль-Шаддай** — Бог Всемогущий (Быт. 17:1);
+                - **Яхве-Рафа** — Господь, целитель твой (Исх. 15:26);
+                - **Эль-Рои** — Бог, видящий меня (Быт. 16:13);
+                - и так далее.
+
+                **View — Слово**, через которое всё сотворено. «В начале было Слово, и Слово было у Бога, и Слово было Бог… Всё через Него начало быть» (Ин. 1:1–3), и «Слово стало плотью» (Ин. 1:14). Его назвали Сыном. Сюда же относятся и другие Его именования: Сын Человеческий, Учитель, Агнец, Пророк, Мессия.
+
+                И это не все возможные отображения. Бог являл Себя:
+
+                - как «подобный сыну Божию» в огненной печи (Дан. 3:25);
+                - в облаке (Исх. 13:21);
+                - голосом с неба и Духом в виде голубя (Мф. 3:16–17);
+                - через Мелхиседека, царя Салима и священника Бога Всевышнего (Быт. 14:18; Евр. 7:1–3);
+                - через ангелов.
+
+                Бог может отображаться где угодно и как угодно, и число Его отображений не ограничено — даже в одно и то же время.
+                """,
+            BodyEn = """
+                **Model–View–Controller (MVC)** is a pattern widely used in programming. Its essence is to split program code into three interconnected components: describe an object's **internal structure** (Model) separately, its **display** (View) separately, and its **interaction with the outside world** (Controller) separately — and then join it all into one whole.
+
+                The diagram stays the same throughout the article — only the text in the blocks changes. First let's see how the pattern works on simple examples, and then from the side of the human being and of God.
+
+                ## A tree
+
+                Take a tree. First we describe its internal structure — that is the **Model**. Then its outward appearance — the **View**. And its interaction with the outside world — the **Controller**.
+
+                ![MVC: a tree and an axe](/images/articles/mvc-bible-tree.en.svg)
+
+                Now take an axe. First it acts on the controller: will the internal structure change? Then the internal structure changes, and the display depends on it. After the axe, the tree may look like boards, and the boards may become a table.
+
+                ## A bronze clock
+
+                Bronze is an alloy of two metals, copper and tin. So the internal structure is described in terms of those two metals, the controller as bronze, and the display is the clock.
+
+                ![MVC: a bronze clock](/images/articles/mvc-bible-bronze.en.svg)
+
+                ## Water
+
+                Water is made of hydrogen and oxygen atoms, and the internal structure is described on that basis. The controller is the water itself. The display depends directly on what acts on it: in the cold the distance between molecules shrinks and ice forms; when heated it grows, and steam forms.
+
+                ![MVC: water, ice and steam](/images/articles/mvc-bible-water.en.svg)
+
+                This is an example of one object having several displays.
+
+                ## A computer
+
+                A computer runs on electricity — that is its controller. Its internal structure is the operating system, where information is stored. Its display is the case and the desktop.
+
+                ![MVC: a computer](/images/articles/mvc-bible-computer.en.svg)
+
+                When we send data to a computer, it arrives through electricity, then the operating system changes, and after it the display. The pattern also works the other way: to send something, we first change the display — press the "Send" button — take the information from the operating system and pass it through electricity to another computer.
+
+                ## The human being
+
+                The Bible says that a person consists of spirit, soul and body (1 Thessalonians 5:23). This, too, can be described with MVC:
+
+                - **Model — the soul**: feelings, emotions, character;
+                - **View — the body**, together with clothing and everything about how a person looks;
+                - **Controller — the human spirit**.
+
+                ![MVC: a human being](/images/articles/mvc-bible-human.en.svg)
+
+                A person's spirit depends directly on whom they communicate with. A spirit is passed on through communication; then feelings and emotions change in the soul, and after that the display: a person may laugh or cry, depending on what information they have absorbed and what has been placed in them.
+
+                - If a person communicates with people, the **human spirit** is passed on through them.
+                - If the source is Satan, an **unclean spirit** is passed on, sin takes shape in the person, and the display depends on who is in control.
+                - If the source is God, the **Spirit of God** is passed on, and then the character and the display become what God intended.
+
+                ## God
+
+                Now God can be described too. God is the Father, the Son and the Holy Spirit.
+
+                ![MVC: God](/images/articles/mvc-bible-god.en.svg)
+
+                **Controller — the Holy Spirit.** Through Him God acts in the world and in a person.
+
+                **Model — the Father**, and the model holds all the traits of God's character, revealed in His names:
+
+                - **Yahweh** — the name of God (Exodus 3:14–15);
+                - **El Shaddai** — God Almighty (Genesis 17:1);
+                - **Yahweh Rapha** — the Lord who heals you (Exodus 15:26);
+                - **El Roi** — the God who sees me (Genesis 16:13);
+                - and so on.
+
+                **View — the Word**, through whom all things were made. "In the beginning was the Word, and the Word was with God, and the Word was God… All things were made through Him" (John 1:1–3), and "the Word became flesh" (John 1:14). He was called the Son. His other titles belong here too: Son of Man, Teacher, Lamb, Prophet, Messiah.
+
+                And these are not all the possible displays. God revealed Himself:
+
+                - as one "like the Son of God" in the fiery furnace (Daniel 3:25);
+                - in a cloud (Exodus 13:21);
+                - as a voice from heaven and the Spirit descending like a dove (Matthew 3:16–17);
+                - through Melchizedek, king of Salem and priest of God Most High (Genesis 14:18; Hebrews 7:1–3);
+                - through angels.
+
+                God can be displayed anywhere and in any way, and the number of His displays is unlimited — even at one and the same time.
+                """,
+            // From the author's YouTube channel (POINTBREAK, 4:39). Diagrams: tools/diagrams/mvc_bible.py.
+            VideoUrl = "https://www.youtube.com/watch?v=t-RsxbJMZN8",
+            Videos = [new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека", TitleEn = "Model View Controller and the structure of a human being" }],
+            Tags = ["mvc", "программирование", "троица", "programming", "trinity"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
