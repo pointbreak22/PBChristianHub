@@ -30,3 +30,26 @@ jobs:
       - run: npm ci
       - run: npx ng test --watch=false
       - run: npx ng build
+
+  # Builds the images on ARM, the architecture of the production VM, and checks that they start
+  # and that a page and the API-built sitemap are served.
+  images-arm64:
+    runs-on: ubuntu-24.04-arm
+    env:
+      ADMIN_USERNAME: ci
+      ADMIN_PASSWORD_HASH: ci-not-a-real-hash
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "JWT_SIGNING_KEY=$(openssl rand -base64 48)" >> "$GITHUB_ENV"
+      - run: docker compose build api client
+      - run: docker compose up -d --no-deps api client
+      - name: Smoke test
+        run: |
+          get() {
+            docker run --rm --network pbchristianhub_default curlimages/curl:latest \
+              -fsS --retry 20 --retry-delay 3 --retry-all-errors -H 'Host: pbchristianhub.com' "$1"
+          }
+          get http://client:4000/ | grep -qi '<app-root'
+          get http://client:4000/sitemap.xml | grep -q '<urlset'
+      - if: failure()
+        run: docker compose logs

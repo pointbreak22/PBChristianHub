@@ -1,3 +1,6 @@
+# Fixed name: volumes and the network are always pbchristianhub_*, whatever the folder is called.
+name: pbchristianhub
+
 services:
   api:
     # image: what `docker compose pull` fetches on the VM (built + pushed by
@@ -42,7 +45,7 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro,z # z: readable under SELinux (Oracle Linux)
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
