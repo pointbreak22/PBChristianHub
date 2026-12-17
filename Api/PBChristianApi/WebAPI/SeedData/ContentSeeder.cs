@@ -711,7 +711,7 @@ public static class ContentSeeder
 
                 **View — Слово**, через которое всё сотворено: «В начале было Слово… Всё через Него начало быть» (Ин. 1:1–3); «имя Ему: Слово Божие» (Откр. 19:13). Это Слово было создано Богом — Писание называет Его «первенцем всякой твари» (Кол. 1:15), — и оно же «стало плотью» (Ин. 1:14). Его назвали Сыном (Лк. 1:35).
 
-                По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику». Если говорить языком программиста, Слово — это наподобие языка программирования, через который описано и создано всё остальное.
+                По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику».
 
                 Сюда же относятся и другие Его именования: **Сын Человеческий** (Дан. 7:13; Мф. 16:13), **Адонай** — «сказал Господь Господу моему» (Пс. 109:1), Учитель, Агнец, Пророк, Мессия.
 
@@ -796,7 +796,7 @@ public static class ContentSeeder
 
                 **View — the Word**, through whom all things were made: "In the beginning was the Word… All things were made through Him" (John 1:1–3); "His name is called The Word of God" (Revelation 19:13). This Word was brought forth by God — Scripture calls Him "the firstborn over all creation" (Colossians 1:15) — and He "became flesh" (John 1:14). He was called the Son (Luke 1:35).
 
-                In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic". In a programmer's terms, the Word is much like a programming language through which everything else was described and created.
+                In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic".
 
                 His other titles belong here too: **Son of Man** (Daniel 7:13; Matthew 16:13), **Adonai** — "The Lord said to my Lord" (Psalm 110:1), Teacher, Lamb, Prophet, Messiah.
 
