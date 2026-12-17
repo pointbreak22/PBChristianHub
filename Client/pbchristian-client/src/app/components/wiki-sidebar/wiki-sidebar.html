@@ -55,32 +55,45 @@
             </a>
           </div>
           @if (hasBranch(node) && expanded().has(node.id)) {
-            @if (node.children.length) {
-              <ng-container *ngTemplateOutlet="branch; context: { $implicit: node.children, depth: depth + 1 }" />
+            <!-- Top-level sections list their subsections first; inside a subsection the nested
+                 subsections come after its articles (a sub-series continues the series). -->
+            @if (depth === 0) {
+              @if (node.children.length) {
+                <ng-container *ngTemplateOutlet="branch; context: { $implicit: node.children, depth: depth + 1 }" />
+              }
             }
-            @if (node.articles?.length) {
-              <ul class="ml-4 mt-0.5 space-y-0.5 border-l border-border">
-                @for (article of node.articles; track article.slug) {
-                  <li>
-                    <a
-                      [routerLink]="prefix() + '/articles/' + article.slug"
-                      routerLinkActive="bg-surface-hover !text-foreground font-medium"
-                      class="ml-1 flex items-start gap-2 rounded-lg px-2 py-1 text-[13px] leading-snug text-muted-foreground hover:bg-surface-hover
-                             hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
-                      [attr.title]="articleTitle(article)"
-                      (click)="navigated.emit()"
-                    >
-                      <svg appIcon="file-text" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint-foreground"></svg>
-                      <span class="line-clamp-2">{{ articleTitle(article) }}</span>
-                    </a>
-                  </li>
-                }
-              </ul>
+            <ng-container *ngTemplateOutlet="leaves; context: { $implicit: node }" />
+            @if (depth > 0) {
+              @if (node.children.length) {
+                <ng-container *ngTemplateOutlet="branch; context: { $implicit: node.children, depth: depth + 1 }" />
+              }
             }
           }
         </li>
       }
     </ul>
+  </ng-template>
+
+  <ng-template #leaves let-node>
+    @if (node.articles?.length) {
+      <ul class="ml-4 mt-0.5 space-y-0.5 border-l border-border">
+        @for (article of node.articles; track article.slug) {
+          <li>
+            <a
+              [routerLink]="prefix() + '/articles/' + article.slug"
+              routerLinkActive="bg-surface-hover !text-foreground font-medium"
+              class="ml-1 flex items-start gap-2 rounded-lg px-2 py-1 text-[13px] leading-snug text-muted-foreground hover:bg-surface-hover
+                     hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+              [attr.title]="articleTitle(article)"
+              (click)="navigated.emit()"
+            >
+              <svg appIcon="file-text" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint-foreground"></svg>
+              <span class="line-clamp-2">{{ articleTitle(article) }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
   </ng-template>
 
   <div class="mt-2">
