@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 namespace WebAPI.SeedData;
 
 /// <summary>
-/// Starter categories and articles (a welcome article and the first real one, based on the
-/// author's video "Что такое Библия"), inserted only into an empty database so the
+/// Starter categories and articles (a welcome article and the first real ones, based on the
+/// author's videos "Что такое Библия" and "Какая церковь правильная"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -152,6 +152,78 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16).
             VideoUrl = "https://youtube.com/shorts/oiwzjAas6ak",
             Tags = ["библия", "bible"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = studies.Id,
+            Slug = "what-should-a-church-be",
+            TitleRu = "Какой должна быть церковь",
+            TitleEn = "What a church should be",
+            SummaryRu = "Четыре ориентира из Нового Завета, с которыми можно сверить любую общину: Слово Божие, служения, основы учения и исполнение Божьей воли.",
+            SummaryEn = "Four New Testament guideposts to compare any congregation with: the Word of God, ministries, the foundations of the teaching and doing God's will.",
+            BodyRu = """
+                Вопрос «какая церковь правильная» задают многие, и он часто вызывает споры. Эта статья не о том, чтобы судить конкретные общины или конфессии. Её цель — показать ориентиры, которые даёт само Писание, чтобы каждый мог спокойно сверить с ними то, что видит вокруг. Так поступали жители Верии, которые «ежедневно разбирали Писания, точно ли это так» (Деян. 17:11).
+
+                ## От храма к людям
+
+                В Ветхом Завете люди строили храм как место поклонения Богу. В Новом Завете Бог обитает в самих людях (1 Кор. 3:16), и церковью называется уже не здание, а собрание верующих во имя Его (Мф. 18:20).
+
+                ## 1. Неискажённое Слово Божие
+
+                Первое, на что опирается церковь, — Слово Божие без искажений (2 Тим. 3:16). Учения, которые добавляются к Писанию или противоречат ему, постепенно уводят от Бога, поэтому любое учение полезно проверять самим Писанием.
+
+                ## 2. Служения, данные Богом
+
+                Второе — духовное служение, которое поставляет Бог: апостолы, пророки, евангелисты, пастыри и учители (Еф. 4:11–12). Их задача — не власть ради власти, а созидание и наставление людей.
+
+                ## 3. Основы учения
+
+                Третье — начатки учения Христова: покаяние, вера в Бога, учение о крещениях, возложение рук, воскресение мёртвых и вечный суд (Евр. 6:1–2). Это фундамент, без которого трудно по-настоящему узнать Бога.
+
+                ## 4. Исполнение Божьей воли
+
+                Четвёртое — исполнение Божьей воли, прежде всего распространение неискажённого Евангелия по всему миру (Мф. 28:19–20). Живые отношения с Богом проявляются в том, что человек участвует в Его деле.
+
+                ## Вместо вывода
+
+                Идеальных общин нет, ведь они состоят из людей. Но эти четыре ориентира помогают честно посмотреть в свете Писания и на свою церковь, и на самого себя.
+                """,
+            BodyEn = """
+                Many people ask "which church is the right one?", and the question often leads to arguments. This article is not about judging particular congregations or denominations. Its aim is to set out the guideposts Scripture itself gives, so that anyone can calmly compare what they see around them with it — just as the Bereans "examined the Scriptures every day to see if these things were so" (Acts 17:11).
+
+                ## From a temple to people
+
+                In the Old Testament people built a temple as the place to worship God. In the New Testament God dwells in people themselves (1 Corinthians 3:16), and the church is no longer a building but believers gathered in His name (Matthew 18:20).
+
+                ## 1. The undistorted Word of God
+
+                The first thing a church rests on is the Word of God without distortion (2 Timothy 3:16). Teachings that add to Scripture or contradict it gradually lead away from God, so every teaching is worth testing against Scripture itself.
+
+                ## 2. Ministries given by God
+
+                The second is the spiritual ministry God Himself appoints: apostles, prophets, evangelists, pastors and teachers (Ephesians 4:11–12). Their task is not power for its own sake, but building people up and teaching them.
+
+                ## 3. The foundations of the teaching
+
+                The third is the elementary teaching of Christ: repentance, faith in God, instruction about baptisms, the laying on of hands, the resurrection of the dead and eternal judgment (Hebrews 6:1–2). This is the foundation without which it is hard to truly know God.
+
+                ## 4. Doing God's will
+
+                The fourth is doing God's will, above all spreading the undistorted Gospel throughout the world (Matthew 28:19–20). A living relationship with God shows itself when a person takes part in His work.
+
+                ## Instead of a conclusion
+
+                There are no perfect congregations, because they are made of people. But these four guideposts help us look honestly, in the light of Scripture, both at our own church and at ourselves.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Какая церковь правильная".
+            VideoUrl = "https://youtube.com/shorts/JcYY4ntbIjY",
+            Tags = ["церковь", "church"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
