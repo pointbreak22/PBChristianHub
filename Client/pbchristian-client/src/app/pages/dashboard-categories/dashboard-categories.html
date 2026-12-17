@@ -1,0 +1,60 @@
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-xl font-semibold text-foreground">Разделы</h1>
+  <button type="button" (click)="create()" class="inline-flex items-center gap-1.5 rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600">
+    <svg appIcon="plus" class="h-4 w-4"></svg>Новый раздел
+  </button>
+</div>
+
+@if (error()) {
+  <p class="mt-4 rounded-lg border border-danger/40 bg-danger/10 px-4 py-2 text-sm text-danger" role="alert">{{ error() }}</p>
+}
+
+@if (editingId() !== undefined) {
+  <form [formGroup]="form" (ngSubmit)="save()" class="mt-5 grid gap-4 rounded-xl border border-border bg-surface p-5 md:grid-cols-2" novalidate>
+    <h2 class="text-sm font-semibold text-foreground md:col-span-2">{{ editingId() ? 'Редактирование раздела' : 'Новый раздел' }}</h2>
+    <div><label class="form-label" for="c-name-ru">Название (RU) *</label><input id="c-name-ru" formControlName="nameRu" class="form-input" /></div>
+    <div><label class="form-label" for="c-name-en">Name (EN) *</label><input id="c-name-en" formControlName="nameEn" class="form-input" /></div>
+    <div><label class="form-label" for="c-desc-ru">Описание (RU)</label><textarea id="c-desc-ru" formControlName="descriptionRu" rows="2" class="form-input"></textarea></div>
+    <div><label class="form-label" for="c-desc-en">Description (EN)</label><textarea id="c-desc-en" formControlName="descriptionEn" rows="2" class="form-input"></textarea></div>
+    <div>
+      <label class="form-label" for="c-parent">Родительский раздел</label>
+      <select id="c-parent" formControlName="parentId" class="form-input">
+        <option value="">— верхний уровень —</option>
+        @for (row of rows(); track row.node.id) {
+          @if (row.node.id !== editingId()) {
+            <option [value]="row.node.id">{{ '— '.repeat(row.depth) }}{{ row.node.nameRu }}</option>
+          }
+        }
+      </select>
+    </div>
+    <div><label class="form-label" for="c-slug">Адрес (slug)</label><input id="c-slug" formControlName="slug" placeholder="из английского названия" class="form-input" /></div>
+    <div>
+      <label class="form-label" for="c-icon">Иконка</label>
+      <select id="c-icon" formControlName="icon" class="form-input">
+        @for (icon of icons; track icon) { <option [value]="icon">{{ icon }}</option> }
+      </select>
+    </div>
+    <div><label class="form-label" for="c-order">Порядок</label><input id="c-order" type="number" formControlName="sortOrder" class="form-input" /></div>
+    <div class="flex gap-2 md:col-span-2">
+      <button type="submit" class="rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600">Сохранить</button>
+      <button type="button" (click)="cancel()" class="rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">Отмена</button>
+    </div>
+  </form>
+}
+
+<ul class="mt-5 divide-y divide-border rounded-xl border border-border bg-surface">
+  @for (row of rows(); track row.node.id) {
+    <li class="flex items-center gap-3 px-4 py-2.5" [style.padding-left.rem]="1 + row.depth * 1.5">
+      <svg [appIcon]="row.node.icon" class="h-4 w-4 shrink-0 text-accent-500"></svg>
+      <div class="min-w-0 flex-1">
+        <div class="text-sm text-foreground">{{ row.node.nameRu }} <span class="text-faint-foreground">/ {{ row.node.nameEn }}</span></div>
+        <div class="text-xs text-faint-foreground">/category/{{ row.node.slug }} · статей: {{ row.node.articleCount }}</div>
+      </div>
+      <button type="button" (click)="create(row.node)" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-faint-foreground hover:bg-surface-hover hover:text-foreground" aria-label="Добавить подраздел"><svg appIcon="plus" class="h-4 w-4"></svg></button>
+      <button type="button" (click)="edit(row.node)" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-faint-foreground hover:bg-surface-hover hover:text-foreground" aria-label="Редактировать"><svg appIcon="edit" class="h-4 w-4"></svg></button>
+      <button type="button" (click)="remove(row.node)" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-faint-foreground hover:bg-surface-hover hover:text-danger" aria-label="Удалить"><svg appIcon="trash" class="h-4 w-4"></svg></button>
+    </li>
+  } @empty {
+    <li class="px-4 py-8 text-center text-sm text-muted-foreground">Разделов нет.</li>
+  }
+</ul>

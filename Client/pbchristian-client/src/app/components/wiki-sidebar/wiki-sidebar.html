@@ -1,0 +1,68 @@
+<nav
+  id="wiki-sidebar"
+  [attr.aria-label]="t().nav.categories"
+  class="fixed inset-y-0 left-0 top-14 z-30 w-72 -translate-x-full overflow-y-auto border-r border-border bg-surface px-3 py-5 transition-transform
+         sm:top-16 lg:sticky lg:top-16 lg:z-auto lg:h-[calc(100dvh-4rem)] lg:w-64 lg:shrink-0 lg:translate-x-0 lg:bg-transparent"
+  [class.translate-x-0]="open()"
+>
+  <a
+    [routerLink]="home()"
+    routerLinkActive="bg-surface-hover text-foreground"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground hover:bg-surface-hover hover:text-foreground
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+    (click)="navigated.emit()"
+  >
+    <svg appIcon="book" class="h-4 w-4"></svg>
+    {{ t().nav.home }}
+  </a>
+
+  <p class="mt-5 px-2 text-xs font-semibold uppercase tracking-wide text-faint-foreground">{{ t().nav.categories }}</p>
+
+  <ng-template #branch let-nodes let-depth="depth">
+    <ul class="space-y-0.5" [class.mt-0.5]="depth > 0" [class.border-l]="depth > 0" [class.border-border]="depth > 0" [class.ml-4]="depth > 0">
+      @for (node of nodes; track node.id) {
+        <li>
+          <div class="group flex items-center gap-1">
+            @if (node.children.length) {
+              <button
+                type="button"
+                class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-faint-foreground hover:bg-surface-hover hover:text-foreground
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                [attr.aria-expanded]="expanded().has(node.id)"
+                [attr.aria-label]="name(node)"
+                (click)="toggle(node)"
+              >
+                <svg appIcon="chevron-right" class="h-3.5 w-3.5 transition-transform" [class.rotate-90]="expanded().has(node.id)"></svg>
+              </button>
+            } @else {
+              <span class="w-6 shrink-0"></span>
+            }
+            <a
+              [routerLink]="prefix() + '/category/' + node.slug"
+              routerLinkActive="bg-surface-hover !text-foreground font-medium"
+              class="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground hover:bg-surface-hover
+                     hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+              (click)="navigated.emit()"
+            >
+              @if (depth === 0) {
+                <svg [appIcon]="node.icon" class="h-4 w-4 shrink-0 text-accent-500"></svg>
+              }
+              <span class="truncate">{{ name(node) }}</span>
+              @if (node.articleCount) {
+                <span class="ml-auto shrink-0 text-xs text-faint-foreground">{{ node.articleCount }}</span>
+              }
+            </a>
+          </div>
+          @if (node.children.length && expanded().has(node.id)) {
+            <ng-container *ngTemplateOutlet="branch; context: { $implicit: node.children, depth: depth + 1 }" />
+          }
+        </li>
+      }
+    </ul>
+  </ng-template>
+
+  <div class="mt-2">
+    <ng-container *ngTemplateOutlet="branch; context: { $implicit: tree(), depth: 0 }" />
+  </div>
+</nav>

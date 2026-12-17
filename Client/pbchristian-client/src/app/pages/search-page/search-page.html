@@ -1,0 +1,32 @@
+<h1 class="text-2xl font-extrabold text-foreground sm:text-3xl">{{ t().search.heading }}</h1>
+
+<form role="search" class="mt-5 max-w-xl" (submit)="submit($event, query.value)">
+  <label for="search-page-input" class="sr-only">{{ t().nav.search }}</label>
+  <div class="relative">
+    <svg appIcon="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint-foreground"></svg>
+    <input
+      #query
+      id="search-page-input"
+      type="search"
+      [value]="q() ?? ''"
+      [placeholder]="t().nav.searchPlaceholder"
+      class="w-full rounded-xl border border-border bg-surface py-3 pl-10 pr-4 text-foreground placeholder:text-faint-foreground
+             focus:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+    />
+  </div>
+</form>
+
+@if (q()?.trim()) {
+  @if (result(); as r) {
+    <p class="mt-6 text-sm text-muted-foreground" role="status">{{ r.total ? t().search.results(r.total, q()!) : t().search.nothing }}</p>
+    <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      @for (article of r.items; track article.id) {
+        <li><app-article-card [article]="article" /></li>
+      }
+    </ul>
+  } @else {
+    <p class="mt-6 text-sm text-faint-foreground">{{ t().common.loading }}</p>
+  }
+} @else {
+  <p class="mt-6 text-sm text-muted-foreground">{{ t().search.prompt }}</p>
+}

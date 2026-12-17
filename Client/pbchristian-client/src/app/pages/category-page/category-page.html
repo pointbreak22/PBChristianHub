@@ -1,0 +1,71 @@
+@if (entry(); as entry) {
+  <app-breadcrumbs [items]="crumbs()" />
+
+  <header class="mt-4 flex items-start gap-4">
+    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent-500/10 text-accent-500">
+      <svg [appIcon]="entry.path[0].icon" class="h-6 w-6"></svg>
+    </span>
+    <div>
+      <h1 class="text-2xl font-extrabold text-foreground sm:text-4xl">{{ name(entry.node) }}</h1>
+      @if (description(entry.node)) {
+        <p class="mt-2 max-w-2xl text-muted-foreground">{{ description(entry.node) }}</p>
+      }
+    </div>
+  </header>
+
+  @if (entry.node.children.length) {
+    <section class="mt-8" aria-labelledby="subsections-heading">
+      <h2 id="subsections-heading" class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">{{ t().category.subcategories }}</h2>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        @for (child of entry.node.children; track child.id) {
+          <li>
+            <a
+              [routerLink]="prefix() + '/category/' + child.slug"
+              class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-foreground transition
+                     hover:border-accent-500/60 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+            >
+              {{ name(child) }}
+              <span class="text-xs text-faint-foreground">{{ child.articleCount }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="mt-10" aria-labelledby="articles-heading">
+    <h2 id="articles-heading" class="text-xl font-bold text-foreground">{{ t().category.articles }}</h2>
+    @if (articles(); as result) {
+      @if (result.items.length) {
+        <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          @for (article of result.items; track article.id) {
+            <li><app-article-card [article]="article" /></li>
+          }
+        </ul>
+        @if (totalPages() > 1) {
+          <nav class="mt-8 flex items-center justify-between text-sm" aria-label="Pagination">
+            @if (page() > 1) {
+              <a [routerLink]="[]" [queryParams]="{ page: page() - 1 }" rel="prev" class="rounded-lg border border-border px-4 py-2 text-foreground hover:bg-surface-hover">← {{ t().common.prev }}</a>
+            } @else { <span></span> }
+            <span class="text-faint-foreground">{{ page() }} / {{ totalPages() }}</span>
+            @if (page() < totalPages()) {
+              <a [routerLink]="[]" [queryParams]="{ page: page() + 1 }" rel="next" class="rounded-lg border border-border px-4 py-2 text-foreground hover:bg-surface-hover">{{ t().common.next }} →</a>
+            } @else { <span></span> }
+          </nav>
+        }
+      } @else {
+        <p class="mt-5 text-sm text-muted-foreground">{{ t().category.empty }}</p>
+      }
+    } @else {
+      <p class="mt-5 text-sm text-faint-foreground">{{ t().common.loading }}</p>
+    }
+  </section>
+} @else if (entry() === null) {
+  <div class="py-16 text-center">
+    <h1 class="text-2xl font-bold text-foreground">{{ t().notFound.title }}</h1>
+    <p class="mt-2 text-muted-foreground">{{ t().notFound.text }}</p>
+    <a [routerLink]="home()" class="mt-6 inline-flex rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600">{{ t().notFound.back }}</a>
+  </div>
+} @else {
+  <p class="text-sm text-faint-foreground">{{ t().common.loading }}</p>
+}

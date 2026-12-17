@@ -1,0 +1,60 @@
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-xl font-semibold text-foreground">Статьи <span class="text-sm font-normal text-faint-foreground">({{ total() }})</span></h1>
+  <a routerLink="/dashboard/articles/new" class="inline-flex items-center gap-1.5 rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600">
+    <svg appIcon="plus" class="h-4 w-4"></svg>Новая статья
+  </a>
+</div>
+
+<form class="mt-4 max-w-md" (submit)="search($event, q.value)">
+  <input #q type="search" placeholder="Поиск…" aria-label="Поиск" class="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-sm text-foreground focus:border-accent-500 focus-visible:outline-none" />
+</form>
+
+@if (error()) {
+  <p class="mt-4 text-sm text-danger" role="alert">{{ error() }}</p>
+}
+
+@if (articles(); as items) {
+  <div class="mt-5 overflow-x-auto rounded-xl border border-border bg-surface">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-border text-xs uppercase tracking-wide text-faint-foreground">
+        <tr>
+          <th class="px-4 py-3 font-medium">Заголовок</th>
+          <th class="px-4 py-3 font-medium">Раздел</th>
+          <th class="px-4 py-3 font-medium">Статус</th>
+          <th class="px-4 py-3 font-medium">Изменена</th>
+          <th class="px-4 py-3"><span class="sr-only">Действия</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of items; track a.id) {
+          <tr class="border-b border-border last:border-0 hover:bg-surface-hover">
+            <td class="px-4 py-3">
+              <a [routerLink]="['/dashboard/articles', a.id]" class="font-medium text-foreground hover:underline">{{ a.titleRu || a.titleEn }}</a>
+              <div class="text-xs text-faint-foreground">{{ a.titleEn || '— нет перевода EN —' }} · /{{ a.slug }}</div>
+            </td>
+            <td class="px-4 py-3 text-muted-foreground">{{ a.category?.nameRu }}</td>
+            <td class="px-4 py-3">
+              @if (a.isPublished) {
+                <span class="rounded-full bg-online/15 px-2 py-0.5 text-xs text-online">Опубликована</span>
+              } @else {
+                <span class="rounded-full bg-busy/15 px-2 py-0.5 text-xs text-busy">Черновик</span>
+              }
+            </td>
+            <td class="px-4 py-3 text-muted-foreground">{{ a.updatedAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              @if (a.isPublished) {
+                <a [href]="'/articles/' + a.slug" target="_blank" rel="noopener" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-faint-foreground hover:bg-surface-alt hover:text-foreground" aria-label="Открыть на сайте"><svg appIcon="eye" class="h-4 w-4"></svg></a>
+              }
+              <a [routerLink]="['/dashboard/articles', a.id]" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-faint-foreground hover:bg-surface-alt hover:text-foreground" aria-label="Редактировать"><svg appIcon="edit" class="h-4 w-4"></svg></a>
+              <button type="button" (click)="remove(a)" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-faint-foreground hover:bg-surface-alt hover:text-danger" aria-label="Удалить"><svg appIcon="trash" class="h-4 w-4"></svg></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="px-4 py-8 text-center text-muted-foreground">Статей нет.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="mt-5 text-sm text-faint-foreground">Загрузка…</p>
+}

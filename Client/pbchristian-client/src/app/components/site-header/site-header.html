@@ -1,0 +1,96 @@
+<header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+  <div
+    aria-hidden="true"
+    class="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-accent-500 via-accent2-400 to-violet-400"
+  ></div>
+  <div class="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
+    <button
+      type="button"
+      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-hover hover:text-foreground
+             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 lg:hidden"
+      [attr.aria-label]="sidebarOpen() ? t().nav.closeMenu : t().nav.openMenu"
+      [attr.aria-expanded]="sidebarOpen()"
+      aria-controls="wiki-sidebar"
+      (click)="toggleSidebar.emit()"
+    >
+      <svg [appIcon]="sidebarOpen() ? 'close' : 'menu'" class="h-4 w-4"></svg>
+    </button>
+
+    <a
+      [routerLink]="home()"
+      class="flex min-w-0 shrink items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2
+             focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+    >
+      <img src="logo.svg" width="28" height="28" alt="" class="h-7 w-7 shrink-0 rounded-lg" />
+      <span class="flex items-center gap-1.5 whitespace-nowrap font-display text-[13px] font-extrabold uppercase leading-none tracking-[0.06em] text-foreground sm:text-sm">
+        <span>PB</span>
+        <span class="bg-gradient-to-r from-accent-500 to-accent2-500 bg-clip-text text-transparent">Christian</span>
+        <span
+          class="inline-flex h-4 items-center rounded border border-accent-500/45 bg-accent-500/10 px-1.5 font-sans text-[9px] font-semibold
+                 leading-none tracking-[0.18em] text-accent-500"
+        >Hub</span>
+      </span>
+    </a>
+
+    <form role="search" class="ml-auto hidden max-w-sm flex-1 md:flex" (submit)="search($event, query.value)">
+      <label for="site-search" class="sr-only">{{ t().nav.search }}</label>
+      <div class="relative w-full">
+        <svg appIcon="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint-foreground"></svg>
+        <input
+          #query
+          id="site-search"
+          type="search"
+          name="q"
+          [placeholder]="t().nav.searchPlaceholder"
+          class="w-full rounded-lg border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-faint-foreground
+                 focus:border-accent-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+        />
+      </div>
+    </form>
+
+    <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 md:ml-0">
+      <a
+        [routerLink]="prefix() + '/search'"
+        class="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-hover hover:text-foreground
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 md:hidden"
+        [attr.aria-label]="t().nav.search"
+      >
+        <svg appIcon="search" class="h-4 w-4"></svg>
+      </a>
+
+      <nav [attr.aria-label]="t().nav.language" class="flex overflow-hidden rounded-lg border border-border-strong">
+        @for (option of localeLinks(); track option.id) {
+          <a
+            [routerLink]="option.href"
+            [queryParams]="option.queryParams"
+            [attr.hreflang]="option.id"
+            [attr.lang]="option.id"
+            [attr.aria-current]="locale() === option.id ? 'page' : null"
+            class="px-2.5 py-1 text-xs font-medium transition sm:py-1.5 focus-visible:outline-none
+                   focus-visible:ring-2 focus-visible:ring-accent-500"
+            [class.bg-accent-500]="locale() === option.id"
+            [class.text-white]="locale() === option.id"
+            [class.text-muted-foreground]="locale() !== option.id"
+            [class.hover:bg-surface-hover]="locale() !== option.id"
+          >
+            {{ option.label }}
+          </a>
+        }
+      </nav>
+
+      <button
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition
+               hover:bg-surface-hover hover:text-foreground focus-visible:outline-none
+               focus-visible:ring-2 focus-visible:ring-accent-500"
+        [attr.aria-label]="theme() === 'dark' ? t().theme.switchToLight : t().theme.switchToDark"
+        (click)="toggleTheme()"
+      >
+        <svg
+          [appIcon]="theme() === 'dark' ? 'sun' : 'moon'"
+          class="h-4 w-4 transition-transform duration-300 motion-safe:hover:rotate-45"
+        ></svg>
+      </button>
+    </div>
+  </div>
+</header>

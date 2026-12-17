@@ -1,0 +1,77 @@
+// Mirrors the API DTOs (Api/PBChristianApi/Application/CQRS/*/DTOs). Every text comes in both
+// languages; components pick one with shared/localized.ts.
+
+export interface CategoryNode {
+  id: string;
+  parentId: string | null;
+  slug: string;
+  icon: string;
+  nameEn: string;
+  nameRu: string;
+  descriptionEn: string;
+  descriptionRu: string;
+  sortOrder: number;
+  /** Published articles in this category and all its subcategories. */
+  articleCount: number;
+  children: CategoryNode[];
+}
+
+export interface CategoryRef {
+  slug: string;
+  nameEn: string;
+  nameRu: string;
+}
+
+export interface ArticleLink {
+  url: string;
+  titleEn: string | null;
+  titleRu: string | null;
+  noteEn: string | null;
+  noteRu: string | null;
+}
+
+export interface ArticleSummary {
+  id: string;
+  slug: string;
+  category: CategoryRef | null;
+  titleEn: string;
+  titleRu: string;
+  summaryEn: string;
+  summaryRu: string;
+  coverImageUrl: string | null;
+  hasVideo: boolean;
+  tags: string[];
+  isPublished: boolean;
+  publishedAt: string | null;
+  updatedAt: string;
+}
+
+export interface Paged<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface ArticleDetails {
+  id: string;
+  slug: string;
+  titleEn: string;
+  titleRu: string;
+  summaryEn: string;
+  summaryRu: string;
+  bodyEn: string;
+  bodyRu: string;
+  seoTitleEn: string;
+  seoTitleRu: string;
+  seoDescriptionEn: string;
+  seoDescriptionRu: string;
+  videoUrl: string | null;
+  coverImageUrl: string | null;
+  tags: string[];
+  links: ArticleLink[];
+  publishedAt: string | null;
+  updatedAt: string;
+  breadcrumbs: CategoryRef[];
+  related: ArticleSummary[];
+}

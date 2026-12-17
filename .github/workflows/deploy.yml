@@ -1,0 +1,72 @@
+name: Build and deploy
+
+# Same pipeline as pointcraftaws: build both images on GitHub's runners, push them to GHCR,
+# then SSH into the VM to pull and restart. Deploying is skipped until the VM secrets exist,
+# so pushes to main stay green while the server isn't set up yet.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  API_IMAGE: ghcr.io/${{ github.repository_owner }}/pbchristianhub-api
+  CLIENT_IMAGE: ghcr.io/${{ github.repository_owner }}/pbchristianhub-client
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push api
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Api/PBChristianApi
+          file: ./Api/PBChristianApi/WebAPI/Dockerfile
+          push: true
+          tags: ${{ env.API_IMAGE }}:latest
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build and push client
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Client/pbchristian-client
+          push: true
+          tags: ${{ env.CLIENT_IMAGE }}:latest
+          cache-from: type=gha,scope=client
+          cache-to: type=gha,mode=max,scope=client
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    env:
+      VM_HOST: ${{ secrets.VM_HOST }}
+    steps:
+      - name: Pull new images and restart on the VM
+        if: env.VM_HOST != ''
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ubuntu
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            cd ~/pbchristianhub
+            git pull
+            docker compose pull api client
+            docker compose up -d
+            # Caddyfile is a single-file bind mount: restart so Caddy sees a pulled change.
+            docker compose restart caddy
+            docker image prune -af

@@ -1,0 +1,632 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+/* Only the Cyrillic and Latin subsets — the site is RU/EN, so the other subsets are dead weight. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@theme {
+  /* typography: Inter for body text, Manrope for headings (both cover Cyrillic) */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* surfaces — depth hierarchy, darkest to lightest */
+  --color-background: #08090d;
+  --color-surface: #0c0e13;
+  --color-surface-alt: #0f1117;
+  --color-surface-elevated: #14171f;
+  --color-surface-hover: #1a1e27;
+
+  /* borders */
+  --color-border: #1e222b;
+  --color-border-strong: #272c37;
+
+  /* text */
+  --color-foreground: #f2f3f5;
+  --color-muted-foreground: #9aa0ab;
+  --color-faint-foreground: #5b616d;
+
+  /* accent: blue -> cyan */
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #0ea5e9;
+  --color-accent-600: #0284c7;
+  --color-accent2-400: #22d3ee;
+  --color-accent2-500: #06b6d4;
+  --color-accent2-600: #0891b2;
+
+  /* status */
+  --color-online: #22c55e;
+  --color-danger: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-busy: #eab308;
+}
+
+/* Palette overrides — swap the values of the same tokens per [data-theme].
+   Component templates only ever reference the token names above, so adding a
+   new palette here is the only change needed to introduce it. */
+[data-theme='light'] {
+  --color-background: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f5f9;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #e7ebf0;
+
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --color-foreground: #10131a;
+  --color-muted-foreground: #4b5563;
+  --color-faint-foreground: #8a93a2;
+
+  --color-online: #16a34a;
+  --color-danger: #dc2626;
+  --color-danger-600: #b91c1c;
+  --color-busy: #a16207;
+}
+
+/* Used by RevealOnScroll (src/app/shared/reveal-on-scroll.directive.ts) — applied
+   client-side only, so server-rendered content is never hidden without JS. */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  filter: blur(8px);
+}
+
+.reveal-transition {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base polish ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Anchored sections land below the sticky header instead of under it. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent-500) 35%, transparent);
+    color: var(--color-foreground);
+  }
+}
+
+/* ---------- Decorative utilities ---------- */
+
+/* Faint engineering grid that fades out towards the edges (hero, page headers). */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* Hero variant: grid visible near the edges, faded out behind the centred text. */
+.bg-grid-edges {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, transparent 35%, #000 85%);
+}
+
+/* Gradient hairline border that lights up on hover; put on a card with `relative`. */
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-accent-500) 70%, transparent),
+    transparent 40%,
+    transparent 60%,
+    color-mix(in oklab, var(--color-accent2-500) 60%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-glow:hover::before,
+.card-glow:focus-within::before {
+  opacity: 1;
+}
+
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--color-accent-400), var(--color-accent2-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Motion effects (all disabled under prefers-reduced-motion) ---------- */
+
+/* Slowly drifting aurora blobs behind the hero. */
+@keyframes aurora-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3rem, 2rem) scale(1.1); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-3rem, 3rem) scale(1.12); }
+}
+@keyframes aurora-c {
+  0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+  50% { transform: translate(-2rem, -2rem); opacity: 1; }
+}
+.aurora-a { animation: aurora-a 18s ease-in-out infinite; }
+.aurora-b { animation: aurora-b 22s ease-in-out infinite; }
+.aurora-c { animation: aurora-c 16s ease-in-out infinite; }
+
+/* Light sweep across the primary call-to-action. */
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  animation: shine 4.5s ease-in-out infinite 1.5s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animated gradient text (eyebrows, accent words). */
+@keyframes gradient-pan {
+  to { background-position: 200% center; }
+}
+.text-gradient-animated {
+  background-image: linear-gradient(90deg, var(--color-accent-400), var(--color-accent2-400), #a78bfa, var(--color-accent-400));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s linear infinite;
+}
+
+/* Infinite marquee: the track holds the list twice and scrolls by half its width. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Cursor spotlight on cards — position comes from the Spotlight directive (--mx/--my). */
+.spotlight {
+  --mx: 50%;
+  --my: 50%;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    22rem circle at var(--mx) var(--my),
+    color-mix(in oklab, var(--color-accent-500) 12%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Reading progress bar in the sticky header (CSS scroll-driven animation; hidden where unsupported). */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .scroll-progress {
+    display: block;
+    transform-origin: 0 50%;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Gentle float for decorative chips. */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-a, .aurora-b, .aurora-c, .btn-shine::after, .text-gradient-animated,
+  .marquee-track, .float-y {
+    animation: none;
+  }
+}
+
+/* ---------- Premium finish ---------- */
+
+/* Card surface with depth: soft top-down gradient, 1px inner top highlight, layered shadow. */
+.surface-card {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-surface-elevated) 85%, transparent),
+    var(--color-surface) 55%
+  );
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklab, var(--color-foreground) 7%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 12px 32px -16px rgb(0 0 0 / 0.35);
+}
+
+/* Fine film grain over large dark areas; keeps gradients from banding. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Hairline that fades to nothing at both ends — a section separator. */
+.divider-glow {
+  position: relative;
+}
+.divider-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  margin-inline: auto;
+  max-width: 72rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-accent-500) 45%, var(--color-border-strong)) 50%,
+    transparent
+  );
+  opacity: 0.7;
+}
+
+/* Glossy top edge for gradient buttons. */
+.btn-gloss {
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.12),
+    0 8px 24px -6px color-mix(in oklab, var(--color-accent-500) 55%, transparent);
+}
+
+/* Oversized outlined wordmark behind the footer. */
+.wordmark-ghost {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-foreground) 9%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--color-foreground) 5%, transparent), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+
+/* Thin themed scrollbar. */
+html {
+  scrollbar-color: var(--color-border-strong) var(--color-background);
+  scrollbar-width: thin;
+}
+
+/* Soft light rising from the line that closes the hero — a flat glow, no shape. */
+.floor-glow {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14rem;
+  background:
+    radial-gradient(ellipse max(45%, 16rem) 100% at 50% 100%, color-mix(in oklab, var(--color-accent-500) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse max(18%, 8rem) 55% at 50% 100%, color-mix(in oklab, var(--color-accent2-400) 14%, transparent), transparent 75%);
+}
+.floor-glow::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 10%,
+    color-mix(in oklab, var(--color-accent-400) 70%, transparent) 50%,
+    transparent 90%
+  );
+}
+
+/* A beam of light travelling around the border (contact form). */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam-spin {
+  to { --beam-angle: 360deg; }
+}
+.border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 250deg,
+    var(--color-accent-400) 320deg,
+    var(--color-accent2-400) 345deg,
+    #a78bfa 358deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Subtle 3D tilt towards the cursor; angles come from the Spotlight directive. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam::before {
+    animation: none;
+    background: none;
+  }
+}
+
+/* ---------- Article body (rendered Markdown, see shared/markdown.ts) ---------- */
+.article-body {
+  color: var(--color-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 48rem;
+}
+.article-body > * + * {
+  margin-top: 1.1em;
+}
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  position: relative;
+  font-weight: 700;
+  line-height: 1.3;
+  scroll-margin-top: 5.5rem;
+}
+.article-body h2 {
+  margin-top: 2.2em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.6rem;
+}
+.article-body h3 {
+  margin-top: 1.8em;
+  font-size: 1.25rem;
+}
+.article-body h4 {
+  margin-top: 1.5em;
+  font-size: 1.05rem;
+}
+.article-body .heading-anchor {
+  position: absolute;
+  left: -1.1em;
+  color: var(--color-faint-foreground);
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.article-body :is(h2, h3, h4):hover .heading-anchor {
+  opacity: 1;
+}
+.article-body a {
+  color: var(--color-accent-400);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-accent-500) 45%, transparent);
+  text-underline-offset: 3px;
+}
+.article-body a:hover {
+  text-decoration-color: var(--color-accent-500);
+}
+.article-body a.wiki-link {
+  color: var(--color-accent2-400);
+}
+[data-theme='light'] .article-body a {
+  color: var(--color-accent-600);
+}
+[data-theme='light'] .article-body a.wiki-link {
+  color: var(--color-accent2-600);
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 1.5em;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+.article-body li + li {
+  margin-top: 0.35em;
+}
+.article-body blockquote {
+  border-left: 3px solid var(--color-accent-500);
+  background: var(--color-surface);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.75em 1.1em;
+  color: var(--color-muted-foreground);
+  font-style: italic;
+}
+.article-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+}
+.article-body pre {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1em 1.1em;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.article-body pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.article-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+}
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.article-body th,
+.article-body td {
+  border: 1px solid var(--color-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.article-body th {
+  background: var(--color-surface);
+}
+.article-body hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Admin form controls ---------- */
+.form-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-muted-foreground);
+}
+.form-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-foreground);
+}
+.form-input:focus {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: -1px;
+  border-color: var(--color-accent-500);
+}

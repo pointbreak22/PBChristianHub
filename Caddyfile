@@ -1,0 +1,18 @@
+# TODO: replace pbchristianhub.com with the real domain once it's registered (DNS A records for
+# @ and www → the VM's IP). Caddy gets and renews the HTTPS certificates by itself.
+pbchristianhub.com {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	handle {
+		reverse_proxy client:4000
+	}
+}
+
+# www permanently redirects (301) to the main domain, keeping the path and query.
+www.pbchristianhub.com {
+	redir https://pbchristianhub.com{uri} permanent
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /login
+
+# TODO: update when the real domain is chosen (also core/seo/site.ts, Site__BaseUrl, Caddyfile, angular.json allowedHosts).
+Sitemap: https://pbchristianhub.com/sitemap.xml

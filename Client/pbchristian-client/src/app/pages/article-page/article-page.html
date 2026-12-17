@@ -1,0 +1,124 @@
+@if (article(); as a) {
+  <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
+    <article class="min-w-0">
+      <app-breadcrumbs [items]="crumbs()" />
+
+      <header class="mt-4 border-b border-border pb-6">
+        <h1 class="text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">{{ title() }}</h1>
+        @if (summary()) {
+          <p class="mt-3 max-w-3xl text-lg text-muted-foreground">{{ summary() }}</p>
+        }
+        <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-faint-foreground">
+          @if (a.publishedAt) {
+            <span>{{ t().article.published }}: <time [attr.datetime]="a.publishedAt">{{ a.publishedAt | date: 'longDate' : 'UTC' : locale() }}</time></span>
+          }
+          <span>{{ t().article.updated }}: <time [attr.datetime]="a.updatedAt">{{ a.updatedAt | date: 'longDate' : 'UTC' : locale() }}</time></span>
+        </p>
+      </header>
+
+      @if (!translated()) {
+        <p class="mt-6 rounded-xl border border-busy/40 bg-busy/10 px-4 py-3 text-sm text-foreground" role="note">{{ t().article.missingTranslation }}</p>
+      }
+
+      @if (videoEmbed(); as embed) {
+        <section class="mt-6" [attr.aria-label]="t().article.video">
+          <div class="aspect-video overflow-hidden rounded-2xl border border-border bg-surface">
+            <iframe
+              [src]="embed"
+              [title]="title()"
+              class="h-full w-full"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+      } @else if (a.videoUrl) {
+        <a [href]="a.videoUrl" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">
+          <svg appIcon="play" class="h-4 w-4 text-accent2-500"></svg>{{ t().article.watchVideo }}
+        </a>
+      }
+
+      @if (toc().length > 1) {
+        <nav class="mt-6 rounded-xl border border-border bg-surface p-4 xl:hidden" [attr.aria-label]="t().article.contents">
+          <p class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">{{ t().article.contents }}</p>
+          <ol class="mt-2 space-y-1 text-sm">
+            @for (entry of toc(); track entry.id) {
+              <li [class.pl-4]="entry.level === 3"><a [routerLink]="[]" [fragment]="entry.id" class="text-muted-foreground hover:text-foreground">{{ entry.text }}</a></li>
+            }
+          </ol>
+        </nav>
+      }
+
+      <div class="article-body mt-8" [innerHTML]="bodyHtml()" (click)="onBodyClick($event)"></div>
+
+      @if (a.links.length) {
+        <section class="mt-12" aria-labelledby="links-heading">
+          <h2 id="links-heading" class="text-xl font-bold text-foreground">{{ t().article.links }}</h2>
+          <ul class="mt-4 space-y-3">
+            @for (link of a.links; track $index) {
+              <li class="flex gap-3">
+                <svg appIcon="link" class="mt-1 h-4 w-4 shrink-0 text-accent-500"></svg>
+                <div>
+                  <a [href]="link.url" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-accent-500/50 underline-offset-4 hover:decoration-accent-500">{{ linkTitle(link) }}</a>
+                  @if (linkNote(link)) {
+                    <p class="text-sm text-muted-foreground">{{ linkNote(link) }}</p>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (a.tags.length) {
+        <ul class="mt-10 flex flex-wrap gap-2" [attr.aria-label]="t().article.tags">
+          @for (tag of a.tags; track tag) {
+            <li>
+              <a [routerLink]="prefix() + '/search'" [queryParams]="{ q: tag }" class="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:text-foreground">
+                <svg appIcon="tag" class="h-3 w-3"></svg>{{ tag }}
+              </a>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (a.related.length) {
+        <section class="mt-14 border-t border-border pt-8" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="text-xl font-bold text-foreground">{{ t().article.related }}</h2>
+          <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+            @for (item of a.related; track item.id) {
+              <li><app-article-card [article]="item" /></li>
+            }
+          </ul>
+        </section>
+      }
+    </article>
+
+    @if (toc().length > 1) {
+      <aside class="hidden xl:block">
+        <nav class="sticky top-24" [attr.aria-label]="t().article.contents">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-faint-foreground">
+            <svg appIcon="list" class="h-3.5 w-3.5"></svg>{{ t().article.contents }}
+          </p>
+          <ol class="mt-3 space-y-1.5 border-l border-border text-sm">
+            @for (entry of toc(); track entry.id) {
+              <li [class.pl-6]="entry.level === 3" [class.pl-3]="entry.level === 2">
+                <a [routerLink]="[]" [fragment]="entry.id" class="block text-muted-foreground hover:text-foreground">{{ entry.text }}</a>
+              </li>
+            }
+          </ol>
+        </nav>
+      </aside>
+    }
+  </div>
+} @else if (article() === null) {
+  <div class="py-16 text-center">
+    <h1 class="text-2xl font-bold text-foreground">{{ t().notFound.title }}</h1>
+    <p class="mt-2 text-muted-foreground">{{ t().notFound.text }}</p>
+    <a [routerLink]="home()" class="mt-6 inline-flex rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600">{{ t().notFound.back }}</a>
+  </div>
+} @else {
+  <p class="text-sm text-faint-foreground">{{ t().common.loading }}</p>
+}

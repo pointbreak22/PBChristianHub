@@ -1,0 +1,14 @@
+{
+  "name": "PBChristian Hub",
+  "short_name": "PBChristian",
+  "description": "Исследования Библии: наука, история, программирование и изучение текста.",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "ru",
+  "display": "browser",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "icons": [
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

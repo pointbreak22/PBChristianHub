@@ -1,0 +1,50 @@
+<section class="grain relative isolate overflow-hidden rounded-3xl border border-border bg-surface px-6 py-14 sm:px-10 sm:py-20">
+  <div aria-hidden="true" class="bg-grid-edges absolute inset-0 -z-10"></div>
+  <div aria-hidden="true" class="aurora-a absolute -left-24 -top-24 -z-10 h-72 w-72 rounded-full bg-accent-500/20 blur-3xl"></div>
+  <div aria-hidden="true" class="aurora-b absolute -bottom-24 right-0 -z-10 h-72 w-72 rounded-full bg-accent2-500/20 blur-3xl"></div>
+
+  <p class="text-gradient-animated text-sm font-semibold uppercase tracking-[0.18em]">{{ t().home.eyebrow }}</p>
+  <h1 class="mt-4 max-w-3xl text-3xl font-extrabold leading-tight text-foreground sm:text-5xl">{{ t().home.title }}</h1>
+  <p class="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">{{ t().home.subtitle }}</p>
+</section>
+
+<section class="mt-12" aria-labelledby="sections-heading">
+  <h2 id="sections-heading" class="text-xl font-bold text-foreground sm:text-2xl">{{ t().home.sectionsHeading }}</h2>
+  <ul class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    @for (node of categories(); track node.id) {
+      <li>
+        <a
+          [routerLink]="prefix() + '/category/' + node.slug"
+          class="card-glow surface-card relative flex h-full flex-col rounded-2xl border border-border p-5 transition hover:border-border-strong
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+        >
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500">
+            <svg [appIcon]="node.icon" class="h-5 w-5"></svg>
+          </span>
+          <span class="mt-4 font-display text-base font-semibold text-foreground">{{ name(node) }}</span>
+          @if (description(node)) {
+            <span class="mt-1.5 text-sm text-muted-foreground">{{ description(node) }}</span>
+          }
+          <span class="mt-auto pt-4 text-xs text-faint-foreground">{{ t().category.articleCount(node.articleCount) }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="mt-12" aria-labelledby="latest-heading">
+  <h2 id="latest-heading" class="text-xl font-bold text-foreground sm:text-2xl">{{ t().home.latestHeading }}</h2>
+  @if (latest(); as items) {
+    @if (items.length) {
+      <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        @for (article of items; track article.id) {
+          <li><app-article-card [article]="article" /></li>
+        }
+      </ul>
+    } @else {
+      <p class="mt-5 text-sm text-muted-foreground">{{ t().home.empty }}</p>
+    }
+  } @else {
+    <p class="mt-5 text-sm text-faint-foreground">{{ t().common.loading }}</p>
+  }
+</section>
