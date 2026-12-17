@@ -30,6 +30,15 @@ export interface ArticleLink {
   noteRu: string | null;
 }
 
+/** Another of the author's videos on the same topic (shown as "Видео по теме"). */
+export interface ArticleVideo {
+  url: string;
+  titleEn: string | null;
+  titleRu: string | null;
+  /** 'ru' / 'en' = only on that language version of the site; '' or null = both. */
+  language: string | null;
+}
+
 export interface ArticleSummary {
   id: string;
   slug: string;
@@ -67,9 +76,12 @@ export interface ArticleDetails {
   seoDescriptionEn: string;
   seoDescriptionRu: string;
   videoUrl: string | null;
+  /** English-language version of the main video, shown on /en instead of videoUrl. */
+  videoUrlEn: string | null;
   coverImageUrl: string | null;
   tags: string[];
   links: ArticleLink[];
+  videos: ArticleVideo[];
   publishedAt: string | null;
   updatedAt: string;
   breadcrumbs: CategoryRef[];

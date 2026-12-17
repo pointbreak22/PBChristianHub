@@ -22,8 +22,12 @@ public class SaveArticleCommandHandler(IArticleRepository articles, ICategoryRep
             throw new ValidationException("Category not found.");
         if (!string.IsNullOrWhiteSpace(dto.VideoUrl) && !Uri.TryCreate(dto.VideoUrl.Trim(), UriKind.Absolute, out _))
             throw new ValidationException("Video link must be an absolute URL.");
+        if (!string.IsNullOrWhiteSpace(dto.VideoUrlEn) && !Uri.TryCreate(dto.VideoUrlEn.Trim(), UriKind.Absolute, out _))
+            throw new ValidationException("English video link must be an absolute URL.");
         if ((dto.Links ?? []).Any(l => !Uri.TryCreate(l.Url?.Trim(), UriKind.Absolute, out _)))
             throw new ValidationException("Every additional link needs an absolute URL.");
+        if ((dto.Videos ?? []).Any(v => !Uri.TryCreate(v.Url?.Trim(), UriKind.Absolute, out _)))
+            throw new ValidationException("Every related video needs an absolute URL.");
 
         var slug = Slug.From(!string.IsNullOrWhiteSpace(dto.Slug) ? dto.Slug
             : !string.IsNullOrWhiteSpace(dto.TitleEn) ? dto.TitleEn : dto.TitleRu);
@@ -72,6 +76,7 @@ public class SaveArticleCommandHandler(IArticleRepository articles, ICategoryRep
         article.SeoDescriptionEn = dto.SeoDescriptionEn?.Trim() ?? "";
         article.SeoDescriptionRu = dto.SeoDescriptionRu?.Trim() ?? "";
         article.VideoUrl = string.IsNullOrWhiteSpace(dto.VideoUrl) ? null : dto.VideoUrl.Trim();
+        article.VideoUrlEn = string.IsNullOrWhiteSpace(dto.VideoUrlEn) ? null : dto.VideoUrlEn.Trim();
         article.CoverImageUrl = string.IsNullOrWhiteSpace(dto.CoverImageUrl) ? null : dto.CoverImageUrl.Trim();
         article.Tags = (dto.Tags ?? []).Select(t => t.Trim()).Where(t => t.Length > 0).Distinct().ToList();
         // Replaced wholesale: the editor always sends the full list in display order.
@@ -83,6 +88,15 @@ public class SaveArticleCommandHandler(IArticleRepository articles, ICategoryRep
             TitleRu = l.TitleRu?.Trim() ?? "",
             NoteEn = l.NoteEn?.Trim() ?? "",
             NoteRu = l.NoteRu?.Trim() ?? "",
+            SortOrder = i,
+        }));
+        article.Videos.Clear();
+        article.Videos.AddRange((dto.Videos ?? []).Select((v, i) => new ArticleVideo
+        {
+            Url = v.Url.Trim(),
+            TitleEn = v.TitleEn?.Trim() ?? "",
+            TitleRu = v.TitleRu?.Trim() ?? "",
+            Language = v.Language is "ru" or "en" ? v.Language : "",
             SortOrder = i,
         }));
         if (dto.IsPublished && !article.IsPublished) article.PublishedAt ??= now;

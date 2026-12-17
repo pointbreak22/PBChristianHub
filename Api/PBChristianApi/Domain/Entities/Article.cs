@@ -29,11 +29,17 @@ public class Article
 
     /// <summary>Attached video (YouTube, Vimeo, Rutube…), embedded on the article page.</summary>
     public string? VideoUrl { get; set; }
+    /// <summary>Optional English-language version of the main video (e.g. from an English channel);
+    /// the /en page shows it instead of <see cref="VideoUrl"/>.</summary>
+    public string? VideoUrlEn { get; set; }
     /// <summary>Optional cover picture (absolute URL or a path under the client's public/).</summary>
     public string? CoverImageUrl { get; set; }
     public List<string> Tags { get; set; } = [];
     /// <summary>Links to additional material, shown under the article.</summary>
     public List<ArticleLink> Links { get; set; } = [];
+
+    /// <summary>More videos on the same topic, shown under the article as "Видео по теме".</summary>
+    public List<ArticleVideo> Videos { get; set; } = [];
 
     public bool IsPublished { get; set; }
     public DateTime CreatedAt { get; set; }

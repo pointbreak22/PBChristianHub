@@ -1,4 +1,4 @@
-import { ArticleLink } from './content';
+import { ArticleLink, ArticleVideo } from './content';
 
 export interface ArticleEdit {
   id: string | null;
@@ -15,9 +15,11 @@ export interface ArticleEdit {
   seoDescriptionEn: string;
   seoDescriptionRu: string;
   videoUrl: string | null;
+  videoUrlEn: string | null;
   coverImageUrl: string | null;
   tags: string[];
   links: ArticleLink[];
+  videos: ArticleVideo[];
   isPublished: boolean;
   revisionNote?: string | null;
   createdAt?: string | null;

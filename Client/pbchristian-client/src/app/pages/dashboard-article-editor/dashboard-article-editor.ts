@@ -7,7 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { startWith } from 'rxjs';
 import { Icon } from '../../components/icon/icon';
 import { ArticleEdit, ArticleRevision } from '../../interfaces/admin';
-import { ArticleLink, CategoryNode } from '../../interfaces/content';
+import { ArticleLink, ArticleVideo, CategoryNode } from '../../interfaces/content';
 import { Locale } from '../../interfaces/locale';
 import { renderMarkdown } from '../../shared/markdown';
 import { toEmbedUrl } from '../../shared/video-embed';
@@ -54,6 +54,7 @@ export class DashboardArticleEditor {
     slug: this.fb.control(''),
     isPublished: this.fb.control(false),
     videoUrl: this.fb.control(''),
+    videoUrlEn: this.fb.control(''),
     coverImageUrl: this.fb.control(''),
     tags: this.fb.control(''),
     titleRu: this.fb.control(''),
@@ -68,6 +69,7 @@ export class DashboardArticleEditor {
     seoDescriptionEn: this.fb.control(''),
     revisionNote: this.fb.control(''),
     links: this.fb.array<ReturnType<DashboardArticleEditor['linkGroup']>>([]),
+    videos: this.fb.array<ReturnType<DashboardArticleEditor['videoGroup']>>([]),
   });
 
   private readonly value = toSignal(this.form.valueChanges.pipe(startWith(this.form.getRawValue())), {
@@ -84,9 +86,23 @@ export class DashboardArticleEditor {
     const url = this.value().videoUrl?.trim();
     return !url || toEmbedUrl(url) !== null;
   });
+  protected readonly videoEnRecognized = computed(() => {
+    const url = this.value().videoUrlEn?.trim();
+    return !url || toEmbedUrl(url) !== null;
+  });
 
   get links(): FormArray {
     return this.form.controls.links;
+  }
+
+  get videos(): FormArray {
+    return this.form.controls.videos;
+  }
+
+  /** Per related video: is the URL from a host the public page can embed? */
+  protected videoUrlRecognized(index: number): boolean {
+    const url = (this.value().videos?.[index]?.url ?? '').trim();
+    return !url || toEmbedUrl(url) !== null;
   }
 
   constructor() {
@@ -98,6 +114,7 @@ export class DashboardArticleEditor {
       if (id === 'new') {
         this.form.reset();
         this.links.clear();
+        this.videos.clear();
         this.loaded.set(true);
         return;
       }
@@ -128,6 +145,22 @@ export class DashboardArticleEditor {
     this.links.insert(target, control);
   }
 
+  addVideo(video?: ArticleVideo): void {
+    this.videos.push(this.videoGroup(video));
+  }
+
+  removeVideo(index: number): void {
+    this.videos.removeAt(index);
+  }
+
+  moveVideo(index: number, delta: number): void {
+    const target = index + delta;
+    if (target < 0 || target >= this.videos.length) return;
+    const control = this.videos.at(index);
+    this.videos.removeAt(index);
+    this.videos.insert(target, control);
+  }
+
   save(): void {
     if (this.form.invalid || this.saving()) {
       this.form.markAllAsTouched();
@@ -146,6 +179,7 @@ export class DashboardArticleEditor {
       slug: v.slug || null,
       isPublished: v.isPublished,
       videoUrl: v.videoUrl || null,
+      videoUrlEn: v.videoUrlEn || null,
       coverImageUrl: v.coverImageUrl || null,
       tags: v.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
       titleRu: v.titleRu,
@@ -160,6 +194,7 @@ export class DashboardArticleEditor {
       seoDescriptionEn: v.seoDescriptionEn,
       revisionNote: v.revisionNote || null,
       links: v.links as ArticleLink[],
+      videos: v.videos as ArticleVideo[],
     };
 
     this.saving.set(true);
@@ -203,6 +238,7 @@ export class DashboardArticleEditor {
       slug: a.slug ?? '',
       isPublished: a.isPublished,
       videoUrl: a.videoUrl ?? '',
+      videoUrlEn: a.videoUrlEn ?? '',
       coverImageUrl: a.coverImageUrl ?? '',
       tags: a.tags.join(', '),
       titleRu: a.titleRu,
@@ -218,6 +254,17 @@ export class DashboardArticleEditor {
     });
     this.links.clear();
     for (const link of a.links) this.addLink(link);
+    this.videos.clear();
+    for (const video of a.videos ?? []) this.addVideo(video);
+  }
+
+  private videoGroup(video?: ArticleVideo) {
+    return this.fb.group({
+      url: this.fb.control(video?.url ?? '', Validators.required),
+      titleRu: this.fb.control(video?.titleRu ?? ''),
+      titleEn: this.fb.control(video?.titleEn ?? ''),
+      language: this.fb.control(video?.language ?? ''),
+    });
   }
 
   private linkGroup(link?: ArticleLink) {

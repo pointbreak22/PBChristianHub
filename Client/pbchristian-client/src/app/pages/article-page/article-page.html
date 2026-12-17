@@ -34,8 +34,8 @@
             ></iframe>
           </div>
         </section>
-      } @else if (a.videoUrl) {
-        <a [href]="a.videoUrl" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">
+      } @else if (mainVideo(); as videoUrl) {
+        <a [href]="videoUrl" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">
           <svg appIcon="play" class="h-4 w-4 text-accent2-500"></svg>{{ t().article.watchVideo }}
         </a>
       }
@@ -52,6 +52,40 @@
       }
 
       <div class="article-body mt-8" [innerHTML]="bodyHtml()" (click)="onBodyClick($event)"></div>
+
+      @if (moreVideos().length) {
+        <section class="mt-12" aria-labelledby="videos-heading">
+          <h2 id="videos-heading" class="flex items-center gap-2 text-xl font-bold text-foreground">
+            <svg appIcon="play" class="h-5 w-5 text-accent2-500"></svg>{{ t().article.moreVideos }}
+          </h2>
+          <ul class="mt-4 flex flex-wrap items-start gap-4">
+            @for (video of moreVideos(); track $index) {
+              <li [class]="video.vertical ? 'w-44 sm:w-52' : 'w-full sm:w-96'">
+                @if (video.embed) {
+                  <div class="overflow-hidden rounded-xl border border-border bg-surface" [class]="video.vertical ? 'aspect-[9/16]' : 'aspect-video'">
+                    <iframe
+                      [src]="video.embed"
+                      [title]="video.title || title()"
+                      class="h-full w-full"
+                      loading="lazy"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                  @if (video.title) {
+                    <p class="mt-2 text-sm text-muted-foreground">{{ video.title }}</p>
+                  }
+                } @else {
+                  <a [href]="video.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">
+                    <svg appIcon="play" class="h-4 w-4 text-accent2-500"></svg>{{ video.title || t().article.watchVideo }}
+                  </a>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
 
       @if (a.links.length) {
         <section class="mt-12" aria-labelledby="links-heading">

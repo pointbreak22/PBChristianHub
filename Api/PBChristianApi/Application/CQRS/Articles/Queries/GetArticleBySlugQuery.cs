@@ -31,7 +31,7 @@ public class GetArticleBySlugQueryHandler(ICategoryRepository categories, IArtic
         return new ArticleDetailsDto(
             article.Id, article.Slug, article.TitleEn, article.TitleRu, article.SummaryEn, article.SummaryRu,
             article.BodyEn, article.BodyRu, article.SeoTitleEn, article.SeoTitleRu, article.SeoDescriptionEn,
-            article.SeoDescriptionRu, article.VideoUrl, article.CoverImageUrl, article.Tags, ArticleMapping.Links(article), article.PublishedAt,
+            article.SeoDescriptionRu, article.VideoUrl, article.VideoUrlEn, article.CoverImageUrl, article.Tags, ArticleMapping.Links(article), ArticleMapping.Videos(article), article.PublishedAt,
             article.UpdatedAt, breadcrumbs, related);
     }
 }

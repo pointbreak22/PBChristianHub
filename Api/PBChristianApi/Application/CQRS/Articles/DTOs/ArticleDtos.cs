@@ -6,6 +6,9 @@ public record CategoryRefDto(string Slug, string NameEn, string NameRu);
 
 public record ArticleLinkDto(string Url, string? TitleEn, string? TitleRu, string? NoteEn, string? NoteRu);
 
+/// <summary>Language: "ru" / "en" = only on that version of the site, "" or null = both.</summary>
+public record ArticleVideoDto(string Url, string? TitleEn, string? TitleRu, string? Language);
+
 public record ArticleSummaryDto(
     Guid Id,
     string Slug,
@@ -37,9 +40,11 @@ public record ArticleDetailsDto(
     string SeoDescriptionEn,
     string SeoDescriptionRu,
     string? VideoUrl,
+    string? VideoUrlEn,
     string? CoverImageUrl,
     List<string> Tags,
     List<ArticleLinkDto> Links,
+    List<ArticleVideoDto> Videos,
     DateTime? PublishedAt,
     DateTime UpdatedAt,
     /// <summary>Root category → … → the article's own category.</summary>
@@ -62,9 +67,11 @@ public record ArticleEditDto(
     string? SeoDescriptionEn,
     string? SeoDescriptionRu,
     string? VideoUrl,
+    string? VideoUrlEn,
     string? CoverImageUrl,
     List<string>? Tags,
     List<ArticleLinkDto>? Links,
+    List<ArticleVideoDto>? Videos,
     bool IsPublished,
     /// <summary>Edit summary stored with the revision (input only).</summary>
     string? RevisionNote,

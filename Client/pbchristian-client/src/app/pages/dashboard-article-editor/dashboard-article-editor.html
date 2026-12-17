@@ -40,9 +40,16 @@
         <input id="f-slug" formControlName="slug" placeholder="из заголовка, если пусто" class="form-input" />
       </div>
       <div class="md:col-span-2">
-        <label class="form-label" for="f-video">Ссылка на видео (YouTube, Vimeo, Rutube)</label>
+        <label class="form-label" for="f-video">Основное видео — русское (YouTube, Vimeo, Rutube)</label>
         <input id="f-video" formControlName="videoUrl" type="url" placeholder="https://youtu.be/…" class="form-input" />
         @if (!videoRecognized()) {
+          <p class="mt-1 text-xs text-busy">Сервис не распознан — на странице будет обычная ссылка вместо плеера.</p>
+        }
+      </div>
+      <div class="md:col-span-2">
+        <label class="form-label" for="f-video-en">Основное видео — английская версия (необязательно)</label>
+        <input id="f-video-en" formControlName="videoUrlEn" type="url" placeholder="показывается на /en вместо русского" class="form-input" />
+        @if (!videoEnRecognized()) {
           <p class="mt-1 text-xs text-busy">Сервис не распознан — на странице будет обычная ссылка вместо плеера.</p>
         }
       </div>
@@ -118,6 +125,49 @@
       @if (preview()) {
         <div class="article-body mt-4 rounded-lg border border-border bg-background p-5" [innerHTML]="previewHtml()"></div>
       }
+    </section>
+
+    <!-- More videos on the same topic (stored in the ArticleVideos table) -->
+    <section class="rounded-xl border border-border bg-surface p-5" formArrayName="videos">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold text-foreground">Видео по теме</h2>
+          <p class="mt-0.5 text-xs text-faint-foreground">Другие ваши видео на эту же тему — показываются под статьёй.</p>
+        </div>
+        <button type="button" (click)="addVideo()" class="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-sm text-foreground hover:bg-surface-hover">
+          <svg appIcon="plus" class="h-4 w-4"></svg>Добавить
+        </button>
+      </div>
+      <ol class="mt-4 space-y-4">
+        @for (video of videos.controls; track video; let i = $index) {
+          <li [formGroupName]="i" class="grid gap-3 rounded-lg border border-border p-4 md:grid-cols-2">
+            <div class="md:col-span-2">
+              <label class="form-label" [for]="'v-url-' + i">Ссылка на видео *</label>
+              <input [id]="'v-url-' + i" formControlName="url" type="url" placeholder="https://youtube.com/shorts/…" class="form-input" />
+              @if (!videoUrlRecognized(i)) {
+                <p class="mt-1 text-xs text-busy">Сервис не распознан — на странице будет обычная ссылка вместо плеера.</p>
+              }
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label" [for]="'v-lang-' + i">Язык видео</label>
+              <select [id]="'v-lang-' + i" formControlName="language" class="form-input">
+                <option value="">Показывать на обеих версиях сайта</option>
+                <option value="ru">Русское — только на русской версии</option>
+                <option value="en">Английское — только на английской версии (/en)</option>
+              </select>
+            </div>
+            <div><label class="form-label" [for]="'v-tru-' + i">Подпись (RU)</label><input [id]="'v-tru-' + i" formControlName="titleRu" class="form-input" /></div>
+            <div><label class="form-label" [for]="'v-ten-' + i">Caption (EN)</label><input [id]="'v-ten-' + i" formControlName="titleEn" class="form-input" /></div>
+            <div class="flex gap-2 md:col-span-2">
+              <button type="button" (click)="moveVideo(i, -1)" class="rounded border border-border px-2 py-1 text-xs text-muted-foreground hover:text-foreground" aria-label="Выше">↑</button>
+              <button type="button" (click)="moveVideo(i, 1)" class="rounded border border-border px-2 py-1 text-xs text-muted-foreground hover:text-foreground" aria-label="Ниже">↓</button>
+              <button type="button" (click)="removeVideo(i)" class="ml-auto rounded border border-border px-2 py-1 text-xs text-danger hover:bg-danger/10">Удалить</button>
+            </div>
+          </li>
+        } @empty {
+          <li class="text-sm text-faint-foreground">Дополнительных видео нет.</li>
+        }
+      </ol>
     </section>
 
     <!-- Additional-material links (stored in the ArticleLinks table) -->

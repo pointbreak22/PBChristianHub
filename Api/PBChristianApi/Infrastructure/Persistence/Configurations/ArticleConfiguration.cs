@@ -24,6 +24,7 @@ public class ArticleConfiguration : IEntityTypeConfiguration<Article>
         builder.Property(x => x.SeoDescriptionEn).IsRequired().HasMaxLength(500);
         builder.Property(x => x.SeoDescriptionRu).IsRequired().HasMaxLength(500);
         builder.Property(x => x.VideoUrl).HasMaxLength(500);
+        builder.Property(x => x.VideoUrlEn).HasMaxLength(500);
         builder.Property(x => x.CoverImageUrl).HasMaxLength(500);
 
         builder.Property(x => x.Tags)
@@ -43,6 +44,19 @@ public class ArticleConfiguration : IEntityTypeConfiguration<Article>
             link.Property(x => x.NoteRu).IsRequired().HasMaxLength(500);
         });
         builder.Navigation(x => x.Links).AutoInclude();
+
+        builder.OwnsMany(x => x.Videos, video =>
+        {
+            video.ToTable("ArticleVideos");
+            video.WithOwner().HasForeignKey("ArticleId");
+            video.Property<int>("Id");
+            video.HasKey("Id");
+            video.Property(x => x.Url).IsRequired().HasMaxLength(500);
+            video.Property(x => x.TitleEn).IsRequired().HasMaxLength(300);
+            video.Property(x => x.TitleRu).IsRequired().HasMaxLength(300);
+            video.Property(x => x.Language).IsRequired().HasMaxLength(5);
+        });
+        builder.Navigation(x => x.Videos).AutoInclude();
 
         builder.HasOne<Category>().WithMany().HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Restrict);
     }

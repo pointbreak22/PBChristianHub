@@ -10,13 +10,20 @@ import { injectNotFoundStatus } from '../../core/http/not-found';
 import { SeoService } from '../../core/seo/seo.service';
 import { AUTHOR_ID, SITE_LOGO, SITE_NAME, SITE_URL, WEBSITE_ID } from '../../core/seo/site';
 import { breadcrumbJsonLd } from '../../core/seo/structured-data';
-import { ArticleDetails, ArticleLink } from '../../interfaces/content';
+import { ArticleDetails, ArticleLink, ArticleVideo } from '../../interfaces/content';
 import { localizePath } from '../../shared/locale-path';
 import { hasTranslation, pick } from '../../shared/localized';
 import { plainText, renderMarkdown } from '../../shared/markdown';
 import { isVerticalVideo, toEmbedUrl, videoThumbnail } from '../../shared/video-embed';
 import { ContentService } from '../../services/content.service';
 import { LocaleStore } from '../../stores/locale.store';
+
+interface RelatedVideo {
+  url: string;
+  title: string;
+  embed: SafeResourceUrl | null;
+  vertical: boolean;
+}
 
 // /articles/:slug (and /en/articles/:slug) — one wiki article: breadcrumbs, table of contents,
 // embedded video, Markdown body with [[wiki links]], further-reading links, related articles.
@@ -55,12 +62,33 @@ export class ArticlePage {
   protected readonly toc = computed(() => this.rendered().toc);
   /** Safe: renderMarkdown escapes raw HTML and drops non-http(s) URLs (see shared/markdown.ts). */
   protected readonly bodyHtml = computed<SafeHtml>(() => this.sanitizer.bypassSecurityTrustHtml(this.rendered().html));
+  /** Main video in the page's language: videoUrlEn on /en, videoUrl on /, each falling back to the other. */
+  protected readonly mainVideo = computed(() => {
+    const a = this.article();
+    return a ? (this.locale() === 'en' ? a.videoUrlEn || a.videoUrl : a.videoUrl || a.videoUrlEn) || null : null;
+  });
   protected readonly videoEmbed = computed<SafeResourceUrl | null>(() => {
-    const embed = toEmbedUrl(this.article()?.videoUrl);
+    const embed = toEmbedUrl(this.mainVideo());
     // Only URLs built by toEmbedUrl from whitelisted hosts reach the iframe.
     return embed ? this.sanitizer.bypassSecurityTrustResourceUrl(embed) : null;
   });
-  protected readonly verticalVideo = computed(() => isVerticalVideo(this.article()?.videoUrl));
+  protected readonly verticalVideo = computed(() => isVerticalVideo(this.mainVideo()));
+  /** "Видео по теме": the same topic covered in more of the author's videos. */
+  protected readonly moreVideos = computed<RelatedVideo[]>(() =>
+    (this.article()?.videos ?? [])
+      // Language-specific videos (e.g. from the English channel) only on that version of the site.
+      .filter((video) => !video.language || video.language === this.locale())
+      .map((video) => {
+      const embed = toEmbedUrl(video.url);
+      return {
+        url: video.url,
+        title: this.videoTitle(video),
+        // Same rule as the main player: only whitelisted hosts reach an iframe.
+        embed: embed ? this.sanitizer.bypassSecurityTrustResourceUrl(embed) : null,
+        vertical: isVerticalVideo(video.url),
+      };
+    }),
+  );
   protected readonly crumbs = computed<BreadcrumbItem[]>(() => {
     const a = this.article();
     if (!a) return [];
@@ -87,6 +115,10 @@ export class ArticlePage {
 
   protected linkTitle(link: ArticleLink): string {
     return pick(link.titleEn, link.titleRu, this.locale()) || link.url;
+  }
+
+  protected videoTitle(video: ArticleVideo): string {
+    return pick(video.titleEn, video.titleRu, this.locale());
   }
 
   protected linkNote(link: ArticleLink): string {
@@ -133,8 +165,9 @@ export class ArticlePage {
     const description =
       pick(a.seoDescriptionEn, a.seoDescriptionRu, locale) || this.summary() || plainText(this.text((x) => [x.bodyEn, x.bodyRu]));
     const url = SITE_URL + localizePath(path, locale);
-    const image = a.coverImageUrl ?? videoThumbnail(a.videoUrl) ?? undefined;
-    const embed = toEmbedUrl(a.videoUrl);
+    const image = a.coverImageUrl ?? videoThumbnail(this.mainVideo()) ?? undefined;
+    const mainVideo = this.mainVideo();
+    const embed = toEmbedUrl(mainVideo);
 
     const jsonLd: object[] = [
       {
@@ -164,15 +197,29 @@ export class ArticlePage {
         locale,
       ),
     ];
-    if (embed && a.videoUrl) {
+    if (embed && mainVideo) {
       jsonLd.push({
         '@type': 'VideoObject',
         name: this.title(),
         description,
         embedUrl: embed,
-        contentUrl: a.videoUrl,
+        contentUrl: mainVideo,
         uploadDate: a.publishedAt ?? a.updatedAt,
-        thumbnailUrl: videoThumbnail(a.videoUrl) ?? SITE_LOGO,
+        thumbnailUrl: videoThumbnail(mainVideo) ?? SITE_LOGO,
+      });
+    }
+
+    for (const video of a.videos.filter((v) => !v.language || v.language === locale)) {
+      const videoEmbed = toEmbedUrl(video.url);
+      if (!videoEmbed) continue;
+      jsonLd.push({
+        '@type': 'VideoObject',
+        name: this.videoTitle(video) || this.title(),
+        description,
+        embedUrl: videoEmbed,
+        contentUrl: video.url,
+        uploadDate: a.publishedAt ?? a.updatedAt,
+        thumbnailUrl: videoThumbnail(video.url) ?? SITE_LOGO,
       });
     }
 

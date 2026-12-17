@@ -30,6 +30,9 @@ structural question has no obvious answer, check the equivalent file there first
   which escapes raw HTML and drops non-http(s) URLs — that's what makes `bypassSecurityTrustHtml`
   on the article body acceptable. Keep it that way if the renderer changes.
 - Video embeds only for whitelisted hosts (`shared/video-embed.ts`).
+- Videos: main `VideoUrl` (ru) + optional `VideoUrlEn` (shown on /en, each falls back to the other), plus
+  owned `Videos` → table `ArticleVideos` ("Видео по теме"), each with `Language` "ru"/"en"/"" (both);
+  the article page filters them by URL locale.
 
 ## SEO
 
