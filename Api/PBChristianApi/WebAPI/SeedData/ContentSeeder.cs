@@ -1017,6 +1017,8 @@ public static class ContentSeeder
                 ## Итог
 
                 Если Церковь строится на Божьем слове, она отображает Иисуса Христа. А если она строится не на Божьем слове, она становится престолом для сатаны (ср. Откр. 2:13).
+
+                Продолжение: [[how-god-is-model-view-controller|часть 5 — как устроен Бог]].
                 """,
             BodyEn = """
                 This is the fourth part of the series. In [[model-view-controller-and-the-human-being|the first]], [[how-sin-works-model-view-controller|second]] and [[how-death-works-model-view-controller|third]] parts the Model–View–Controller pattern described a single person. Now a refinement: the same pattern also works one level up, only in a different form. A person in whom the Spirit of God is at work becomes part of the model of a larger object — **the Church**. And instead of a controller, the Church has a **Presenter**, which makes it the **Model–View–Presenter (MVP)** pattern.
@@ -1052,6 +1054,8 @@ public static class ContentSeeder
                 ## Summary
 
                 If the Church is built on God's word, it displays Jesus Christ. If it is built not on God's word, it becomes a throne for Satan (compare Revelation 2:13).
+
+                Continued in [[how-god-is-model-view-controller|part 5 — how God is]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_church.py.
             VideoUrl = "https://youtube.com/shorts/hpFmwIpyV1I",
@@ -1134,6 +1138,87 @@ public static class ContentSeeder
             VideoUrl = "https://youtube.com/shorts/omV_BhOY0gM",
             Videos = [new ArticleVideo { Url = "https://youtube.com/shorts/mIEesiTy0ek", TitleRu = "Кто такие всадники апокалипсиса", TitleEn = "Who are the horsemen of the Apocalypse" }],
             Tags = ["всадники апокалипсиса", "откровение", "смерть", "воскресение", "apocalypse", "revelation", "death", "resurrection"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = mvc.Id,
+            Slug = "how-god-is-model-view-controller",
+            TitleRu = "Как устроен Бог: Model View Controller, часть 5",
+            TitleEn = "How God is: Model View Controller, part 5",
+            SummaryRu = "Пятая часть цикла: Model — Бог Отец, Святый, View — Слово Божие, ставшее плотью, Controller — Дух Святой. И что это значит для человека.",
+            SummaryEn = "Part five of the series: Model is God the Father, the Holy One; View is the Word of God made flesh; Controller is the Holy Spirit. And what it means for a person.",
+            BodyRu = """
+                Это пятая часть цикла. В [[model-view-controller-and-the-human-being|первой части]] шаблон Model–View–Controller описывал человека, а в [[what-church-god-builds-model-view-presenter|четвёртой]] — Церковь. Теперь — Тот, по Чьему образу создан человек и Кто строит Церковь.
+
+                Бог — это Тот, Кем всё сотворено (Ин. 1:3). Мы созданы по образу и подобию Бога (Быт. 1:26) и тоже состоим из трёх компонентов — духа, души и тела (1 Фес. 5:23). Поэтому и Бога можно описать тем же шаблоном.
+
+                ![Схема: Model — Бог Отец, View — Слово Божие (Иисус, Сын Божий), Controller — Дух Святой](/images/articles/mvc-god.ru.svg)
+
+                ## Model — Бог Отец
+
+                Первый компонент — **модель**. Ею является Бог Отец, Который от начала Сущий (1 Ин. 2:13), Который есть Дух (Ин. 4:24) и Который есть любовь (1 Ин. 4:8).
+
+                И Он **Святый**: «Свят, Свят, Свят Господь Саваоф! вся земля полна славы Его!» (Ис. 6:3). «Так говорит Высокий и Превознесённый, вечно Живущий, — Святый имя Его» (Ис. 57:15). Поэтому и нам сказано: «будьте святы, потому что Я свят» (1 Пет. 1:16).
+
+                Его Дух появляется в человеке, когда тот рождается свыше (Ин. 3:3–6), и меняет его природу: «кто во Христе, тот новая тварь» (2 Кор. 5:17).
+
+                ## View — Слово Божие
+
+                Второй компонент — **вид**. Им является Слово Божие, которое было от начала (Ин. 1:1) и которое стало плотью (Ин. 1:14). Ему нарекли имя Иисус (Мф. 1:21), и Он — Сын Божий (Лк. 1:35).
+
+                Слово проникает глубоко внутрь — «до разделения души и духа» (Евр. 4:12), очищает человека от греха: «вы уже очищены через слово, которое Я проповедал вам» (Ин. 15:3) — и прописывается в его сердце: «вложу законы Мои в мысли их, и напишу их на сердцах их» (Евр. 8:10).
+
+                ## Controller — Дух Святой
+
+                Третий компонент — **контроллер**. Им является Дух Святой. От Него происходит исполнение (Деян. 2:4) и появляются новые возможности — дары (1 Кор. 12:4–11). Начиная с Нового Завета Он является компонентом для строительства Церкви: «на котором и вы устрояетесь в жилище Божие Духом» (Еф. 2:22).
+
+                ## Итог
+
+                Если в нас есть Дух Божий, в сердце прописано Божье слово и мы исполняем Его волю, то у нас есть доступ к Царству Небесному: «не всякий, говорящий Мне: „Господи! Господи!“, войдёт в Царство Небесное, но исполняющий волю Отца Моего Небесного» (Мф. 7:21). А иначе ждёт огненное озеро (Откр. 20:15) — о нём подробнее в статье [[how-death-works-model-view-controller|«Как работает смерть»]].
+
+                Как Бог раскрывается в Своих именах и отображениях — в статье [[model-view-controller-and-the-bible|«Model View Controller и Библия»]].
+                """,
+            BodyEn = """
+                This is the fifth part of the series. In [[model-view-controller-and-the-human-being|the first part]] the Model–View–Controller pattern described a person, and in [[what-church-god-builds-model-view-presenter|the fourth]] the Church. Now, the One in whose image a person is made and who builds the Church.
+
+                God is the One by whom all things were made (John 1:3). We are made in the image and likeness of God (Genesis 1:26), and we too consist of three components — spirit, soul and body (1 Thessalonians 5:23). So God can be described with the same pattern.
+
+                ![Diagram: Model — God the Father, View — the Word of God (Jesus, the Son of God), Controller — the Holy Spirit](/images/articles/mvc-god.en.svg)
+
+                ## Model — God the Father
+
+                The first component is the **model**. It is God the Father, who is from the beginning (1 John 2:13), who is Spirit (John 4:24) and who is love (1 John 4:8).
+
+                And He is **Holy**: "Holy, holy, holy is the Lord of hosts; the whole earth is full of His glory!" (Isaiah 6:3). "Thus says the High and Lofty One who inhabits eternity, whose name is Holy" (Isaiah 57:15). That is why we are told: "Be holy, for I am holy" (1 Peter 1:16).
+
+                His Spirit comes into a person when that person is born again (John 3:3–6), and changes their nature: "if anyone is in Christ, he is a new creation" (2 Corinthians 5:17).
+
+                ## View — the Word of God
+
+                The second component is the **view**. It is the Word of God, which was from the beginning (John 1:1) and became flesh (John 1:14). He was given the name Jesus (Matthew 1:21), and He is the Son of God (Luke 1:35).
+
+                The Word goes deep inside — "even to the division of soul and spirit" (Hebrews 4:12), cleanses a person from sin: "you are already clean because of the word which I have spoken to you" (John 15:3) — and is written into the heart: "I will put My laws in their mind and write them on their hearts" (Hebrews 8:10).
+
+                ## Controller — the Holy Spirit
+
+                The third component is the **controller**. It is the Holy Spirit. From Him comes the filling (Acts 2:4) and new abilities appear — gifts (1 Corinthians 12:4–11). Starting with the New Testament He is the component for building the Church: "in whom you also are being built together for a dwelling place of God in the Spirit" (Ephesians 2:22).
+
+                ## Summary
+
+                If the Spirit of God is in us, God's word is written in our heart and we do His will, then we have access to the Kingdom of Heaven: "Not everyone who says to Me, 'Lord, Lord,' shall enter the kingdom of heaven, but he who does the will of My Father in heaven" (Matthew 7:21). Otherwise, the lake of fire awaits (Revelation 20:15) — more on that in [[how-death-works-model-view-controller|"How death works"]].
+
+                How God is revealed in His names and displays is covered in [[model-view-controller-and-the-bible|"Model View Controller and the Bible"]].
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_god.py.
+            VideoUrl = "https://youtube.com/shorts/ma8bIbupJ4U",
+            Videos = [new ArticleVideo { Url = "https://www.youtube.com/watch?v=t-RsxbJMZN8", TitleRu = "Model View Controller и Библия", TitleEn = "Model View Controller and the Bible" }],
+            Tags = ["mvc", "Бог", "троица", "святость", "programming", "god", "trinity", "holiness"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
