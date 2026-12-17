@@ -44,3 +44,10 @@ OG/Twitter, one JSON-LD `@graph`). Unknown slugs set a real 404 via `RESPONSE_IN
 ## Domain
 
 `pbchristianhub.com` is a placeholder — see DEPLOY.md §1 for every place to change.
+
+## Diagrams
+
+Article diagrams are generated, never hand-drawn: `python3 tools/diagrams/<script>.py` (shared look in
+`tools/diagrams/style.py`, colors mirror the site tokens). Each writes `<name>.svg` (dark) and
+`<name>.light.svg`; `shared/markdown.ts` emits both for `/images/articles/*.svg` and CSS shows the one
+matching `[data-theme]`. Reference only the dark name in Markdown.

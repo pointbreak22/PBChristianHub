@@ -29,7 +29,10 @@ public static class ContentSeeder
             "Толкование, переводы и языки оригинала.", "Interpretation, translations and the original languages.", 3);
 
         // Only sections that have articles; empty ones are added in the admin panel once content appears.
-        var categories = new[] { science, programming, studies };
+        var mvc = Cat("model-view-controller", "layers", "Шаблон Model View Controller", "Model View Controller pattern",
+            "Цикл статей: человек, грех, смерть, церковь и Бог через шаблон MVC.",
+            "A series: the human being, sin, death, the church and God through the MVC pattern.", 1, programming);
+        var categories = new[] { science, programming, studies, mvc };
         db.Categories.AddRange(categories);
 
         var now = DateTime.UtcNow;
@@ -474,7 +477,7 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = programming.Id,
+            CategoryId = mvc.Id,
             Slug = "model-view-controller-and-the-human-being",
             TitleRu = "Model View Controller и строение человека",
             TitleEn = "Model View Controller and the structure of a human being",
@@ -569,7 +572,7 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = programming.Id,
+            CategoryId = mvc.Id,
             Slug = "model-view-controller-and-the-bible",
             TitleRu = "Model View Controller и Библия",
             TitleEn = "Model View Controller and the Bible",
@@ -758,7 +761,7 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = programming.Id,
+            CategoryId = mvc.Id,
             Slug = "how-sin-works-model-view-controller",
             TitleRu = "Как работает грех: Model View Controller и человек, часть 2",
             TitleEn = "How sin works: Model View Controller and the human being, part 2",
@@ -861,7 +864,7 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = programming.Id,
+            CategoryId = mvc.Id,
             Slug = "how-death-works-model-view-controller",
             TitleRu = "Как работает смерть: Model View Controller и человек, часть 3",
             TitleEn = "How death works: Model View Controller and the human being, part 3",
@@ -970,7 +973,7 @@ public static class ContentSeeder
         db.Articles.Add(new Article
         {
             Id = Guid.NewGuid(),
-            CategoryId = programming.Id,
+            CategoryId = mvc.Id,
             Slug = "what-church-god-builds-model-view-presenter",
             TitleRu = "Какую церковь строит Бог: Model View Presenter, часть 4",
             TitleEn = "What church God builds: Model View Presenter, part 4",
