@@ -1713,7 +1713,7 @@ public static class ContentSeeder
 
                 Последний уровень — отцы. Это те, кто духовно формирует людей от начала до конца, то есть от покаяния до совершенства (Евр. 6:1; Кол. 1:28), и так, чтобы те тоже рождались духовно.
 
-                Как пишет Павел: «у вас тысячи наставников во Христе, но не много отцов; я родил вас во Христе Иисусе благовествованием» (1 Кор. 4:15). Как это формирование работает, разобрано в статье [[how-human-nature-changes-adaptation-formation|«Адаптация и формирование»]].
+                Как пишет Павел: «у вас тысячи наставников во Христе, но не много отцов; я родил вас во Христе Иисусе благовествованием» (1 Кор. 4:15). Что при этом происходит, разобрано в статье [[how-human-nature-changes-adaptation-formation|«Адаптация и формирование»]].
                 """,
             BodyEn = """
                 How can you tell how spiritual a person is? In the world people are divided by age: children, young boys, young men, fathers. The same categories appear in Scripture when it speaks of spiritual growth: "I write to you, little children... I write to you, fathers... I write to you, young men" (1 John 2:12–14).
@@ -1754,7 +1754,7 @@ public static class ContentSeeder
 
                 The last level is fathers. These are the ones who spiritually form people from beginning to end, from repentance to perfection (Hebrews 6:1; Colossians 1:28), and in such a way that they too are born spiritually.
 
-                As Paul writes: "though you might have ten thousand instructors in Christ, yet you do not have many fathers; for in Christ Jesus I have begotten you through the gospel" (1 Corinthians 4:15). How this formation works is covered in [[how-human-nature-changes-adaptation-formation|"Adaptation and formation"]].
+                As Paul writes: "though you might have ten thousand instructors in Christ, yet you do not have many fathers; for in Christ Jesus I have begotten you through the gospel" (1 Corinthians 4:15). What happens in this formation is covered in [[how-human-nature-changes-adaptation-formation|"Adaptation and formation"]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Scripture refs chosen editorially (the author asked to pick them).
             VideoUrl = "https://youtube.com/shorts/5rn0up3aINU",
