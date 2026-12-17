@@ -376,7 +376,7 @@ public static class ContentSeeder
 
                 ## Третий всадник — маммона
 
-                Всадник на вороном коне с мерой в руке (Откр. 6:5–6). Это маммона — власть денег, способная подкупать людей. «Корень всех зол есть сребролюбие» (1 Тим. 6:10), и где алчность и жадность, там всегда он. Недаром сказано: «Не можете служить Богу и маммоне» (Мф. 6:24).
+                Всадник на вороном коне с мерой в руке (Откр. 6:5). Это маммона — власть денег, способная подкупать людей. Он источник всех зол и скорбей: «корень всех зол есть сребролюбие», и предавшиеся ему «сами себя подвергли многим скорбям» (1 Тим. 6:10). Где алчность и жадность, там всегда он. Недаром сказано: «Не можете служить Богу и маммоне» (Мф. 6:24).
 
                 ## Четвёртый всадник — смерть
 
@@ -399,7 +399,7 @@ public static class ContentSeeder
 
                 ## The third rider — mammon
 
-                The rider on the black horse with a pair of scales in his hand (Revelation 6:5–6). This is mammon — the power of money, able to buy people. "The love of money is a root of all kinds of evil" (1 Timothy 6:10), and where there is greed and avarice, he is always there. As it is written: "You cannot serve God and mammon" (Matthew 6:24).
+                The rider on the black horse with a pair of scales in his hand (Revelation 6:5). This is mammon — the power of money, able to buy people. He is the source of all evils and sorrows: "the love of money is a root of all kinds of evil", and those who crave it "pierced themselves through with many sorrows" (1 Timothy 6:10). Where there is greed and avarice, he is always there. As it is written: "You cannot serve God and mammon" (Matthew 6:24).
 
                 ## The fourth rider — death
 
