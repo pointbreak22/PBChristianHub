@@ -976,6 +976,8 @@ public static class ContentSeeder
                 Люди, у которых есть Божья природа, наследуют Царство Небесное (Мф. 25:34), новые совершенные тела и вечную жизнь: «сеется в тлении, восстаёт в нетлении… сеется тело душевное, восстаёт тело духовное» (1 Кор. 15:42–44). Апостол Пётр пишет, что через обетования мы можем стать «причастниками Божеского естества» (2 Пет. 1:4).
 
                 Чтобы получить эту природу, нужно очиститься от нечистых духов и принять Дух Божий — то есть заменить «контроллер», о котором шла речь во [[how-sin-works-model-view-controller|второй части]].
+
+                Продолжение: [[what-church-god-builds-model-view-presenter|часть 4 — какую церковь строит Бог]].
                 """,
             BodyEn = """
                 This is the third part of a series on the Model–View–Controller pattern and the human being. In [[model-view-controller-and-the-human-being|the first part]] we saw that **Model** is the soul, **View** is the body and **Controller** is the spirit. In [[how-sin-works-model-view-controller|the second part]] we saw that several spirits can be at work in the controller, and that without the Spirit of God sin forms in the soul. Now the next step: where this process leads and how death works.
@@ -1017,6 +1019,8 @@ public static class ContentSeeder
                 People who have God's nature inherit the Kingdom of Heaven (Matthew 25:34), new perfect bodies and eternal life: "it is sown in corruption, it is raised in incorruption… it is sown a natural body, it is raised a spiritual body" (1 Corinthians 15:42–44). The apostle Peter writes that through the promises we may become "partakers of the divine nature" (2 Peter 1:4).
 
                 To receive this nature, a person needs to be cleansed of unclean spirits and receive the Spirit of God — that is, to replace the "controller" discussed in [[how-sin-works-model-view-controller|the second part]].
+
+                Continued in [[what-church-god-builds-model-view-presenter|part 4 — what church God builds]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_death.py.
             VideoUrl = "https://youtube.com/shorts/L94HOIw_m0Y",
@@ -1026,6 +1030,99 @@ public static class ContentSeeder
                 new ArticleVideo { Url = "https://youtube.com/shorts/pwlC3vHmLdE", TitleRu = "Как работает грех (часть 2)", TitleEn = "How sin works (part 2)" },
             ],
             Tags = ["mvc", "смерть", "вечная жизнь", "programming", "death", "eternal life"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "what-church-god-builds-model-view-presenter",
+            TitleRu = "Какую церковь строит Бог: Model View Presenter, часть 4",
+            TitleEn = "What church God builds: Model View Presenter, part 4",
+            SummaryRu = "Четвёртая часть цикла: тот же шаблон уровнем выше. Человек с Духом Божьим становится частью Церкви, где Model — люди, View — тело Христа, Presenter — Дух Святой.",
+            SummaryEn = "Part four of the series: the same pattern one level up. A person with the Spirit of God becomes part of the Church, where Model is people, View is the body of Christ and Presenter is the Holy Spirit.",
+            BodyRu = """
+                Это четвёртая часть цикла. В [[model-view-controller-and-the-human-being|первой]], [[how-sin-works-model-view-controller|второй]] и [[how-death-works-model-view-controller|третьей]] частях шаблон Model–View–Controller описывал одного человека. Теперь — уточнение: тот же шаблон работает и на уровне выше, только в другом виде. Человек, в котором действует Дух Божий, сам становится частью модели большего объекта — **Церкви**. А у Церкви вместо контроллера — **Presenter**, то есть это шаблон **Model–View–Presenter (MVP)**.
+
+                Церковь — это основной проект Бога, который предназначен для спасения людей. Она строится из живых камней: «и сами, как живые камни, устрояйте из себя дом духовный» (1 Пет. 2:5) — и не зависит от местоположения: «наступает время, когда и не на горе сей, и не в Иерусалиме будете поклоняться Отцу… истинные поклонники будут поклоняться Отцу в духе и истине» (Ин. 4:21–23). Подробнее о самой церкви — в статье [[what-should-a-church-be|«Какой должна быть церковь»]].
+
+                ![Схема: человек (MVC #1) с Духом Божьим становится частью модели Церкви — «люди»; у Церкви View — тело Иисуса Христа, Presenter — Дух Святой](/images/articles/mvc-church.ru.svg)
+
+                ## Сначала — человек (MVC #1)
+
+                Чтобы человек стал частью Церкви, в нём самом должен работать правильный шаблон:
+
+                - **Controller (дух)** — Дух Божий: «не вы будете говорить, но Дух Отца вашего будет говорить в вас» (Мф. 10:20). Он появляется при рождении свыше, или рождении от Духа: «если кто не родится от воды и Духа, не может войти в Царствие Божие» (Ин. 3:3–5).
+                - **Model (душа)** — в ней прописано Слово Божие: «вложу законы Мои в мысли их, и напишу их на сердцах их» (Евр. 8:10). Отсюда единомыслие и единодушие: «будьте единомысленны, имейте ту же любовь, будьте единодушны и единомысленны» (Флп. 2:2).
+                - **View** — такой человек отображает Иисуса Христа: «уже не я живу, но живёт во мне Христос» (Гал. 2:20).
+
+                И такие люди являются прочным фундаментом для Церкви.
+
+                ## Model — люди
+
+                Первый компонент Церкви — **модель**. Ею являются люди, в которых есть Дух Божий, единомыслие и единодушие, в которых прописано Божье слово и которые отображают Христа. Так было в первой церкви: «у множества же уверовавших было одно сердце и одна душа» (Деян. 4:32).
+
+                ## View — тело Иисуса Христа
+
+                Второй компонент — **вид**. Им является тело Иисуса Христа: «и вы — тело Христово, а порознь — члены» (1 Кор. 12:27). То есть тем, что делал Иисус, должна заниматься и Церковь: «верующий в Меня, дела, которые творю Я, и он сотворит» (Ин. 14:12). И её действия никак не должны уклоняться от Его учения.
+
+                ## Presenter — Дух Святой
+
+                Третий компонент — **презентер**. Им является Дух Святой, Утешитель (Ин. 14:26). От Него происходит **исполнение** Духом Святым (Деян. 2:3–4), и от Него появляются новые возможности: дары исцеления, иные языки и другие дары, предназначенные для строительства Церкви (1 Кор. 12:3–13). «Но каждому даётся проявление Духа на пользу» (1 Кор. 12:7).
+
+                Чтобы это было, должны быть выполнены все условия, описанные выше: сначала правильно должен работать сам человек (MVC #1).
+
+                ## Итог
+
+                Если Церковь строится на Божьем слове, она отображает Иисуса Христа. А если она строится не на Божьем слове, она становится престолом для сатаны (ср. Откр. 2:13).
+                """,
+            BodyEn = """
+                This is the fourth part of the series. In [[model-view-controller-and-the-human-being|the first]], [[how-sin-works-model-view-controller|second]] and [[how-death-works-model-view-controller|third]] parts the Model–View–Controller pattern described a single person. Now a refinement: the same pattern also works one level up, only in a different form. A person in whom the Spirit of God is at work becomes part of the model of a larger object — **the Church**. And instead of a controller, the Church has a **Presenter**, which makes it the **Model–View–Presenter (MVP)** pattern.
+
+                The Church is God's main project, meant for the salvation of people. It is built of living stones: "you also, as living stones, are being built up a spiritual house" (1 Peter 2:5) — and it does not depend on a location: "the hour is coming when you will neither on this mountain, nor in Jerusalem, worship the Father… the true worshipers will worship the Father in spirit and truth" (John 4:21–23). More about the church itself in [[what-should-a-church-be|"What should a church be?"]].
+
+                ![Diagram: a person (MVC #1) with the Spirit of God becomes part of the Church's model — "people"; the Church's View is the body of Jesus Christ, its Presenter is the Holy Spirit](/images/articles/mvc-church.en.svg)
+
+                ## First, the person (MVC #1)
+
+                For a person to become part of the Church, the right pattern has to be working in the person first:
+
+                - **Controller (spirit)** — the Spirit of God: "it is not you who speak, but the Spirit of your Father who speaks in you" (Matthew 10:20). He comes at the new birth, the birth of the Spirit: "unless one is born of water and the Spirit, he cannot enter the kingdom of God" (John 3:3–5).
+                - **Model (soul)** — the Word of God is written into it: "I will put My laws in their mind and write them on their hearts" (Hebrews 8:10). Hence one mind and one accord: "being like-minded, having the same love, being of one accord, of one mind" (Philippians 2:2).
+                - **View** — such a person displays Jesus Christ: "it is no longer I who live, but Christ lives in me" (Galatians 2:20).
+
+                And such people are a firm foundation for the Church.
+
+                ## Model — people
+
+                The first component of the Church is the **model**. It is made up of people in whom the Spirit of God is, who are of one mind and one accord, in whom God's word is written and who display Christ. That is how the first church was: "the multitude of those who believed were of one heart and one soul" (Acts 4:32).
+
+                ## View — the body of Jesus Christ
+
+                The second component is the **view**. It is the body of Jesus Christ: "now you are the body of Christ, and members individually" (1 Corinthians 12:27). That is, the Church must do what Jesus did: "he who believes in Me, the works that I do he will do also" (John 14:12). And its actions must never stray from His teaching.
+
+                ## Presenter — the Holy Spirit
+
+                The third component is the **presenter**. It is the Holy Spirit, the Helper (John 14:26). From Him comes the **filling** with the Holy Spirit (Acts 2:3–4), and from Him come new abilities: gifts of healing, other tongues and other gifts meant for building up the Church (1 Corinthians 12:3–13). "But the manifestation of the Spirit is given to each one for the profit of all" (1 Corinthians 12:7).
+
+                For this to happen, all the conditions described above must be met: first the person (MVC #1) has to be working rightly.
+
+                ## Summary
+
+                If the Church is built on God's word, it displays Jesus Christ. If it is built not on God's word, it becomes a throne for Satan (compare Revelation 2:13).
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_church.py.
+            VideoUrl = "https://youtube.com/shorts/hpFmwIpyV1I",
+            Videos =
+            [
+                new ArticleVideo { Url = "https://youtube.com/shorts/JcYY4ntbIjY", TitleRu = "Какая церковь правильная", TitleEn = "Which church is right" },
+                new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека (часть 1)", TitleEn = "Model View Controller and the structure of a human being (part 1)" },
+            ],
+            Tags = ["mvp", "mvc", "церковь", "Дух Святой", "programming", "church", "holy spirit"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
