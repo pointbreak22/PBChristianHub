@@ -35,7 +35,10 @@ public static class ContentSeeder
         var nature = Cat("how-human-nature-changes", "leaf", "Как меняется внутренняя природа человека", "How a person's inner nature changes",
             "Через шаблон MVC: отношения, адаптация и формирование.",
             "Through the MVC pattern: relationships, adaptation and formation.", 1, mvc);
-        var categories = new[] { science, programming, studies, mvc, nature };
+        var foundations = Cat("foundations-of-the-teaching", "cross", "Начало учения", "Foundations of the teaching",
+            "Основы, с которых начинается учение Христово (Евр. 6:1–2): покаяние и другие.",
+            "The foundations the teaching of Christ starts from (Hebrews 6:1–2): repentance and the rest.", 4);
+        var categories = new[] { science, programming, studies, foundations, mvc, nature };
         db.Categories.AddRange(categories);
 
         var now = DateTime.UtcNow;
@@ -1492,6 +1495,86 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Short). Diagrams: tools/diagrams/mvc_nature.py.
             VideoUrl = "https://youtube.com/shorts/LGzWPzRWEkQ",
             Tags = ["mvc", "адаптация", "формирование", "природа человека", "programming", "adaptation", "formation", "human nature"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = foundations.Id,
+            Slug = "repentance",
+            TitleRu = "Покаяние",
+            TitleEn = "Repentance",
+            SummaryRu = "Покаяние — обращение от мёртвых дел и вера в Бога. Четыре вида сердец из притчи о сеятеле и почему покаянием приобретается доброе сердце.",
+            SummaryEn = "Repentance is turning from dead works and faith toward God. The four kinds of hearts from the parable of the sower, and why repentance is how a good heart is gained.",
+            BodyRu = """
+                Покаяние — это обращение от мёртвых дел и вера в Бога. Именно так оно названо среди основ учения: «оставив начатки учения Христова, поспешим к совершенству; и не станем снова полагать основания обращению от мёртвых дел и вере в Бога» (Евр. 6:1).
+
+                Чтобы понять, зачем нужно покаяние, стоит посмотреть, какими бывают сердца.
+
+                ## Четыре вида сердец
+
+                В притче о сеятеле Иисус описывает четыре вида почвы, на которую падает семя (Мф. 13:3–8, 18–23). Это и есть четыре вида сердец: **при дороге**, **каменное**, **тернистое** и **доброе**.
+
+                ### Сердце при дороге
+
+                Это сердце, в котором есть гордость, безразличие и эгоизм. В нём работает пренебрежение к другим людям. И всё доброе, что в него вкладывается, может быть потеряно — или украдено, как птицы склевали семя при дороге (Мф. 13:4).
+
+                ### Каменное сердце
+
+                Это сердце, которое зависит от внешнего мира — от людей, обстоятельств и так далее. При одних обстоятельствах человек может быть гиперактивным, на адреналине, при других — скрытным и пассивным. И если что-то идёт не по плану, таких людей рядом нет (Мф. 13:21).
+
+                ### Тернистое сердце
+
+                Это сердце, наполненное алчностью и жадностью: постоянное стремление к чему-либо ради собственной выгоды. Ради своих целей такой человек готов пожертвовать кем угодно и чем угодно.
+
+                Если в такое сердце сеется доброе, оно никак не прорастает (Мф. 13:22). Или это же доброе прорастает в виде терния, то есть во что-то плохое (Мф. 13:7). Или используется в плохих целях.
+
+                ### Доброе сердце
+
+                Это сердце, в котором преобладают любовь и смирение, а также сострадание. Оно не превозносится и не ищет своего (1 Кор. 13:4–7).
+
+                ## Зачем покаяние
+
+                Чтобы приобрести доброе сердце, как раз и работает покаяние: человек оборачивается от мёртвых дел — от гордости, безразличия, зависимости от обстоятельств, жадности — и обращается с верой к Богу.
+                """,
+            BodyEn = """
+                Repentance is turning away from dead works and faith toward God. That is exactly how it is named among the foundations of the teaching: "leaving the discussion of the elementary principles of Christ, let us go on to perfection, not laying again the foundation of repentance from dead works and of faith toward God" (Hebrews 6:1).
+
+                To see why repentance is needed, it helps to look at what kinds of hearts there are.
+
+                ## Four kinds of hearts
+
+                In the parable of the sower Jesus describes four kinds of ground the seed falls on (Matthew 13:3–8, 18–23). These are the four kinds of hearts: **by the wayside**, **stony**, **thorny** and **good**.
+
+                ### The wayside heart
+
+                This is a heart with pride, indifference and selfishness in it. Disregard for other people works in it. And all the good that is put into it can be lost, or stolen, as the birds devoured the seed by the wayside (Matthew 13:4).
+
+                ### The stony heart
+
+                This is a heart that depends on the outside world: on people, circumstances and so on. In some circumstances such a person can be hyperactive, running on adrenaline; in others, withdrawn and passive. And if something does not go to plan, they are not there (Matthew 13:21).
+
+                ### The thorny heart
+
+                This is a heart full of greed and covetousness: a constant striving for something for one's own gain. For their goals such a person is ready to sacrifice anyone and anything.
+
+                If good is sown in such a heart, it does not grow at all (Matthew 13:22). Or the same good grows up as thorns, that is, into something bad (Matthew 13:7). Or it is used for bad ends.
+
+                ### The good heart
+
+                This is a heart where love and humility prevail, and compassion too. It does not puff itself up and does not seek its own (1 Corinthians 13:4–7).
+
+                ## Why repentance
+
+                Repentance is exactly what works to gain a good heart: a person turns away from dead works (pride, indifference, dependence on circumstances, greed) and turns with faith to God.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Matthew / 1 Corinthians refs as shown on screen in the video.
+            VideoUrl = "https://youtube.com/shorts/ZWb9UwveW2o",
+            Tags = ["покаяние", "сердце", "притча о сеятеле", "repentance", "heart", "parable of the sower"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
