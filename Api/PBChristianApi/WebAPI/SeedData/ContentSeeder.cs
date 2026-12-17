@@ -873,7 +873,7 @@ public static class ContentSeeder
 
                 Если грех формируется там, где нет Духа Божьего, то и выход в том, чтобы этот Дух был в человеке. Единственный способ избежать греха — **крещение**: «покайтесь, и да крестится каждый из вас во имя Иисуса Христа для прощения грехов; и получите дар Святаго Духа» (Деян. 2:38). Иисус сказал: «если кто не родится от воды и Духа, не может войти в Царствие Божие» (Ин. 3:5).
 
-В следующих частях цикла схема будет дополняться дальше.
+                В следующих частях цикла схема будет дополняться дальше.
                 """,
             BodyEn = """
                 This is the second part of a series on the Model–View–Controller pattern and the human being. In [[model-view-controller-and-the-human-being|the first part]] we saw that a person is built on the same pattern: **Model** is the soul, **View** is the body, and **Controller** is the spirit, either the person's own spirit or the Spirit of God. Now this picture needs refining: a person may have more than one controller. Several spirits can be at work in a person at the same time, and this is what helps us understand how sin works.
@@ -915,7 +915,7 @@ public static class ContentSeeder
 
                 If sin forms where the Spirit of God is absent, then the way out is for that Spirit to be in a person. The only way to escape sin is **baptism**: "Repent, and let every one of you be baptized in the name of Jesus Christ for the remission of sins; and you shall receive the gift of the Holy Spirit" (Acts 2:38). Jesus said: "unless one is born of water and the Spirit, he cannot enter the kingdom of God" (John 3:5).
 
-In the next parts of the series the diagram will be developed further.
+                In the next parts of the series the diagram will be developed further.
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_sin.py.
             VideoUrl = "https://youtube.com/shorts/pwlC3vHmLdE",
