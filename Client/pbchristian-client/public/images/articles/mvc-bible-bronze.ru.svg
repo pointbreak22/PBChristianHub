@@ -8,16 +8,16 @@
   <rect width="760" height="440" fill="#ffffff"/>
   <rect x="30" y="20" width="700" height="400" rx="12" fill="#fbfbfb" stroke="#4a90a4" stroke-width="2.5"/>
   <text x="52" y="50" font-size="17" fill="#4a90a4"><tspan font-weight="bold">Object</tspan>  Бронзовые часы</text>
-  <rect x="55" y="68" width="300" height="190" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="45" y="68" width="320" height="190" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2" stroke-dasharray="8 5"/>
   <text x="205.0" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#82b366">View</text>
   <text x="205.0" y="182" text-anchor="middle" font-size="20" font-weight="normal" fill="#2d4a24">Часы</text>
-  <rect x="405" y="68" width="300" height="190" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="395" y="68" width="320" height="190" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2" stroke-dasharray="8 5"/>
   <text x="555.0" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#6c8ebf">Model</text>
   <text x="555.0" y="169" text-anchor="middle" font-size="20" font-weight="normal" fill="#1f3b63">Медь</text>
   <text x="555.0" y="196" text-anchor="middle" font-size="20" font-weight="normal" fill="#1f3b63">+ олово</text>
   <rect x="230" y="295" width="300" height="105" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2" stroke-dasharray="8 5"/>
   <text x="380.0" y="321" text-anchor="middle" font-size="16" font-weight="bold" fill="#d6b656">Controller</text>
   <text x="380.0" y="367" text-anchor="middle" font-size="20" font-weight="normal" fill="#5c4a12">Бронза</text>
-  <line x1="405" y1="200" x2="359" y2="200" stroke="#c0392b" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="395" y1="200" x2="369" y2="200" stroke="#c0392b" stroke-width="3" marker-end="url(#arrow)"/>
   <line x1="500" y1="295" x2="530" y2="262" stroke="#c0392b" stroke-width="3" marker-end="url(#arrow)"/>
   </svg>

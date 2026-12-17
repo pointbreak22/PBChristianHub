@@ -699,27 +699,29 @@ public static class ContentSeeder
 
                 **Controller — Святой Дух.** Через Него Бог действует в мире и в человеке.
 
-                **Model — Отец**, и в модели — все черты характера Бога, которые открываются в Его именах:
+                **Model — Отец**, и в модели — сама сущность Бога и все черты Его характера, которые открываются в Его именах:
 
-                - **Яхве** — имя Бога (Исх. 3:14–15);
+                - **Отец** (Втор. 32:6);
+                - **Дух** — «Бог есть Дух» (Ин. 4:24);
+                - **Святый** (Ис. 57:15);
+                - **Яхве** — имя Бога (Исх. 3:15);
                 - **Эль-Шаддай** — Бог Всемогущий (Быт. 17:1);
-                - **Яхве-Рафа** — Господь, целитель твой (Исх. 15:26);
-                - **Эль-Рои** — Бог, видящий меня (Быт. 16:13);
-                - и так далее.
+                - **Рафа-эль** — Бог-целитель: «Я Господь, целитель твой» (Исх. 15:26);
+                - **Эль-Рои** — Бог видящий (Быт. 16:13).
 
-                **View — Слово**, через которое всё сотворено: «В начале было Слово… Всё через Него начало быть» (Ин. 1:1–3). Это Слово было создано Богом — Писание называет Его «первенцем всякой твари» (Кол. 1:15), — и оно же «стало плотью» (Ин. 1:14). Его назвали Сыном.
+                **View — Слово**, через которое всё сотворено: «В начале было Слово… Всё через Него начало быть» (Ин. 1:1–3); «имя Ему: Слово Божие» (Откр. 19:13). Это Слово было создано Богом — Писание называет Его «первенцем всякой твари» (Кол. 1:15), — и оно же «стало плотью» (Ин. 1:14). Его назвали Сыном (Лк. 1:35).
 
-                По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику». Если говорить языком программиста, Слово — это что-то вроде языка программирования, через который описано и создано всё остальное.
+                По-гречески «Слово» — *Логос*, и это слово означает не только «слово», но и «смысл», «логику». Если говорить языком программиста, Слово — это наподобие языка программирования, через который описано и создано всё остальное.
 
-                Сюда же относятся и другие Его именования: Сын Человеческий, Учитель, Агнец, Пророк, Мессия.
+                Сюда же относятся и другие Его именования: **Сын Человеческий** (Дан. 7:13; Мф. 16:13), **Адонай** — «сказал Господь Господу моему» (Пс. 109:1), Учитель, Агнец, Пророк, Мессия.
 
                 И это не все возможные отображения. Бог являл Себя:
 
-                - как «подобный сыну Божию» в огненной печи (Дан. 3:25);
-                - в облаке (Исх. 13:21);
-                - голосом с неба и Духом в виде голубя (Мф. 3:16–17);
-                - через Мелхиседека, царя Салима и священника Бога Всевышнего (Быт. 14:18; Евр. 7:1–3);
-                - через ангелов.
+                - как **Некто**, боровшийся с Иаковом (Быт. 32:24–28);
+                - как «**подобный сыну Божию**» в огненной печи (Дан. 3:25);
+                - в **облаке** над скинией (Исх. 40:38);
+                - **голосом с неба** (Мф. 3:17) и **Духом в виде голубя** (Мф. 3:16);
+                - через **Мелхиседека**, царя Салима и священника Бога Всевышнего (Евр. 7:1–3).
 
                 Бог может отображаться где угодно и как угодно, и число Его отображений не ограничено — даже в одно и то же время.
                 """,
@@ -782,27 +784,29 @@ public static class ContentSeeder
 
                 **Controller — the Holy Spirit.** Through Him God acts in the world and in a person.
 
-                **Model — the Father**, and the model holds all the traits of God's character, revealed in His names:
+                **Model — the Father**, and the model holds God's very being and all the traits of His character, revealed in His names:
 
-                - **Yahweh** — the name of God (Exodus 3:14–15);
+                - **Father** (Deuteronomy 32:6);
+                - **Spirit** — "God is Spirit" (John 4:24);
+                - **the Holy One** (Isaiah 57:15);
+                - **Yahweh** — the name of God (Exodus 3:15);
                 - **El Shaddai** — God Almighty (Genesis 17:1);
-                - **Yahweh Rapha** — the Lord who heals you (Exodus 15:26);
-                - **El Roi** — the God who sees me (Genesis 16:13);
-                - and so on.
+                - **Rapha-El** — God who heals: "I am the Lord who heals you" (Exodus 15:26);
+                - **El Roi** — the God who sees (Genesis 16:13).
 
-                **View — the Word**, through whom all things were made: "In the beginning was the Word… All things were made through Him" (John 1:1–3). This Word was brought forth by God — Scripture calls Him "the firstborn over all creation" (Colossians 1:15) — and He "became flesh" (John 1:14). He was called the Son.
+                **View — the Word**, through whom all things were made: "In the beginning was the Word… All things were made through Him" (John 1:1–3); "His name is called The Word of God" (Revelation 19:13). This Word was brought forth by God — Scripture calls Him "the firstborn over all creation" (Colossians 1:15) — and He "became flesh" (John 1:14). He was called the Son (Luke 1:35).
 
-                In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic". In a programmer's terms, the Word is something like the programming language through which everything else was described and created.
+                In Greek, "Word" is *Logos*, which means not only "word" but also "reason", "logic". In a programmer's terms, the Word is much like a programming language through which everything else was described and created.
 
-                His other titles belong here too: Son of Man, Teacher, Lamb, Prophet, Messiah.
+                His other titles belong here too: **Son of Man** (Daniel 7:13; Matthew 16:13), **Adonai** — "The Lord said to my Lord" (Psalm 110:1), Teacher, Lamb, Prophet, Messiah.
 
                 And these are not all the possible displays. God revealed Himself:
 
-                - as one "like the Son of God" in the fiery furnace (Daniel 3:25);
-                - in a cloud (Exodus 13:21);
-                - as a voice from heaven and the Spirit descending like a dove (Matthew 3:16–17);
-                - through Melchizedek, king of Salem and priest of God Most High (Genesis 14:18; Hebrews 7:1–3);
-                - through angels.
+                - as **a man** who wrestled with Jacob (Genesis 32:24–28);
+                - as one "**like the Son of God**" in the fiery furnace (Daniel 3:25);
+                - in the **cloud** over the tabernacle (Exodus 40:38);
+                - as a **voice from heaven** (Matthew 3:17) and the **Spirit descending like a dove** (Matthew 3:16);
+                - through **Melchizedek**, king of Salem and priest of God Most High (Hebrews 7:1–3).
 
                 God can be displayed anywhere and in any way, and the number of His displays is unlimited — even at one and the same time.
                 """,
