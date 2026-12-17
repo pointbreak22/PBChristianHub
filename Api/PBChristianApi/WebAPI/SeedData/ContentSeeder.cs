@@ -573,7 +573,15 @@ public static class ContentSeeder
                 От того, какой «контроллер» стоит в человеке, зависит всё остальное:
 
                 - **Когда в человеке его собственный дух**, он полностью зависит от внешней среды и от норм морали, которые предлагает мир. Что пришло снаружи — то и определяет состояние души.
-                - **Когда в человеке Дух Божий**, он полностью зависит от Бога, а не от обстоятельств. «Все, водимые Духом Божиим, суть сыны Божии» (Рим. 8:14), и тогда в душе появляется «любовь, радость, мир, долготерпение, благость, милосердие, вера, кротость, воздержание» (Гал. 5:22–23).
+                - **Когда в человеке Дух Божий**, он полностью зависит от Бога, а не от обстоятельств, и **способен любить**. «Все, водимые Духом Божиим, суть сыны Божии» (Рим. 8:14).
+
+                ## Природа мира и природа Бога
+
+                Разницу видно по плодам — по тому, что в итоге проявляется в душе и в поступках:
+
+                | Природа мира (Гал. 5:19–21) | Природа Бога (Гал. 5:22–23) |
+                |---|---|
+                | Прелюбодеяние, блуд, нечистота, непотребство, идолослужение, волшебство, вражда, ссоры, зависть, гнев, распри, разногласия, соблазны, ереси, ненависть, убийство, пьянство, бесчинство | Любовь, радость, мир, долготерпение, благость, милосердие, вера, кротость, воздержание |
 
                 Поэтому сказано: «Не сообразуйтесь с веком сим, но преобразуйтесь обновлением ума вашего» (Рим. 12:2). Важно не только то, что приходит к нам извне, но и то, кто обрабатывает эту информацию внутри.
                 """,
@@ -601,7 +609,15 @@ public static class ContentSeeder
                 Everything else depends on which "controller" is at work in a person:
 
                 - **When a person is led by their own spirit**, they depend entirely on their surroundings and on the moral standards the world offers. Whatever comes from outside determines the state of the soul.
-                - **When the Spirit of God is in a person**, they depend entirely on God rather than on circumstances. "For as many as are led by the Spirit of God, these are sons of God" (Romans 8:14), and then the soul bears "love, joy, peace, longsuffering, kindness, goodness, faithfulness, gentleness, self-control" (Galatians 5:22–23).
+                - **When the Spirit of God is in a person**, they depend entirely on God rather than on circumstances, and they are **able to love**. "For as many as are led by the Spirit of God, these are sons of God" (Romans 8:14).
+
+                ## The nature of the world and the nature of God
+
+                The difference shows in the fruit — in what finally comes out in the soul and in a person's actions:
+
+                | The nature of the world (Galatians 5:19–21) | The nature of God (Galatians 5:22–23) |
+                |---|---|
+                | Adultery, fornication, uncleanness, lewdness, idolatry, sorcery, enmity, quarrels, envy, outbursts of anger, strife, dissensions, temptations, heresies, hatred, murder, drunkenness, revelries | Love, joy, peace, longsuffering, kindness, goodness, faithfulness, gentleness, self-control |
 
                 That is why it is written: "Do not be conformed to this world, but be transformed by the renewing of your mind" (Romans 12:2). What matters is not only what comes to us from outside, but also who processes that information within.
                 """,
