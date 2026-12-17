@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 namespace WebAPI.SeedData;
 
 /// <summary>
-/// Starter categories and articles (a welcome article and the first real one, based on the
-/// author's video "Что такое Библия"), inserted only into an empty database so the
+/// Starter categories and articles (a welcome article and the real ones, based on the
+/// author's videos), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -152,6 +152,95 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16).
             VideoUrl = "https://youtube.com/shorts/oiwzjAas6ak",
             Tags = ["библия", "bible"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = studies.Id,
+            Slug = "what-a-church-should-be",
+            TitleRu = "Какой должна быть церковь",
+            TitleEn = "What a church should be",
+            SummaryRu = "Четыре библейских ориентира для церкви: верность Божьему слову, служители от Бога, начатки учения и исполнение Божьей воли.",
+            SummaryEn = "Four biblical landmarks for a church: faithfulness to God's word, ministers given by God, the foundations of the teaching and doing God's will.",
+            BodyRu = """
+                Вопрос «какая церковь правильная?» задают многие. Эта статья не сравнивает конфессии и никого не судит. Она предлагает посмотреть, какой церковь описана в Библии, и каждому самому сверить с этим свою жизнь и своё собрание.
+
+                ## Что такое церковь
+
+                В Ветхом Завете люди строили храм как место поклонения Богу. В Новом Завете Бог живёт в самих людях (1 Коринфянам 3:16), и церковью называется уже не здание, а собрание людей во имя Бога (Матфея 18:20).
+
+                ## 1. Опора на Божье слово
+
+                Основание церкви — неискажённое Божье слово (подробнее о нём — в статье [[what-is-the-bible|«Что такое Библия»]]). Когда его место занимают другие учения, собрание теряет связь с Богом, а это опасно для самих людей. Поэтому услышанное стоит сверять с Писанием, как делали жители Верии (Деяния 17:11).
+
+                ## 2. Служители, поставленные Богом
+
+                Духовную власть в церкви даёт Бог. Писание называет апостолов, пророков, евангелистов, пастырей и учителей (Ефесянам 4:11). Другого источника у духовной власти, по Библии, нет.
+
+                ## 3. Начатки учения
+
+                В церкви должны знать основы, перечисленные в Послании к Евреям (6:1–2):
+
+                - покаяние и вера в Бога;
+                - учение о крещениях;
+                - возложение рук;
+                - воскресение мёртвых;
+                - вечный суд.
+
+                Без этих основ трудно по-настоящему узнать Бога.
+
+                ## 4. Исполнение Божьей воли
+
+                Иисус поручил ученикам нести неискажённое Евангелие по всему миру (Матфея 28:19–20, Марка 16:15). Живые отношения с Богом видны в том, что человек исполняет Его волю.
+
+                ## Вместо вывода
+
+                Эти ориентиры даны не для того, чтобы осуждать других, а чтобы проверить себя: на чём стоит моя вера и чему учат там, куда я прихожу? Ответ лучше всего искать в самой Библии и в молитве.
+                """,
+            BodyEn = """
+                Many people ask, "Which church is the right one?" This article does not compare denominations or judge anyone. It looks at how the Bible describes the church and invites each reader to compare their own life and congregation with it.
+
+                ## What the church is
+
+                In the Old Testament people built a temple as a place to worship God. In the New Testament God lives in people themselves (1 Corinthians 3:16), and the church is no longer a building but people gathered in God's name (Matthew 18:20).
+
+                ## 1. Standing on God's word
+
+                The foundation of the church is the undistorted word of God (more about it in [[what-is-the-bible|"What is the Bible"]]). When other teachings take its place, a congregation loses its connection with God, and that is dangerous for the people in it. So it is worth checking what we hear against Scripture, as the Bereans did (Acts 17:11).
+
+                ## 2. Ministers given by God
+
+                Spiritual authority in the church comes from God. Scripture names apostles, prophets, evangelists, pastors and teachers (Ephesians 4:11). According to the Bible, spiritual authority has no other source.
+
+                ## 3. The foundations of the teaching
+
+                A church should know the basics listed in the Letter to the Hebrews (6:1–2):
+
+                - repentance and faith in God;
+                - teaching about baptisms;
+                - the laying on of hands;
+                - the resurrection of the dead;
+                - eternal judgment.
+
+                Without these foundations it is hard to truly know God.
+
+                ## 4. Doing God's will
+
+                Jesus told His disciples to carry the undistorted Gospel to the whole world (Matthew 28:19–20, Mark 16:15). A living relationship with God shows in doing His will.
+
+                ## In place of a conclusion
+
+                These landmarks are not given for condemning others but for examining ourselves: what does my faith stand on, and what is taught where I go? The best place to look for the answer is the Bible itself, and prayer.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), worded more gently
+            // than the video at the author's request; the Bible references were added for the article.
+            VideoUrl = "https://youtube.com/shorts/JcYY4ntbIjY",
+            Tags = ["церковь", "church", "библия", "bible"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
