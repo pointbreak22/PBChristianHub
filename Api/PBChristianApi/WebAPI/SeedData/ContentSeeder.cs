@@ -1377,6 +1377,8 @@ public static class ContentSeeder
                 Раз дух передаётся, то не всё равно, с кем человек связан. «Общающийся с мудрыми будет мудр, а кто дружит с глупыми, развратится» (Притч. 13:20); «худые сообщества развращают добрые нравы» (1 Кор. 15:33).
 
                 Павел показывает то же самое с двух сторон: «совокупляющийся с блудницею становится одно тело с нею», а «соединяющийся с Господом есть один дух с Господом» (1 Кор. 6:16–17). Отношения с Богом работают по тому же шаблону: Его Дух приходит в человека и меняет его природу — об этом в [[how-god-is-model-view-controller|пятой части]].
+
+                Продолжение: [[how-human-nature-changes-adaptation-formation|часть 2 — адаптация и формирование]].
                 """,
             BodyEn = """
                 This continues the series on the Model–View–Controller pattern. [[another-comforter-model-view-controller|The previous part]] was about how the spirit brings out what is in the soul. Now, about how a person's very nature changes.
@@ -1417,10 +1419,76 @@ public static class ContentSeeder
                 Since the spirit passes on, it matters whom a person is joined to. "He who walks with wise men will be wise, but the companion of fools will be destroyed" (Proverbs 13:20); "evil company corrupts good habits" (1 Corinthians 15:33).
 
                 Paul shows the same from two sides: "he who is joined to a harlot is one body with her", and "he who is joined to the Lord is one spirit with Him" (1 Corinthians 6:16–17). A relationship with God works by the same pattern: His Spirit comes into a person and changes their nature, as described in [[how-god-is-model-view-controller|part five]].
+
+                Continued in [[how-human-nature-changes-adaptation-formation|part 2 — adaptation and formation]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_relations.py.
             VideoUrl = "https://youtube.com/shorts/G-GLzH8wSVE",
             Tags = ["mvc", "отношения", "природа человека", "programming", "relationships", "human nature"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = mvc.Id,
+            Slug = "how-human-nature-changes-adaptation-formation",
+            TitleRu = "Как меняется природа человека, часть 2: адаптация и формирование",
+            TitleEn = "How human nature changes, part 2: adaptation and formation",
+            SummaryRu = "Ещё два пути, которыми меняется внутренняя природа человека: адаптация (человек наблюдает, и в нём формируется дух) и формирование (один человек передаёт свой дух другому) — через шаблон Model–View–Controller.",
+            SummaryEn = "Two more ways a person's inner nature changes: adaptation (a person observes and a spirit forms in them) and formation (one person passes their spirit to another), through the Model–View–Controller pattern.",
+            BodyRu = """
+                Это вторая часть. В [[how-human-nature-changes-relationships|первой]] внутренняя природа человека менялась через отношения. Здесь — ещё два пути: **адаптация** и **формирование**. Шаблон тот же: Model — душа (чувства, эмоции, характер), View — тело, Controller — дух.
+
+                ## Адаптация
+
+                Адаптация — это когда человек приспосабливается к чему-либо. Воздействовать на него при этом не нужно. Ему достаточно наблюдать за людьми — вживую или через фильмы, сериалы, соцсети — или за определёнными обстоятельствами, чтобы потом самому что-то делать так же.
+
+                Пока человек наблюдает за другим, в нём определённым образом формируется дух — или создаётся копия духа того, за кем он наблюдает. Дальше по шаблону: формируются чувства, эмоции и характер, а потом меняется и отображение человека.
+
+                ![Схема адаптации: Person1 наблюдает за Person2 (обратного воздействия нет), и в контроллере Person1 появляется копия духа Person2](/images/articles/mvc-adaptation.ru.svg)
+
+                Поэтому Библия говорит и о том, на кого смотреть: «не сообразуйтесь с веком сим, но преобразуйтесь обновлением ума вашего» (Рим. 12:2); «не подражай злу, но добру» (3 Ин. 11); «будьте подражателями мне, как я Христу» (1 Кор. 11:1).
+
+                ## Формирование
+
+                Формирование — это когда один человек формирует другого. Тут внешней среды мало: нужно именно взаимодействие с другим человеком.
+
+                Сначала передаётся дух того, кто формирует. В контроллере второго человека рядом с его собственным духом появляется дух первого. А дальше душа и тело формируются по подобию того человека.
+
+                ![Схема формирования: Person1 и Person2 взаимодействуют, дух Person1 передаётся в контроллер Person2 (обратно — нет), и Person2 формируется по его подобию](/images/articles/mvc-formation.ru.svg)
+
+                Так Павел пишет тем, кого он наставлял: «дети мои, для которых я снова в муках рождения, доколе не изобразится в вас Христос!» (Гал. 4:19). И в конечном счёте Бог формирует человека так же — «быть подобными образу Сына Своего» (Рим. 8:29): «мы все... преображаемся в тот же образ от славы в славу, как от Господня Духа» (2 Кор. 3:18).
+                """,
+            BodyEn = """
+                This is the second part. In [[how-human-nature-changes-relationships|the first]] a person's inner nature changed through relationships. Here are two more ways: **adaptation** and **formation**. The pattern is the same: Model is the soul (feelings, emotions, character), View is the body, Controller is the spirit.
+
+                ## Adaptation
+
+                Adaptation is when a person adjusts to something. No one needs to act on them for that. It is enough for them to observe people — in person or through films, series, social media — or certain circumstances, so as to later do something the same way themselves.
+
+                While a person observes another, a spirit forms in them in a certain way, or a copy of the spirit of the one they are watching is created. Then it follows the pattern: feelings, emotions and character form, and then the person's display changes too.
+
+                ![Adaptation diagram: Person1 observes Person2 (no influence back), and a copy of Person2's spirit appears in Person1's controller](/images/articles/mvc-adaptation.en.svg)
+
+                That is why the Bible also speaks about whom to look at: "do not be conformed to this world, but be transformed by the renewing of your mind" (Romans 12:2); "do not imitate what is evil, but what is good" (3 John 11); "imitate me, just as I also imitate Christ" (1 Corinthians 11:1).
+
+                ## Formation
+
+                Formation is when one person forms another. Here the surroundings are not enough: it takes actual interaction with another person.
+
+                First the spirit of the one who forms passes on. In the second person's controller, next to their own spirit, the spirit of the first appears. Then soul and body are formed in the likeness of that person.
+
+                ![Formation diagram: Person1 and Person2 interact, Person1's spirit passes into Person2's controller (not the other way), and Person2 is formed in its likeness](/images/articles/mvc-formation.en.svg)
+
+                This is how Paul writes to those he guided: "my little children, for whom I labor in birth again until Christ is formed in you" (Galatians 4:19). And ultimately God forms a person the same way, "to be conformed to the image of His Son" (Romans 8:29): "we all... are being transformed into the same image from glory to glory, just as by the Spirit of the Lord" (2 Corinthians 3:18).
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagrams: tools/diagrams/mvc_nature.py.
+            VideoUrl = "https://youtube.com/shorts/LGzWPzRWEkQ",
+            Tags = ["mvc", "адаптация", "формирование", "природа человека", "programming", "adaptation", "formation", "human nature"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
