@@ -1087,19 +1087,21 @@ public static class ContentSeeder
 
                 ## Кто Он
 
-                Он стал подобен людям и жил вместе с ними: «Слово стало плотью и обитало с нами» (Ин. 1:14), «сделавшись подобным человекам» (Флп. 2:7).
+                Он был подобен человекам: «уничижил Себя Самого, приняв образ раба, сделавшись подобным человекам» (Флп. 2:6–7). И обитал вместе с ними: «Слово стало плотью и обитало с нами» (Ин. 1:14).
 
-                Он исцелял и воскрешал мёртвых (Мф. 11:5). Он учил о Своём Царстве, которое находится вне материи — «Царство Моё не от мира сего» (Ин. 18:36), — и о том, как избежать смерти и вечного суда: «слушающий слово Моё и верующий… имеет жизнь вечную, и на суд не приходит, но перешёл от смерти в жизнь» (Ин. 5:24).
+                Он исцелял больных (Лк. 4:40) и воскрешал мёртвых людей — как Лазаря, который был во гробе уже четыре дня (Ин. 11:11–44).
+
+                Он учил о Своём Царстве (Мф. 13:31–47), которое находится вне материи: «Царство Моё не от мира сего» (Ин. 18:36). И о том, как избежать смерти: «кто соблюдёт слово Моё, тот не увидит смерти вовек» (Ин. 8:51), — а потом и вечного суда: «слушающий слово Моё и верующий… на суд не приходит, но перешёл от смерти в жизнь» (Ин. 5:24).
 
                 ## Ключи ада и смерти
 
-                Его предали на распятие. Он умер на кресте и воскрес на третий день (1 Кор. 15:3–4), забрав ключи от ада и смерти: «был мёртв, и се, жив во веки веков… и имею ключи ада и смерти» (Откр. 1:18).
+                Его предали на распятие (Мф. 27:26). Он умер на кресте (Мф. 27:50) и воскрес на третий день: «Его нет здесь — Он воскрес, как сказал» (Мф. 28:6). Он забрал ключи от ада и смерти: «был мёртв, и се, жив во веки веков… и имею ключи ада и смерти» (Откр. 1:18).
 
                 То есть у четвёртого всадника, Смерти, за которым следует ад (Откр. 6:8), есть Тот, Кто сильнее его и держит его ключи. Подробнее о том, как работает смерть, — в статье [[how-death-works-model-view-controller|«Как работает смерть»]].
 
                 ## Он оберегает Свою Церковь
 
-                После воскресения Он вознёсся на небо (Деян. 1:9) и оберегает Свою Церковь, которая следует за Ним: «создам Церковь Мою, и врата ада не одолеют её» (Мф. 16:18). А в последнее время Церковь будет восхищена к Нему: «мёртвые во Христе воскреснут прежде; потом мы, оставшиеся в живых, вместе с ними восхищены будем на облаках в сретение Господу» (1 Фес. 4:16–17).
+                Он вознёсся на небо (Деян. 1:9) и оберегает Свою Церковь: в Его деснице семь звёзд — ангелы семи церквей, и Он ходит посреди светильников (Откр. 1:16–20). А Церковь, которая следует за Ним, вознесётся в последнее время: «Блаженны те, которые соблюдают заповеди Его, чтобы иметь им право на древо жизни и войти в город воротами» (Откр. 22:14).
                 """,
             BodyEn = """
                 This continues the article [[four-horsemen-of-the-apocalypse|"Who are the four horsemen of the Apocalypse"]]. That article was about four riders who bring deception, war, the love of money and death. But Revelation has a fifth rider too — and it is through Him that death can be escaped.
@@ -1112,19 +1114,21 @@ public static class ContentSeeder
 
                 ## Who He is
 
-                He became like people and lived among them: "the Word became flesh and dwelt among us" (John 1:14), "coming in the likeness of men" (Philippians 2:7).
+                He was made like men: He "made Himself of no reputation, taking the form of a bondservant, and coming in the likeness of men" (Philippians 2:6–7). And He dwelt among them: "the Word became flesh and dwelt among us" (John 1:14).
 
-                He healed and raised the dead (Matthew 11:5). He taught about His Kingdom, which is beyond matter — "My kingdom is not of this world" (John 18:36) — and about how to escape death and eternal judgment: "he who hears My word and believes… has everlasting life, and shall not come into judgment, but has passed from death into life" (John 5:24).
+                He healed the sick (Luke 4:40) and raised the dead — like Lazarus, who had already been in the tomb four days (John 11:11–44).
+
+                He taught about His Kingdom (Matthew 13:31–47), which is beyond matter: "My kingdom is not of this world" (John 18:36). And about how to escape death: "if anyone keeps My word he shall never see death" (John 8:51) — and then eternal judgment too: "he who hears My word and believes… shall not come into judgment, but has passed from death into life" (John 5:24).
 
                 ## The keys of Hades and Death
 
-                He was handed over to be crucified. He died on the cross and rose on the third day (1 Corinthians 15:3–4), taking the keys of Hades and Death: "I was dead, and behold, I am alive forevermore… And I have the keys of Hades and of Death" (Revelation 1:18).
+                He was handed over to be crucified (Matthew 27:26). He died on the cross (Matthew 27:50) and rose on the third day: "He is not here; for He is risen, as He said" (Matthew 28:6). He took the keys of Hades and Death: "I was dead, and behold, I am alive forevermore… And I have the keys of Hades and of Death" (Revelation 1:18).
 
                 So the fourth rider, Death, with Hades following him (Revelation 6:8), has Someone stronger than him who holds his keys. More on how death works in [[how-death-works-model-view-controller|"How death works"]].
 
                 ## He protects His Church
 
-                After the resurrection He ascended to heaven (Acts 1:9) and protects His Church, which follows Him: "I will build My church, and the gates of Hades shall not prevail against it" (Matthew 16:18). And in the last time the Church will be caught up to Him: "the dead in Christ will rise first. Then we who are alive and remain shall be caught up together with them in the clouds to meet the Lord" (1 Thessalonians 4:16–17).
+                He ascended to heaven (Acts 1:9) and protects His Church: in His right hand are seven stars — the angels of the seven churches — and He walks among the lampstands (Revelation 1:16–20). And the Church that follows Him will be taken up in the last time: "Blessed are those who do His commandments, that they may have the right to the tree of life, and may enter through the gates into the city" (Revelation 22:14).
                 """,
             // From the author's YouTube channel (POINTBREAK, Short).
             VideoUrl = "https://youtube.com/shorts/omV_BhOY0gM",
