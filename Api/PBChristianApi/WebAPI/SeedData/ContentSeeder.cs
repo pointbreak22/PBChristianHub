@@ -6,7 +6,7 @@ namespace WebAPI.SeedData;
 
 /// <summary>
 /// Starter categories and articles (a welcome article and the first real ones, based on the
-/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина" and "Кто такие всадники апокалипсиса"), inserted only into an empty database so the
+/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина", "Кто такие всадники апокалипсиса" and "Нейросеть и душа"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -412,6 +412,90 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Кто такие всадники апокалипсиса".
             VideoUrl = "https://youtube.com/shorts/mIEesiTy0ek",
             Tags = ["откровение", "всадники апокалипсиса", "revelation", "four horsemen"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "neural-network-and-the-soul",
+            TitleRu = "Нейросеть и душа",
+            TitleEn = "The neural network and the soul",
+            SummaryRu = "Нейросеть выбирает и расставляет приоритеты — как душа человека. Чем они похожи, чем отличаются и что из этого следует о Создателе.",
+            SummaryEn = "A neural network chooses and sets priorities — like the human soul. How they are alike, how they differ, and what that says about the Creator.",
+            BodyRu = """
+                **Нейронная сеть** — компьютерная технология, на которой строится искусственный интеллект. Она работает на основе выбора и приоритетов: шаг за шагом взвешивает варианты, пока не придёт к определённому результату.
+
+                ## Образец для нейросети
+
+                Создатели нейросетей с самого начала брали за образец человека — то, как мы воспринимаем, выбираем и учимся. В человеке эту способность выбирать и расставлять приоритеты во всех задачах, которые ведут к результату, несёт **душа**.
+
+                ## Как нейросеть «расставляет приоритеты»
+
+                Внутри нейросети — множество связей, у каждой из которых есть свой **вес**, то есть приоритет. Сигнал проходит через сеть, и чем больше вес связи, тем сильнее она влияет на итоговое решение. Во время обучения веса подстраиваются под примеры, которые дал разработчик, — и сеть постепенно начинает выбирать «правильно» в его понимании.
+
+                Похоже устроен и человек: то, чем мы наполняем свою душу, со временем становится нашими приоритетами. Поэтому Писание говорит: «Больше всего хранимого храни сердце твоё, потому что из него источники жизни» (Притч. 4:23).
+
+                ## Душа — дыхание жизни
+
+                Душа — это дыхание жизни, благодаря которому мы живём: «И создал Господь Бог человека из праха земного, и вдунул в лице его дыхание жизни, и стал человек душою живою» (Быт. 2:7). Она имеет доступ к духовному измерению.
+
+                Как и нейросеть, душа не может возникнуть сама по себе. Её невозможно собрать из материи — она передаётся только через естественное рождение. Отсюда вывод: душа, как и нейросеть, была кем-то спроектирована.
+
+                ## В чём разница
+
+                Сходство есть, но есть и принципиальная разница:
+
+                - нейросеть только вычисляет — в ней нет жизни, а душа живёт;
+                - нейросеть выбирает так, как её обучили, а человеку Бог дал свободу выбора: «Жизнь и смерть предложил я тебе… избери жизнь» (Втор. 30:19);
+                - нейросеть служит задаче, которую поставил разработчик, а душа сама решает, кому служить.
+
+                ## Куда вы вкладываете свою душу?
+
+                Вопрос в том, куда вы вкладываете свою душу — в себя или в своего Создателя. «Какая польза человеку, если он приобретёт весь мир, а душе своей повредит?» (Мф. 16:26).
+
+                Создатель изначально задумал нашу жизнь без распрей и разногласий, без болезней и проклятий, без войн и разрушений — и обещает такую жизнь, где «не будет уже ни смерти, ни плача, ни вопля, ни болезни» (Откр. 21:4). Познайте Создателя, чтобы получить то, что Он для вас запланировал.
+                """,
+            BodyEn = """
+                A **neural network** is the computer technology on which artificial intelligence is built. It works by choice and priority: step by step it weighs the options until it arrives at a particular result.
+
+                ## The model for the neural network
+
+                From the very beginning, the creators of neural networks took the human being as their model — the way we perceive, choose and learn. In a human being, the ability to choose and to set priorities in every task that leads to a result belongs to the **soul**.
+
+                ## How a neural network "sets priorities"
+
+                Inside a neural network there are a great many connections, each with its own **weight** — its priority. A signal passes through the network, and the larger a connection's weight, the more it influences the final decision. During training the weights adjust to the examples the developer provides, and the network gradually learns to choose "correctly" as its developer understands it.
+
+                People work in a similar way: whatever we fill our soul with becomes, over time, our priorities. That is why Scripture says: "Keep your heart with all diligence, for out of it spring the issues of life" (Proverbs 4:23).
+
+                ## The soul — the breath of life
+
+                The soul is the breath of life by which we live: "And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul" (Genesis 2:7). It has access to the spiritual dimension.
+
+                Like a neural network, the soul cannot come into being by itself. It cannot be assembled from matter — it is passed on only through natural birth. From this we can conclude that the soul, like a neural network, was designed by someone.
+
+                ## The difference
+
+                There is a likeness, but there is also a fundamental difference:
+
+                - a neural network only computes — there is no life in it, whereas the soul lives;
+                - a neural network chooses the way it was trained, whereas God gave people freedom of choice: "I have set before you life and death… therefore choose life" (Deuteronomy 30:19);
+                - a neural network serves the task its developer set, whereas the soul decides for itself whom to serve.
+
+                ## Where do you invest your soul?
+
+                The question is where you invest your soul — in yourself or in your Creator. "For what profit is it to a man if he gains the whole world, and loses his own soul?" (Matthew 16:26).
+
+                The Creator originally planned our life without strife and division, without disease and curses, without war and destruction — and He promises a life where "there shall be no more death, nor sorrow, nor crying, nor pain" (Revelation 21:4). Come to know the Creator, so that you may receive what He has planned for you.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Нейросеть и душа". Draft, to be revised.
+            VideoUrl = "https://youtube.com/shorts/b2ESFX2lALM",
+            Tags = ["нейросеть", "душа", "искусственный интеллект", "neural network", "soul", "AI"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
