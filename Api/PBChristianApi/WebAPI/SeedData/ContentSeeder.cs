@@ -584,6 +584,8 @@ public static class ContentSeeder
                 | Прелюбодеяние, блуд, нечистота, непотребство, идолослужение, волшебство, вражда, ссоры, зависть, гнев, распри, разногласия, соблазны, ереси, ненависть, убийство, пьянство, бесчинство | Любовь, радость, мир, долготерпение, благость, милосердие, вера, кротость, воздержание |
 
                 Поэтому сказано: «Не сообразуйтесь с веком сим, но преобразуйтесь обновлением ума вашего» (Рим. 12:2). Важно не только то, что приходит к нам извне, но и то, кто обрабатывает эту информацию внутри.
+
+                Продолжение: [[how-sin-works-model-view-controller|часть 2 — как работает грех]].
                 """,
             BodyEn = """
                 **Model–View–Controller (MVC)** is a programming pattern that splits a program's logic into three interconnected components. Remarkably, the human being is built on the same pattern: Scripture speaks of a person as a unity of spirit, soul and body (1 Thessalonians 5:23).
@@ -620,6 +622,8 @@ public static class ContentSeeder
                 | Adultery, fornication, uncleanness, lewdness, idolatry, sorcery, enmity, quarrels, envy, outbursts of anger, strife, dissensions, temptations, heresies, hatred, murder, drunkenness, revelries | Love, joy, peace, longsuffering, kindness, goodness, faithfulness, gentleness, self-control |
 
                 That is why it is written: "Do not be conformed to this world, but be transformed by the renewing of your mind" (Romans 12:2). What matters is not only what comes to us from outside, but also who processes that information within.
+
+                Continued in [[how-sin-works-model-view-controller|part 2 — how sin works]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16). First of the MVC series.
             VideoUrl = "https://youtube.com/shorts/Gz0n1AY6E6s",
@@ -814,6 +818,113 @@ public static class ContentSeeder
             VideoUrl = "https://www.youtube.com/watch?v=t-RsxbJMZN8",
             Videos = [new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека", TitleEn = "Model View Controller and the structure of a human being" }],
             Tags = ["mvc", "программирование", "троица", "programming", "trinity"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "how-sin-works-model-view-controller",
+            TitleRu = "Как работает грех: Model View Controller и человек, часть 2",
+            TitleEn = "How sin works: Model View Controller and the human being, part 2",
+            SummaryRu = "Вторая часть цикла: в человеке может действовать не один дух, а несколько. Как внешняя среда влияет на контроллер, как в душе формируется грех и как его избежать.",
+            SummaryEn = "Part two of the series: more than one spirit can be at work in a person. How the outside world affects the controller, how sin forms in the soul and how to escape it.",
+            BodyRu = """
+                Это вторая часть цикла о шаблоне Model–View–Controller и человеке. В [[model-view-controller-and-the-human-being|первой части]] мы увидели, что человек устроен по тому же шаблону: **Model** — душа, **View** — тело, **Controller** — дух, либо дух самого человека, либо Дух Божий. Теперь эту картину нужно уточнить: контроллер в человеке может быть не один. В нём одновременно могут действовать несколько духов, и именно это помогает понять, как работает грех.
+
+                Сразу оговорюсь: речь не о том, чтобы кого-то осудить. По Писанию, «все согрешили и лишены славы Божией» (Рим. 3:23), поэтому схема ниже касается каждого из нас.
+
+                ![Схема: внешняя среда (мир и Церковь) влияет на контроллер человека, в котором может быть несколько духов; от этого зависят душа и тело](/images/articles/mvc-sin.ru.svg)
+
+                ## Что такое грех
+
+                Грех — это всё, что выходит за границы Божьего слова: мысли, чувства, разные действия. Апостол Павел учил «не мудрствовать сверх того, что написано» (1 Кор. 4:6), а Иоанн пишет: «грех есть беззаконие» (1 Ин. 3:4). И всё это ведёт к смерти: «возмездие за грех — смерть, а дар Божий — жизнь вечная во Христе Иисусе» (Рим. 6:23).
+
+                ## Внешняя среда: мир и Церковь
+
+                Вокруг человека есть внешняя среда, и она состоит из двух частей:
+
+                - **мир**, за которым следуют [[four-horsemen-of-the-apocalypse|всадники Апокалипсиса]] и другие разные духи;
+                - **Церковь**, в которой находится Бог (о том, какой она должна быть, — в статье [[what-should-a-church-be|«Какой должна быть церковь»]]).
+
+                Какой будет внешняя среда конкретного человека, зависит от его собственного выбора: с кем он общается, чем наполняет свою жизнь, к чему тянется.
+
+                ## Controller: не один дух, а несколько
+
+                Первое, на что влияет внешняя среда, — это **контроллер**. В нём может находиться:
+
+                - **дух самого человека**;
+                - **Дух Божий**;
+                - **другие духи**, которые человек берёт из внешней среды, через общение и взаимодействие с кем-либо.
+
+                Поэтому Писание предупреждает: «не всякому духу верьте, но испытывайте духов, от Бога ли они» (1 Ин. 4:1), и ещё: «худые сообщества развращают добрые нравы» (1 Кор. 15:33).
+
+                ## Model: как в душе формируется грех
+
+                Дальше, в зависимости от того, какой дух действует в человеке, меняется его **душа**. Если в человеке нет Духа Божьего, в душе формируется грех. Иаков описывает этот процесс почти как алгоритм: «каждый искушается, увлекаясь и обольщаясь собственною похотью; похоть же, зачав, рождает грех, а сделанный грех рождает смерть» (Иак. 1:14–15).
+
+                ## View: как грех влияет на тело
+
+                Грех в душе влияет и на работу **тела**: либо разрушает его, либо заставляет работать «по сценарию» тех духов, которые находятся в человеке. Павел говорит об этом так: «в членах моих вижу иной закон, противоборствующий закону ума моего» (Рим. 7:23). И параллельно с телом разрушается и душа человека.
+
+                ## Как избежать греха
+
+                Если грех формируется там, где нет Духа Божьего, то и выход в том, чтобы этот Дух был в человеке. Единственный способ избежать греха — **крещение**: «покайтесь, и да крестится каждый из вас во имя Иисуса Христа для прощения грехов; и получите дар Святаго Духа» (Деян. 2:38). Иисус сказал: «если кто не родится от воды и Духа, не может войти в Царствие Божие» (Ин. 3:5).
+
+                Этот путь открыт каждому, независимо от того, каким было его прошлое. В следующих частях цикла схема будет дополняться дальше.
+                """,
+            BodyEn = """
+                This is the second part of a series on the Model–View–Controller pattern and the human being. In [[model-view-controller-and-the-human-being|the first part]] we saw that a person is built on the same pattern: **Model** is the soul, **View** is the body, and **Controller** is the spirit, either the person's own spirit or the Spirit of God. Now this picture needs refining: a person may have more than one controller. Several spirits can be at work in a person at the same time, and this is what helps us understand how sin works.
+
+                Let me say right away that this is not about judging anyone. According to Scripture, "all have sinned and fall short of the glory of God" (Romans 3:23), so the diagram below concerns every one of us.
+
+                ![Diagram: the outside world (the world and the Church) affects a person's controller, which may hold several spirits; the soul and the body depend on it](/images/articles/mvc-sin.en.svg)
+
+                ## What sin is
+
+                Sin is everything that goes beyond the boundaries of God's word: thoughts, feelings, various actions. The apostle Paul taught us "not to think beyond what is written" (1 Corinthians 4:6), and John writes that "sin is lawlessness" (1 John 3:4). All of it leads to death: "the wages of sin is death, but the gift of God is eternal life in Christ Jesus" (Romans 6:23).
+
+                ## The outside world: the world and the Church
+
+                Around every person there is an outside environment, and it has two parts:
+
+                - **the world**, followed by [[four-horsemen-of-the-apocalypse|the horsemen of the Apocalypse]] and various other spirits;
+                - **the Church**, where God is (what it should be like is covered in [[what-should-a-church-be|"What should a church be?"]]).
+
+                What a particular person's environment looks like depends on their own choice: whom they spend time with, what they fill their life with, what they are drawn to.
+
+                ## Controller: not one spirit but several
+
+                The first thing the environment affects is the **controller**. It can hold:
+
+                - **the person's own spirit**;
+                - **the Spirit of God**;
+                - **other spirits** that a person picks up from the environment through contact and interaction with others.
+
+                That is why Scripture warns: "do not believe every spirit, but test the spirits, whether they are of God" (1 John 4:1), and also: "evil company corrupts good habits" (1 Corinthians 15:33).
+
+                ## Model: how sin forms in the soul
+
+                Next, depending on which spirit is at work in a person, their **soul** changes. If the Spirit of God is not in a person, sin forms in the soul. James describes the process almost like an algorithm: "each one is tempted when he is drawn away by his own desires and enticed. Then, when desire has conceived, it gives birth to sin; and sin, when it is full-grown, brings forth death" (James 1:14–15).
+
+                ## View: how sin affects the body
+
+                Sin in the soul also affects how the **body** works: it either destroys it or makes it run to the "script" of the spirits that are in the person. Paul puts it this way: "I see another law in my members, warring against the law of my mind" (Romans 7:23). And alongside the body, the person's soul is destroyed too.
+
+                ## How to escape sin
+
+                If sin forms where the Spirit of God is absent, then the way out is for that Spirit to be in a person. The only way to escape sin is **baptism**: "Repent, and let every one of you be baptized in the name of Jesus Christ for the remission of sins; and you shall receive the gift of the Holy Spirit" (Acts 2:38). Jesus said: "unless one is born of water and the Spirit, he cannot enter the kingdom of God" (John 3:5).
+
+                This way is open to everyone, whatever their past has been. In the next parts of the series the diagram will be developed further.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_sin.py.
+            VideoUrl = "https://youtube.com/shorts/pwlC3vHmLdE",
+            Videos = [new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека (часть 1)", TitleEn = "Model View Controller and the structure of a human being (part 1)" }],
+            Tags = ["mvc", "грех", "дух", "крещение", "programming", "sin", "spirit", "baptism"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
