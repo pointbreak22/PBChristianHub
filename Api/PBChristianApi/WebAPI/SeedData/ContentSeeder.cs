@@ -873,7 +873,7 @@ public static class ContentSeeder
 
                 Если грех формируется там, где нет Духа Божьего, то и выход в том, чтобы этот Дух был в человеке. Единственный способ избежать греха — **крещение**: «покайтесь, и да крестится каждый из вас во имя Иисуса Христа для прощения грехов; и получите дар Святаго Духа» (Деян. 2:38). Иисус сказал: «если кто не родится от воды и Духа, не может войти в Царствие Божие» (Ин. 3:5).
 
-                В следующих частях цикла схема будет дополняться дальше.
+                Продолжение: [[how-death-works-model-view-controller|часть 3 — как работает смерть]].
                 """,
             BodyEn = """
                 This is the second part of a series on the Model–View–Controller pattern and the human being. In [[model-view-controller-and-the-human-being|the first part]] we saw that a person is built on the same pattern: **Model** is the soul, **View** is the body, and **Controller** is the spirit, either the person's own spirit or the Spirit of God. Now this picture needs refining: a person may have more than one controller. Several spirits can be at work in a person at the same time, and this is what helps us understand how sin works.
@@ -915,12 +915,105 @@ public static class ContentSeeder
 
                 If sin forms where the Spirit of God is absent, then the way out is for that Spirit to be in a person. The only way to escape sin is **baptism**: "Repent, and let every one of you be baptized in the name of Jesus Christ for the remission of sins; and you shall receive the gift of the Holy Spirit" (Acts 2:38). Jesus said: "unless one is born of water and the Spirit, he cannot enter the kingdom of God" (John 3:5).
 
-                In the next parts of the series the diagram will be developed further.
+                Continued in [[how-death-works-model-view-controller|part 3 — how death works]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_sin.py.
             VideoUrl = "https://youtube.com/shorts/pwlC3vHmLdE",
             Videos = [new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека (часть 1)", TitleEn = "Model View Controller and the structure of a human being (part 1)" }],
             Tags = ["mvc", "грех", "дух", "крещение", "programming", "sin", "spirit", "baptism"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "how-death-works-model-view-controller",
+            TitleRu = "Как работает смерть: Model View Controller и человек, часть 3",
+            TitleEn = "How death works: Model View Controller and the human being, part 3",
+            SummaryRu = "Третья часть цикла: всадник по имени «Смерть», первая и вторая смерть — и кто наследует вечную жизнь.",
+            SummaryEn = "Part three of the series: the horseman named Death, the first and the second death — and who inherits eternal life.",
+            BodyRu = """
+                Это третья часть цикла о шаблоне Model–View–Controller и человеке. В [[model-view-controller-and-the-human-being|первой части]] мы разобрали, что **Model** — это душа, **View** — тело, **Controller** — дух. Во [[how-sin-works-model-view-controller|второй части]] увидели, что в контроллере может действовать несколько духов и что без Духа Божьего в душе формируется грех. Теперь — следующий шаг: куда этот процесс ведёт и как работает смерть.
+
+                Смерть — это отсутствие жизни в человеке. Есть два вида смерти — **первая** и **вторая**, а ещё есть всадник Апокалипсиса по имени **Смерть**.
+
+                ![Схема: всадник «Смерть» и ад вселяются в человека, поражают душу, и тело теряет связь с душой и духом](/images/articles/mvc-death.ru.svg)
+
+                ## Всадник по имени «Смерть»
+
+                Библия описывает этого всадника так: «конь бледный, и на нём всадник, которому имя смерть; и ад следовал за ним» (Откр. 6:8). Подробнее о всех четырёх всадниках — в статье [[four-horsemen-of-the-apocalypse|«Четыре всадника Апокалипсиса»]].
+
+                По схеме это работает так:
+
+                - **Controller.** Смерть и ад, которые следуют за ним, вселяются в человека.
+                - **Model.** Они поражают душу. После этого приходят болезни, проклятия и адские муки.
+                - **View.** Жизнь в человеке разрушается, и это доходит до тела.
+
+                ## Смерть первая
+
+                Первая смерть — это **физическая смерть**, полное поражение тела. Тело полностью теряет связь и с душой, и с духом: «тело без духа мертво» (Иак. 2:26). Остаётся мёртвое тело без жизни, «и возвратится прах в землю, чем он и был; а дух возвратится к Богу, Который дал его» (Еккл. 12:7).
+
+                Воскресить и восстановить тело не способен никто, кроме Бога: «как Отец воскрешает мёртвых и оживляет, так и Сын оживляет, кого хочет» (Ин. 5:21).
+
+                ## Смерть вторая
+
+                Вторая смерть — это **огненное озеро**: «смерть и ад повержены в озеро огненное. Это смерть вторая. И кто не был записан в книге жизни, тот был брошен в озеро огненное» (Откр. 20:14–15).
+
+                Туда попадают нечистые духи (Мф. 25:41) и души людей, не записанные в книге жизни, то есть люди, у которых нет Божьей природы.
+
+                ## Кто наследует жизнь
+
+                Люди, у которых есть Божья природа, наследуют Царство Небесное (Мф. 25:34), новые совершенные тела и вечную жизнь: «сеется в тлении, восстаёт в нетлении… сеется тело душевное, восстаёт тело духовное» (1 Кор. 15:42–44). Апостол Пётр пишет, что через обетования мы можем стать «причастниками Божеского естества» (2 Пет. 1:4).
+
+                Чтобы получить эту природу, нужно очиститься от нечистых духов и принять Дух Божий — то есть заменить «контроллер», о котором шла речь во [[how-sin-works-model-view-controller|второй части]].
+                """,
+            BodyEn = """
+                This is the third part of a series on the Model–View–Controller pattern and the human being. In [[model-view-controller-and-the-human-being|the first part]] we saw that **Model** is the soul, **View** is the body and **Controller** is the spirit. In [[how-sin-works-model-view-controller|the second part]] we saw that several spirits can be at work in the controller, and that without the Spirit of God sin forms in the soul. Now the next step: where this process leads and how death works.
+
+                Death is the absence of life in a person. There are two kinds of death — **the first** and **the second** — and there is also a horseman of the Apocalypse named **Death**.
+
+                ![Diagram: the horseman Death and Hades enter a person, strike the soul, and the body loses its bond with the soul and spirit](/images/articles/mvc-death.en.svg)
+
+                ## The horseman named Death
+
+                The Bible describes this horseman: "a pale horse. And the name of him who sat on it was Death, and Hades followed with him" (Revelation 6:8). More on all four horsemen in [[four-horsemen-of-the-apocalypse|"The four horsemen of the Apocalypse"]].
+
+                In terms of the diagram it works like this:
+
+                - **Controller.** Death, and Hades following him, enter the person.
+                - **Model.** They strike the soul. After that come diseases, curses and torments of hell.
+                - **View.** Life in the person is destroyed, and this reaches the body.
+
+                ## The first death
+
+                The first death is **physical death**, the complete defeat of the body. The body completely loses its bond with both the soul and the spirit: "the body without the spirit is dead" (James 2:26). What remains is a dead body without life: "the dust will return to the earth as it was, and the spirit will return to God who gave it" (Ecclesiastes 12:7).
+
+                No one but God can raise and restore the body: "as the Father raises the dead and gives life to them, even so the Son gives life to whom He will" (John 5:21).
+
+                ## The second death
+
+                The second death is **the lake of fire**: "Death and Hades were cast into the lake of fire. This is the second death. And anyone not found written in the Book of Life was cast into the lake of fire" (Revelation 20:14–15).
+
+                Unclean spirits go there (Matthew 25:41), and so do the souls of people not written in the Book of Life — that is, people who do not have God's nature.
+
+                ## Who inherits life
+
+                People who have God's nature inherit the Kingdom of Heaven (Matthew 25:34), new perfect bodies and eternal life: "it is sown in corruption, it is raised in incorruption… it is sown a natural body, it is raised a spiritual body" (1 Corinthians 15:42–44). The apostle Peter writes that through the promises we may become "partakers of the divine nature" (2 Peter 1:4).
+
+                To receive this nature, a person needs to be cleansed of unclean spirits and receive the Spirit of God — that is, to replace the "controller" discussed in [[how-sin-works-model-view-controller|the second part]].
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_death.py.
+            VideoUrl = "https://youtube.com/shorts/L94HOIw_m0Y",
+            Videos =
+            [
+                new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека (часть 1)", TitleEn = "Model View Controller and the structure of a human being (part 1)" },
+                new ArticleVideo { Url = "https://youtube.com/shorts/pwlC3vHmLdE", TitleRu = "Как работает грех (часть 2)", TitleEn = "How sin works (part 2)" },
+            ],
+            Tags = ["mvc", "смерть", "вечная жизнь", "programming", "death", "eternal life"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
