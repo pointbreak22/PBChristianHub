@@ -1517,13 +1517,13 @@ public static class ContentSeeder
 
                 ## Четыре вида сердец
 
-                В притче о сеятеле Иисус описывает четыре вида почвы, на которую падает семя (Мф. 13:3–8, 18–23). Это и есть четыре вида сердец: **при дороге**, **каменное**, **тернистое** и **доброе**.
+                В притче о сеятеле Иисус описывает четыре вида почвы, на которую падает семя (Мф. 13:3–8, 18–23). Это и есть четыре вида сердец: **при дороге**, **каменистое**, **тернистое** и **доброе**.
 
                 ### Сердце при дороге
 
                 Это сердце, в котором есть гордость, безразличие и эгоизм. В нём работает пренебрежение к другим людям. И всё доброе, что в него вкладывается, может быть потеряно — или украдено, как птицы склевали семя при дороге (Мф. 13:4).
 
-                ### Каменное сердце
+                ### Каменистое сердце
 
                 Это сердце, которое зависит от внешнего мира — от людей, обстоятельств и так далее. При одних обстоятельствах человек может быть гиперактивным, на адреналине, при других — скрытным и пассивным. И если что-то идёт не по плану, таких людей рядом нет (Мф. 13:21).
 
@@ -1550,13 +1550,13 @@ public static class ContentSeeder
 
                 ## Four kinds of hearts
 
-                In the parable of the sower Jesus describes four kinds of ground the seed falls on (Matthew 13:3–8, 18–23). These are the four kinds of hearts: **by the wayside**, **stony**, **thorny** and **good**.
+                In the parable of the sower Jesus describes four kinds of ground the seed falls on (Matthew 13:3–8, 18–23). These are the four kinds of hearts: **by the wayside**, **rocky**, **thorny** and **good**.
 
                 ### The wayside heart
 
                 This is a heart with pride, indifference and selfishness in it. Disregard for other people works in it. And all the good that is put into it can be lost, or stolen, as the birds devoured the seed by the wayside (Matthew 13:4).
 
-                ### The stony heart
+                ### The rocky heart
 
                 This is a heart that depends on the outside world: on people, circumstances and so on. In some circumstances such a person can be hyperactive, running on adrenaline; in others, withdrawn and passive. And if something does not go to plan, they are not there (Matthew 13:21).
 
@@ -1622,6 +1622,8 @@ public static class ContentSeeder
                 Получается, чтобы быть крещённым в Бога, нужно, чтобы сначала было покаяние, потом наполнение Божьим словом, и чтобы человек был частью церкви.
 
                 И каждый может спокойно, для себя, задать себе вопрос: а во что или в кого я крещён?
+
+                Что идёт после начал учения — в статье [[spiritual-age|«Духовный возраст»]].
                 """,
             BodyEn = """
                 Baptism is immersion into something or someone. The one who is immersed becomes like the one into whom they are immersed.
@@ -1651,10 +1653,112 @@ public static class ContentSeeder
                 So, to be baptized into God, there first has to be repentance, then being filled with God's word, and being part of the church.
 
                 And anyone can calmly ask themselves: into what, or into whom, am I baptized?
+
+                What comes after the elementary principles is covered in [[spiritual-age|"Spiritual age"]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Scripture refs exactly as shown on screen in the video.
             VideoUrl = "https://youtube.com/shorts/k8UYqwlvom4",
             Tags = ["крещение", "покаяние", "Дух Святой", "baptism", "repentance", "holy spirit"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = foundations.Id,
+            Slug = "spiritual-age",
+            TitleRu = "Духовный возраст",
+            TitleEn = "Spiritual age",
+            SummaryRu = "Как понять, насколько человек духовный: четыре уровня духовного развития — дети, отроки, юноши и отцы (1 Ин. 2:12–14).",
+            SummaryEn = "How to tell how spiritual a person is: four levels of spiritual growth — children, young boys, young men and fathers (1 John 2:12–14).",
+            BodyRu = """
+                Как понять, насколько человек духовный? В мире людей делят по возрасту: дети, отроки, юноши, отцы. Те же категории есть и в Писании, когда речь о духовном росте: «Пишу вам, дети... Пишу вам, отцы... Пишу вам, юноши... Пишу вам, отроки» (1 Ин. 2:12–14).
+
+                Значит, их можно отнести и к духовному развитию человека. Получается четыре уровня.
+
+                ## Первый уровень — дети
+
+                Дети разбираются в началах учения Иисуса Христа. Это покаяние, вера в Бога, крещения, возложение рук, воскресение мёртвых и вечный суд (Евр. 6:1–2). На этом основании стоит всё христианство.
+
+                Это то самое «молоко», с которого начинают: «всякий, питаемый молоком, несведущ в слове правды, потому что он младенец» (Евр. 5:13). Подробнее — в статьях [[repentance|«Покаяние»]] и [[baptism|«Крещение»]].
+
+                ## Второй уровень — отроки
+
+                Отроки исполняют семь принципов благодати из послания к Евреям (Евр. 13:1–7):
+
+                1. братолюбие (Евр. 13:1);
+                2. страннолюбие (Евр. 13:2);
+                3. память об узниках (Евр. 13:3);
+                4. честный брак (Евр. 13:4);
+                5. нрав несребролюбивый (Евр. 13:5);
+                6. память о наставниках (Евр. 13:7);
+                7. подражание их вере (Евр. 13:7).
+
+                ## Третий уровень — юноши
+
+                Юноши приносят пять жертв священства — «священство святое, чтобы приносить духовные жертвы» (1 Пет. 2:5):
+
+                1. хвалу Богу (Евр. 13:15);
+                2. благотворение (Евр. 13:16);
+                3. общительность (Евр. 13:16);
+                4. повиновение наставникам (Евр. 13:17);
+                5. пребывание в ведении — то есть исполнение воли Божьей: «чтобы вам познавать, что есть воля Божия, благая, угодная и совершенная» (Рим. 12:2).
+
+                О юношах сказано: «вы сильны, и слово Божие пребывает в вас» (1 Ин. 2:14).
+
+                ## Четвёртый уровень — отцы
+
+                Последний уровень — отцы. Это те, кто духовно формирует людей от начала до конца, то есть от покаяния до совершенства (Евр. 6:1; Кол. 1:28), и так, чтобы те тоже рождались духовно.
+
+                Как пишет Павел: «у вас тысячи наставников во Христе, но не много отцов; я родил вас во Христе Иисусе благовествованием» (1 Кор. 4:15). Как это формирование работает, разобрано в статье [[how-human-nature-changes-adaptation-formation|«Адаптация и формирование»]].
+                """,
+            BodyEn = """
+                How can you tell how spiritual a person is? In the world people are divided by age: children, young boys, young men, fathers. The same categories appear in Scripture when it speaks of spiritual growth: "I write to you, little children... I write to you, fathers... I write to you, young men" (1 John 2:12–14).
+
+                So they can also be applied to a person's spiritual development. That gives four levels.
+
+                ## Level one: children
+
+                Children understand the elementary principles of the teaching of Jesus Christ: repentance, faith toward God, baptisms, the laying on of hands, the resurrection of the dead and eternal judgment (Hebrews 6:1–2). All of Christianity stands on this foundation.
+
+                This is the "milk" one starts with: "everyone who partakes only of milk is unskilled in the word of righteousness, for he is a babe" (Hebrews 5:13). More in [[repentance|"Repentance"]] and [[baptism|"Baptism"]].
+
+                ## Level two: young boys
+
+                Young boys live out the seven principles of grace from the letter to the Hebrews (Hebrews 13:1–7):
+
+                1. brotherly love (Hebrews 13:1);
+                2. hospitality to strangers (Hebrews 13:2);
+                3. remembering prisoners (Hebrews 13:3);
+                4. honorable marriage (Hebrews 13:4);
+                5. a life free of the love of money (Hebrews 13:5);
+                6. remembering one's leaders (Hebrews 13:7);
+                7. imitating their faith (Hebrews 13:7).
+
+                ## Level three: young men
+
+                Young men bring the five sacrifices of the priesthood, "a holy priesthood, to offer up spiritual sacrifices" (1 Peter 2:5):
+
+                1. praise to God (Hebrews 13:15);
+                2. doing good (Hebrews 13:16);
+                3. sharing (Hebrews 13:16);
+                4. obeying one's leaders (Hebrews 13:17);
+                5. abiding in knowledge, that is, doing God's will: "that you may prove what is that good and acceptable and perfect will of God" (Romans 12:2).
+
+                Of young men it is said: "you are strong, and the word of God abides in you" (1 John 2:14).
+
+                ## Level four: fathers
+
+                The last level is fathers. These are the ones who spiritually form people from beginning to end, from repentance to perfection (Hebrews 6:1; Colossians 1:28), and in such a way that they too are born spiritually.
+
+                As Paul writes: "though you might have ten thousand instructors in Christ, yet you do not have many fathers; for in Christ Jesus I have begotten you through the gospel" (1 Corinthians 4:15). How this formation works is covered in [[how-human-nature-changes-adaptation-formation|"Adaptation and formation"]].
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Scripture refs chosen editorially (the author asked to pick them).
+            VideoUrl = "https://youtube.com/shorts/5rn0up3aINU",
+            Tags = ["духовный рост", "начала учения", "благодать", "священство", "spiritual growth", "grace", "priesthood"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
