@@ -6,7 +6,7 @@ namespace WebAPI.SeedData;
 
 /// <summary>
 /// Starter categories and articles (a welcome article and the first real ones, based on the
-/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть" and "Шум Перлина"), inserted only into an empty database so the
+/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина" and "Кто такие всадники апокалипсиса"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -348,6 +348,70 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Шум Перлина и происхождение вселенной".
             VideoUrl = "https://youtube.com/shorts/pxH0j00qotE",
             Tags = ["шум перлина", "алгоритмы", "perlin noise", "algorithms"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = studies.Id,
+            Slug = "four-horsemen-of-the-apocalypse",
+            TitleRu = "Кто такие всадники апокалипсиса",
+            TitleEn = "Who are the four horsemen of the Apocalypse",
+            SummaryRu = "Четыре всадника из Откровения 6: сатана, война, маммона и смерть — где они действуют сегодня и как устоять.",
+            SummaryEn = "The four riders of Revelation 6 — Satan, war, mammon and death: where they are at work today and how to stand.",
+            BodyRu = """
+                В шестой главе Откровения, когда Агнец снимает первые четыре печати, появляются четыре всадника на конях разного цвета (Откр. 6:1–8). Ниже — моё понимание того, кого они олицетворяют и где их можно узнать сегодня.
+
+                ## Первый всадник — сатана
+
+                Всадник на белом коне имеет лук (Откр. 6:2). Это сатана, который способен обольщать людей, а его стрелы — «раскалённые стрелы лукавого» (Еф. 6:16). Он «не устоял в истине», он «лжец и отец лжи» (Ин. 8:44). Там, где на место Божьего слова ставят собственные мнения и разные теории, всегда действует он.
+
+                ## Второй всадник — война
+
+                Всадник на рыжем коне, которому «дан большой меч» и власть «взять мир с земли», чтобы люди убивали друг друга (Откр. 6:4). Где разногласия, там и он, и чем больше в мире ненависти, тем больше простора для него.
+
+                ## Третий всадник — маммона
+
+                Всадник на вороном коне с мерой в руке (Откр. 6:5–6). Это маммона — власть денег, способная подкупать людей. «Корень всех зол есть сребролюбие» (1 Тим. 6:10), и где алчность и жадность, там всегда он. Недаром сказано: «Не можете служить Богу и маммоне» (Мф. 6:24).
+
+                ## Четвёртый всадник — смерть
+
+                Всадник на бледном коне, «которому имя смерть; и ад следовал за ним» (Откр. 6:8). Он поглощает души людей. Где болезни и проклятия, там и он.
+
+                ## Как устоять
+
+                Избежать всего этого можно только через Слово Божие. Именно оно названо «мечом духовным» (Еф. 6:17) и «щитом веры», которым можно угасить все раскалённые стрелы лукавого (Еф. 6:16).
+                """,
+            BodyEn = """
+                In the sixth chapter of Revelation, as the Lamb opens the first four seals, four riders appear on horses of different colours (Revelation 6:1–8). Below is my understanding of whom they represent and where they can be recognised today.
+
+                ## The first rider — Satan
+
+                The rider on the white horse holds a bow (Revelation 6:2). This is Satan, who is able to deceive people, and his arrows are "the flaming arrows of the evil one" (Ephesians 6:16). He "does not stand in the truth"; he is "a liar and the father of lies" (John 8:44). Wherever people put their own opinions and assorted theories in place of God's Word, he is always at work.
+
+                ## The second rider — war
+
+                The rider on the red horse, who "was given a large sword" and power "to take peace from the earth", so that people would kill each other (Revelation 6:4). Where there is division, he is there too, and the more hatred there is in the world, the more room he has.
+
+                ## The third rider — mammon
+
+                The rider on the black horse with a pair of scales in his hand (Revelation 6:5–6). This is mammon — the power of money, able to buy people. "The love of money is a root of all kinds of evil" (1 Timothy 6:10), and where there is greed and avarice, he is always there. As it is written: "You cannot serve God and mammon" (Matthew 6:24).
+
+                ## The fourth rider — death
+
+                The rider on the pale horse, "whose name was Death, and Hades followed with him" (Revelation 6:8). He devours people's souls. Where there are diseases and curses, he is there too.
+
+                ## How to stand
+
+                The only way to escape all this is through the Word of God. It is called "the sword of the Spirit" (Ephesians 6:17), together with "the shield of faith" that extinguishes all the flaming arrows of the evil one (Ephesians 6:16).
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Кто такие всадники апокалипсиса".
+            VideoUrl = "https://youtube.com/shorts/mIEesiTy0ek",
+            Tags = ["откровение", "всадники апокалипсиса", "revelation", "four horsemen"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
