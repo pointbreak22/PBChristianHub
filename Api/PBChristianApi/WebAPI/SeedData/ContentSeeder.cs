@@ -1183,6 +1183,8 @@ public static class ContentSeeder
                 Если в нас есть Дух Божий, в сердце прописано Божье слово и мы исполняем Его волю, то у нас есть доступ к Царству Небесному: «не всякий, говорящий Мне: „Господи! Господи!“, войдёт в Царство Небесное, но исполняющий волю Отца Моего Небесного» (Мф. 7:21). А иначе ждёт огненное озеро (Откр. 20:15) — о нём подробнее в статье [[how-death-works-model-view-controller|«Как работает смерть»]].
 
                 Как Бог раскрывается в Своих именах и отображениях — в статье [[model-view-controller-and-the-bible|«Model View Controller и Библия»]].
+
+                Продолжение: [[another-comforter-model-view-controller|часть 6 — другой Утешитель]].
                 """,
             BodyEn = """
                 This is the fifth part of the series. In [[model-view-controller-and-the-human-being|the first part]] the Model–View–Controller pattern described a person, and in [[what-church-god-builds-model-view-presenter|the fourth]] the Church. Now, the One in whose image a person is made and who builds the Church.
@@ -1214,11 +1216,109 @@ public static class ContentSeeder
                 If the Spirit of God is in us, God's word is written in our heart and we do His will, then we have access to the Kingdom of Heaven: "Not everyone who says to Me, 'Lord, Lord,' shall enter the kingdom of heaven, but he who does the will of My Father in heaven" (Matthew 7:21). Otherwise, the lake of fire awaits (Revelation 20:15) — more on that in [[how-death-works-model-view-controller|"How death works"]].
 
                 How God is revealed in His names and displays is covered in [[model-view-controller-and-the-bible|"Model View Controller and the Bible"]].
+
+                Continued in [[another-comforter-model-view-controller|part 6 — another Comforter]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_god.py.
             VideoUrl = "https://youtube.com/shorts/ma8bIbupJ4U",
             Videos = [new ArticleVideo { Url = "https://www.youtube.com/watch?v=t-RsxbJMZN8", TitleRu = "Model View Controller и Библия", TitleEn = "Model View Controller and the Bible" }],
             Tags = ["mvc", "Бог", "троица", "святость", "programming", "god", "trinity", "holiness"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = mvc.Id,
+            Slug = "another-comforter-model-view-controller",
+            TitleRu = "Другой Утешитель: Model View Controller, часть 6",
+            TitleEn = "Another Comforter: Model View Controller, part 6",
+            SummaryRu = "Шестая часть цикла: почему в Ин. 14:16 Дух Святой назван другим Утешителем — через шаблон Model–View–Controller у человека и у Бога.",
+            SummaryEn = "Part six of the series: why John 14:16 calls the Holy Spirit another Comforter, through the Model–View–Controller pattern in a person and in God.",
+            BodyRu = """
+                Это шестая часть цикла и продолжение [[how-god-is-model-view-controller|пятой]]. Там шаблон Model–View–Controller описывал, как устроен Бог. Здесь — одно место из Евангелия, которое этим шаблоном хорошо объясняется.
+
+                «И Я умолю Отца, и даст вам другого Утешителя, да пребудет с вами вовек, Духа истины, Которого мир не может принять, потому что не видит Его и не знает Его» (Ин. 14:16–17).
+
+                Почему Дух назван именно **другим** Утешителем? Чтобы это понять, начнём с человека.
+
+                ## Человек-утешитель
+
+                Человек состоит из духа, души и тела (1 Фес. 5:23). В шаблоне:
+
+                - **Model** — душа: в ней хранится то, какой человек внутри;
+                - **View** — тело: то, как человек отображается, как его видят другие;
+                - **Controller** — дух: он считывает то, что в душе, и меняет отображение человека.
+
+                Если человек по своей сути утешитель, то и виден он будет как утешитель — его слова, поступки, само присутствие утешают. Но для этого и его дух должен работать как утешитель: считывать, что в душе, и выводить это наружу.
+
+                ![Схема: у человека Model — душа, View — тело, Controller — дух, и каждый компонент работает как утешитель](/images/articles/mvc-comforter-human.ru.svg)
+
+                ## Бог-Утешитель
+
+                Человек создан по образу и подобию Бога (Быт. 1:26), поэтому тот же шаблон подходит и к Богу. Как в [[how-god-is-model-view-controller|пятой части]]:
+
+                - **Model** — Бог Отец;
+                - **View** — Сын, Слово, ставшее плотью (Ин. 1:14);
+                - **Controller** — Дух Святой.
+
+                У пророка Исаии Бог прямо называет Себя Утешителем: «Я, Я Сам — Утешитель ваш» (Ис. 51:12); «Как утешает кого-либо мать его, так утешу Я вас» (Ис. 66:13). Значит, Модель — Утешитель.
+
+                А раз Модель — Утешитель, то и Её отображение — Сын — работает как утешитель. Пока Иисус был с учениками, Он и был их утешителем.
+
+                И раз отображение утешает, значит, и Контроллер — Дух Божий — тоже работает как утешитель. Поэтому Иисус и говорит о **другом** Утешителе: Сын утешал, будучи рядом во плоти, а Дух Святой продолжает то же самое изнутри и пребывает «вовек».
+
+                ![Схема: у Бога Model — Отец, View — Сын, Controller — Дух Святой, и каждый — Утешитель](/images/articles/mvc-comforter-god.ru.svg)
+
+                ## Почему мир не может принять Его
+
+                Мир «не видит Его и не знает Его». Контроллер сам по себе не виден — видно только то, что он выводит. Поэтому Духа узнаёт тот, в ком Он действует: «вы знаете Его, ибо Он с вами пребывает и в вас будет» (Ин. 14:17).
+                """,
+            BodyEn = """
+                This is the sixth part of the series and a follow-up to [[how-god-is-model-view-controller|the fifth]]. There the Model–View–Controller pattern described how God is. Here, one passage from the Gospel that this pattern explains well.
+
+                "And I will pray the Father, and He will give you another Helper, that He may abide with you forever — the Spirit of truth, whom the world cannot receive, because it neither sees Him nor knows Him" (John 14:16–17).
+
+                Why is the Spirit called **another** Comforter? To see it, let's start with a person.
+
+                ## A person who comforts
+
+                A person consists of spirit, soul and body (1 Thessalonians 5:23). In the pattern:
+
+                - **Model** — the soul: it holds what a person is like inside;
+                - **View** — the body: how a person is displayed, how others see them;
+                - **Controller** — the spirit: it reads what is in the soul and changes how the person is displayed.
+
+                If a person is a comforter at heart, they will be seen as a comforter: their words, actions and very presence comfort. But for that their spirit must work as a comforter too, reading what is in the soul and bringing it out.
+
+                ![Diagram: in a person, Model is the soul, View is the body, Controller is the spirit, and each works as a comforter](/images/articles/mvc-comforter-human.en.svg)
+
+                ## God the Comforter
+
+                A person is made in the image and likeness of God (Genesis 1:26), so the same pattern fits God. As in [[how-god-is-model-view-controller|part five]]:
+
+                - **Model** — God the Father;
+                - **View** — the Son, the Word made flesh (John 1:14);
+                - **Controller** — the Holy Spirit.
+
+                Through the prophet Isaiah God calls Himself the Comforter directly: "I, even I, am He who comforts you" (Isaiah 51:12); "As one whom his mother comforts, so I will comfort you" (Isaiah 66:13). So the Model is a Comforter.
+
+                And since the Model is a Comforter, its display, the Son, works as a comforter too. While Jesus was with the disciples, He was their comforter.
+
+                And since the display comforts, the Controller, the Spirit of God, also works as a comforter. That is why Jesus speaks of **another** Comforter: the Son comforted by being near in the flesh, and the Holy Spirit carries on the same from within and abides "forever".
+
+                ![Diagram: in God, Model is the Father, View is the Son, Controller is the Holy Spirit, and each is the Comforter](/images/articles/mvc-comforter-god.en.svg)
+
+                ## Why the world cannot receive Him
+
+                The world "neither sees Him nor knows Him". A controller is not visible by itself; only what it brings out is seen. So the Spirit is known by the one in whom He works: "you know Him, for He dwells with you and will be in you" (John 14:17).
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagrams: tools/diagrams/mvc_comforter.py.
+            VideoUrl = "https://youtube.com/shorts/NKHM34Vyb4E",
+            Tags = ["mvc", "Утешитель", "Дух Святой", "programming", "comforter", "holy spirit"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
