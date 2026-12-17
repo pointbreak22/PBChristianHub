@@ -251,7 +251,7 @@ public static class ContentSeeder
                 Чтобы нефть оказалась распространена по всей планете, нужно несколько условий:
 
                 1. Изначально Земля должна быть наполнена органическими веществами — растениями и живыми существами.
-                2. Подземные воды под действием высокой температуры должны резко вырваться наружу, разрывая земную кору и образуя разломы — рифтовые зоны на дне океана, где плиты расходятся друг от друга.
+                2. Подземные воды под действием высокой температуры должны резко вырваться наружу через разломы в земной коре (например, рифтовые зоны на дне океана, где плиты расходятся), образуя мощные шлейфы — столбы воды и пара, бьющие высоко в небо.
                 3. Под высоким давлением все эти органические вещества должны быстро оказаться погребены в земле.
 
                 ## Всемирный потоп
@@ -270,7 +270,7 @@ public static class ContentSeeder
                 For oil to be spread across the whole planet, several conditions have to be met:
 
                 1. The Earth must first have been full of organic matter — plants and living creatures.
-                2. Underground waters, driven by high temperature, must suddenly burst out to the surface, tearing open the Earth's crust and forming rifts — the rift zones on the ocean floor where tectonic plates move apart.
+                2. Underground waters, driven by high temperature, must suddenly burst out to the surface through fractures in the Earth's crust (such as the rift zones on the ocean floor where tectonic plates move apart), forming huge plumes — columns of water and steam shooting high into the sky.
                 3. Under high pressure, all that organic matter must be rapidly buried in the ground.
 
                 ## The worldwide Flood
