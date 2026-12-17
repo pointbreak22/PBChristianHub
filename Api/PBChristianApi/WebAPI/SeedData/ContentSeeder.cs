@@ -1683,7 +1683,7 @@ public static class ContentSeeder
 
                 Дети разбираются в началах учения Иисуса Христа. Это покаяние, вера в Бога, крещения, возложение рук, воскресение мёртвых и вечный суд (Евр. 6:1–2). На этом основании стоит всё христианство.
 
-                Это то самое «молоко», с которого начинают: «всякий, питаемый молоком, несведущ в слове правды, потому что он младенец» (Евр. 5:13). Подробнее — в статьях [[repentance|«Покаяние»]] и [[baptism|«Крещение»]].
+                Подробнее о них — в статьях [[repentance|«Покаяние»]] и [[baptism|«Крещение»]].
 
                 ## Второй уровень — отроки
 
@@ -1724,7 +1724,7 @@ public static class ContentSeeder
 
                 Children understand the elementary principles of the teaching of Jesus Christ: repentance, faith toward God, baptisms, the laying on of hands, the resurrection of the dead and eternal judgment (Hebrews 6:1–2). All of Christianity stands on this foundation.
 
-                This is the "milk" one starts with: "everyone who partakes only of milk is unskilled in the word of righteousness, for he is a babe" (Hebrews 5:13). More in [[repentance|"Repentance"]] and [[baptism|"Baptism"]].
+                More on them in [[repentance|"Repentance"]] and [[baptism|"Baptism"]].
 
                 ## Level two: young boys
 
