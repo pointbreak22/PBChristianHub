@@ -6,7 +6,7 @@ namespace WebAPI.SeedData;
 
 /// <summary>
 /// Starter categories and articles (a welcome article and the first real ones, based on the
-/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина", "Кто такие всадники апокалипсиса" and "Нейросеть и душа"), inserted only into an empty database so the
+/// author's videos "Что такое Библия", "Какая церковь правильная", "Как появилась нефть", "Шум Перлина", "Кто такие всадники апокалипсиса", "Нейросеть и душа" and "Model View Controller и строение человека"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -534,6 +534,80 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Нейросеть и душа". Draft, to be revised.
             VideoUrl = "https://youtube.com/shorts/b2ESFX2lALM",
             Tags = ["нейросеть", "душа", "искусственный интеллект", "neural network", "soul", "AI"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = programming.Id,
+            Slug = "model-view-controller-and-the-human-being",
+            TitleRu = "Model View Controller и строение человека",
+            TitleEn = "Model View Controller and the structure of a human being",
+            SummaryRu = "Шаблон MVC и человек: модель — душа, вид — тело, контроллер — дух человека или Дух Божий. От того, чей дух управляет, зависит внутреннее состояние.",
+            SummaryEn = "The MVC pattern and the human being: model — soul, view — body, controller — the human spirit or the Spirit of God. Whose spirit is in control shapes the inner state.",
+            BodyRu = """
+                **Model–View–Controller (MVC)** — шаблон программирования, который разделяет логику программы на три взаимосвязанных компонента. Удивительно, но по такому же шаблону устроен и сам человек: Писание говорит о нём как о единстве духа, души и тела (1 Фес. 5:23).
+
+                ![Схема: Model — душа, View — тело, Controller — дух человека или Дух Божий](/images/articles/mvc-human.ru.svg)
+
+                Это первая статья из цикла о MVC и человеке.
+
+                ## Model — душа
+
+                В модели хранятся все данные и особенности программы, и они могут постоянно меняться. По тому же принципу работает **душа**: в ней находятся все чувства и эмоции человека, и наше внутреннее состояние тоже всё время меняется.
+
+                ## View — тело
+
+                Вид (View) отвечает за отображение — внешнюю оболочку программы и её анимацию. Так же работает **тело**: оно взаимодействует с внешней средой, и именно его видят все вокруг.
+
+                ## Controller — дух
+
+                Контроллер обрабатывает информацию, которая приходит извне, и решает, что изменить в модели. В человеке эту роль выполняет **дух** — либо дух самого человека, либо Дух Божий. Именно он влияет на внутреннее состояние человека.
+
+                ## Чей дух управляет?
+
+                От того, какой «контроллер» стоит в человеке, зависит всё остальное:
+
+                - **Когда в человеке его собственный дух**, он полностью зависит от внешней среды и от норм морали, которые предлагает мир. Что пришло снаружи — то и определяет состояние души.
+                - **Когда в человеке Дух Божий**, он полностью зависит от Бога, а не от обстоятельств. «Все, водимые Духом Божиим, суть сыны Божии» (Рим. 8:14), и тогда в душе появляется «любовь, радость, мир, долготерпение, благость, милосердие, вера, кротость, воздержание» (Гал. 5:22–23).
+
+                Поэтому сказано: «Не сообразуйтесь с веком сим, но преобразуйтесь обновлением ума вашего» (Рим. 12:2). Важно не только то, что приходит к нам извне, но и то, кто обрабатывает эту информацию внутри.
+                """,
+            BodyEn = """
+                **Model–View–Controller (MVC)** is a programming pattern that splits a program's logic into three interconnected components. Remarkably, the human being is built on the same pattern: Scripture speaks of a person as a unity of spirit, soul and body (1 Thessalonians 5:23).
+
+                ![Diagram: Model — soul, View — body, Controller — the human spirit or the Spirit of God](/images/articles/mvc-human.en.svg)
+
+                This is the first article in a series on MVC and the human being.
+
+                ## Model — the soul
+
+                The model holds all of a program's data and characteristics, and they can change all the time. The **soul** works on the same principle: it holds all of a person's feelings and emotions, and our inner state keeps changing too.
+
+                ## View — the body
+
+                The view is responsible for what is displayed — the program's outer shell and its animation. The **body** works the same way: it interacts with the outside world, and it is what everyone around us sees.
+
+                ## Controller — the spirit
+
+                The controller processes information coming from outside and decides what to change in the model. In a person this role belongs to the **spirit** — either the person's own spirit or the Spirit of God. It is the spirit that shapes a person's inner state.
+
+                ## Whose spirit is in control?
+
+                Everything else depends on which "controller" is at work in a person:
+
+                - **When a person is led by their own spirit**, they depend entirely on their surroundings and on the moral standards the world offers. Whatever comes from outside determines the state of the soul.
+                - **When the Spirit of God is in a person**, they depend entirely on God rather than on circumstances. "For as many as are led by the Spirit of God, these are sons of God" (Romans 8:14), and then the soul bears "love, joy, peace, longsuffering, kindness, goodness, faithfulness, gentleness, self-control" (Galatians 5:22–23).
+
+                That is why it is written: "Do not be conformed to this world, but be transformed by the renewing of your mind" (Romans 12:2). What matters is not only what comes to us from outside, but also who processes that information within.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16). First of the MVC series.
+            VideoUrl = "https://youtube.com/shorts/Gz0n1AY6E6s",
+            Tags = ["mvc", "душа", "дух", "тело", "soul", "spirit", "body"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
