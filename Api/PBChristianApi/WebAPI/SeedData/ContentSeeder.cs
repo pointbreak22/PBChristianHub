@@ -319,6 +319,8 @@ public static class ContentSeeder
                 ## Как устоять
 
                 Избежать всего этого можно только через Слово Божие. Именно оно названо «мечом духовным» (Еф. 6:17) и «щитом веры», которым можно угасить все раскалённые стрелы лукавого (Еф. 6:16).
+
+                Продолжение: [[fifth-horseman|пятый всадник — как избежать смерти]].
                 """,
             BodyEn = """
                 In the sixth chapter of Revelation, as the Lamb opens the first four seals, four riders appear on horses of different colours (Revelation 6:1–8). Below is my understanding of whom they represent and where they can be recognised today.
@@ -342,6 +344,8 @@ public static class ContentSeeder
                 ## How to stand
 
                 The only way to escape all this is through the Word of God. It is called "the sword of the Spirit" (Ephesians 6:17), together with "the shield of faith" that extinguishes all the flaming arrows of the evil one (Ephesians 6:16).
+
+                Continued in [[fifth-horseman|the fifth horseman — how to escape death]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Кто такие всадники апокалипсиса".
             VideoUrl = "https://youtube.com/shorts/mIEesiTy0ek",
@@ -1057,6 +1061,75 @@ public static class ContentSeeder
                 new ArticleVideo { Url = "https://youtube.com/shorts/Gz0n1AY6E6s", TitleRu = "Model View Controller и строение человека (часть 1)", TitleEn = "Model View Controller and the structure of a human being (part 1)" },
             ],
             Tags = ["mvp", "mvc", "церковь", "Дух Святой", "programming", "church", "holy spirit"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = studies.Id,
+            Slug = "fifth-horseman",
+            TitleRu = "Пятый всадник: как избежать смерти",
+            TitleEn = "The fifth horseman: how to escape death",
+            SummaryRu = "Продолжение статьи о четырёх всадниках: всадник на белом коне из Откровения 19 — Верный и Истинный, у Которого ключи ада и смерти.",
+            SummaryEn = "A sequel to the four horsemen: the rider on the white horse in Revelation 19 — Faithful and True, who holds the keys of Hades and Death.",
+            BodyRu = """
+                Это продолжение статьи [[four-horsemen-of-the-apocalypse|«Кто такие всадники апокалипсиса»]]. Там речь шла о четырёх всадниках, которые несут обман, войну, любовь к деньгам и смерть. Но в Откровении есть и пятый всадник — и именно через Него можно избежать смерти.
+
+                ## Всадник на белом коне
+
+                «И увидел я отверстое небо, и вот конь белый, и сидящий на нём называется Верный и Истинный, Который праведно судит и воинствует. Очи у Него как пламень огненный, и на голове Его много диадим… Имя Ему: Слово Божие. И воинства небесные следовали за Ним на конях белых, облечённые в виссон белый и чистый» (Откр. 19:11–14).
+
+                Первый всадник тоже приходит на белом коне (Откр. 6:2), но это подделка. Настоящий Всадник — Верный и Истинный, и имя Ему — Слово Божие.
+
+                ## Кто Он
+
+                Он стал подобен людям и жил вместе с ними: «Слово стало плотью и обитало с нами» (Ин. 1:14), «сделавшись подобным человекам» (Флп. 2:7).
+
+                Он исцелял и воскрешал мёртвых (Мф. 11:5). Он учил о Своём Царстве, которое находится вне материи — «Царство Моё не от мира сего» (Ин. 18:36), — и о том, как избежать смерти и вечного суда: «слушающий слово Моё и верующий… имеет жизнь вечную, и на суд не приходит, но перешёл от смерти в жизнь» (Ин. 5:24).
+
+                ## Ключи ада и смерти
+
+                Его предали на распятие. Он умер на кресте и воскрес на третий день (1 Кор. 15:3–4), забрав ключи от ада и смерти: «был мёртв, и се, жив во веки веков… и имею ключи ада и смерти» (Откр. 1:18).
+
+                То есть у четвёртого всадника, Смерти, за которым следует ад (Откр. 6:8), есть Тот, Кто сильнее его и держит его ключи. Подробнее о том, как работает смерть, — в статье [[how-death-works-model-view-controller|«Как работает смерть»]].
+
+                ## Он оберегает Свою Церковь
+
+                После воскресения Он вознёсся на небо (Деян. 1:9) и оберегает Свою Церковь, которая следует за Ним: «создам Церковь Мою, и врата ада не одолеют её» (Мф. 16:18). А в последнее время Церковь будет восхищена к Нему: «мёртвые во Христе воскреснут прежде; потом мы, оставшиеся в живых, вместе с ними восхищены будем на облаках в сретение Господу» (1 Фес. 4:16–17).
+                """,
+            BodyEn = """
+                This continues the article [[four-horsemen-of-the-apocalypse|"Who are the four horsemen of the Apocalypse"]]. That article was about four riders who bring deception, war, the love of money and death. But Revelation has a fifth rider too — and it is through Him that death can be escaped.
+
+                ## The rider on the white horse
+
+                "Now I saw heaven opened, and behold, a white horse. And He who sat on him was called Faithful and True, and in righteousness He judges and makes war. His eyes were like a flame of fire, and on His head were many crowns… His name is called The Word of God. And the armies in heaven, clothed in fine linen, white and clean, followed Him on white horses" (Revelation 19:11–14).
+
+                The first rider also comes on a white horse (Revelation 6:2), but he is a counterfeit. The true Rider is Faithful and True, and His name is the Word of God.
+
+                ## Who He is
+
+                He became like people and lived among them: "the Word became flesh and dwelt among us" (John 1:14), "coming in the likeness of men" (Philippians 2:7).
+
+                He healed and raised the dead (Matthew 11:5). He taught about His Kingdom, which is beyond matter — "My kingdom is not of this world" (John 18:36) — and about how to escape death and eternal judgment: "he who hears My word and believes… has everlasting life, and shall not come into judgment, but has passed from death into life" (John 5:24).
+
+                ## The keys of Hades and Death
+
+                He was handed over to be crucified. He died on the cross and rose on the third day (1 Corinthians 15:3–4), taking the keys of Hades and Death: "I was dead, and behold, I am alive forevermore… And I have the keys of Hades and of Death" (Revelation 1:18).
+
+                So the fourth rider, Death, with Hades following him (Revelation 6:8), has Someone stronger than him who holds his keys. More on how death works in [[how-death-works-model-view-controller|"How death works"]].
+
+                ## He protects His Church
+
+                After the resurrection He ascended to heaven (Acts 1:9) and protects His Church, which follows Him: "I will build My church, and the gates of Hades shall not prevail against it" (Matthew 16:18). And in the last time the Church will be caught up to Him: "the dead in Christ will rise first. Then we who are alive and remain shall be caught up together with them in the clouds to meet the Lord" (1 Thessalonians 4:16–17).
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short).
+            VideoUrl = "https://youtube.com/shorts/omV_BhOY0gM",
+            Videos = [new ArticleVideo { Url = "https://youtube.com/shorts/mIEesiTy0ek", TitleRu = "Кто такие всадники апокалипсиса", TitleEn = "Who are the horsemen of the Apocalypse" }],
+            Tags = ["всадники апокалипсиса", "откровение", "смерть", "воскресение", "apocalypse", "revelation", "death", "resurrection"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
