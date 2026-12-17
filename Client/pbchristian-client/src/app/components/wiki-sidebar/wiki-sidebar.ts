@@ -4,7 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Icon } from '../icon/icon';
-import { CategoryNode } from '../../interfaces/content';
+import { ArticleLeaf, CategoryNode } from '../../interfaces/content';
 import { pick } from '../../shared/localized';
 import { stripLocale } from '../../shared/locale-path';
 import { CategoryStore } from '../../stores/category.store';
@@ -34,7 +34,7 @@ export class WikiSidebar {
   protected readonly locale = this.localeStore.locale;
   protected readonly prefix = this.localeStore.prefix;
   protected readonly home = this.localeStore.home;
-  protected readonly tree = this.categoryStore.tree;
+  protected readonly tree = this.categoryStore.publicTree;
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -45,13 +45,23 @@ export class WikiSidebar {
   );
 
   private readonly activeSlug = computed(() => stripLocale(this.url()).match(/^\/category\/([^/?#]+)/)?.[1] ?? null);
+  private readonly activeArticle = computed(() => stripLocale(this.url()).match(/^\/articles\/([^/?#]+)/)?.[1] ?? null);
 
-  /** Ids of expanded branches; reset to the active category's ancestors whenever the route changes. */
+  /** Ids of expanded branches; reset whenever the route changes to the path of the open category or article. */
   protected readonly expanded = linkedSignal<Set<string>>(() => {
     const slug = this.activeSlug();
-    const active = slug ? this.categoryStore.bySlug(slug) : undefined;
+    const article = this.activeArticle();
+    const active = slug ? this.categoryStore.bySlug(slug) : article ? this.categoryStore.categoryOfArticle(article) : undefined;
     return new Set(active?.path.map((node) => node.id) ?? []);
   });
+
+  protected hasBranch(node: CategoryNode): boolean {
+    return node.children.length > 0 || (node.articles?.length ?? 0) > 0;
+  }
+
+  protected articleTitle(article: ArticleLeaf): string {
+    return pick(article.titleEn, article.titleRu, this.locale());
+  }
 
   protected name(node: CategoryNode): string {
     return pick(node.nameEn, node.nameRu, this.locale());

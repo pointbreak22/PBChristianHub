@@ -14,6 +14,14 @@ export interface CategoryNode {
   /** Published articles in this category and all its subcategories. */
   articleCount: number;
   children: CategoryNode[];
+  /** Published articles directly in this category, oldest first (the sidebar tree's leaves). */
+  articles: ArticleLeaf[];
+}
+
+export interface ArticleLeaf {
+  slug: string;
+  titleEn: string;
+  titleRu: string;
 }
 
 export interface CategoryRef {

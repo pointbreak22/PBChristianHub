@@ -13,11 +13,11 @@
     </div>
   </header>
 
-  @if (entry.node.children.length) {
+  @if (visibleChildren(entry.node).length) {
     <section class="mt-8" aria-labelledby="subsections-heading">
       <h2 id="subsections-heading" class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">{{ t().category.subcategories }}</h2>
       <ul class="mt-3 flex flex-wrap gap-2">
-        @for (child of entry.node.children; track child.id) {
+        @for (child of visibleChildren(entry.node); track child.id) {
           <li>
             <a
               [routerLink]="prefix() + '/category/' + child.slug"

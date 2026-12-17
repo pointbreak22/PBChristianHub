@@ -13,6 +13,7 @@ public class GetCategoryTreeQueryHandler(ICategoryRepository categories, IArticl
     {
         var all = await categories.GetAllAsync(cancellationToken);
         var counts = await articles.CountPublishedByCategoryAsync(cancellationToken);
-        return CategoryTree.Build(all, counts);
+        var leaves = await articles.ListPublishedTitlesAsync(cancellationToken);
+        return CategoryTree.Build(all, counts, leaves);
     }
 }

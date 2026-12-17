@@ -19,6 +19,8 @@ public interface IArticleRepository
     Task<bool> AnyInCategoryAsync(Guid categoryId, CancellationToken cancellationToken);
     /// <summary>Published-article counts per category id (direct children only, not descendants).</summary>
     Task<Dictionary<Guid, int>> CountPublishedByCategoryAsync(CancellationToken cancellationToken);
+    /// <summary>Lightweight published articles for the sidebar tree: only Id, CategoryId, Slug, titles and dates are filled.</summary>
+    Task<List<Article>> ListPublishedTitlesAsync(CancellationToken cancellationToken);
 
     Task AddAsync(Article article, CancellationToken cancellationToken);
     /// <summary>Saves the article and, in the same transaction, the revision describing its previous state.</summary>

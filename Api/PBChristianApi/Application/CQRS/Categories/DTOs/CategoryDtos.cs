@@ -13,7 +13,12 @@ public record CategoryNodeDto(
     int SortOrder,
     /// <summary>Published articles directly in this category plus all of its descendants.</summary>
     int ArticleCount,
-    List<CategoryNodeDto> Children);
+    List<CategoryNodeDto> Children,
+    /// <summary>Published articles directly in this category, oldest first — the tree's leaves.</summary>
+    List<ArticleLeafDto> Articles);
+
+/// <summary>An article as a leaf of the sidebar tree.</summary>
+public record ArticleLeafDto(string Slug, string TitleEn, string TitleRu);
 
 public record SaveCategoryDto(
     Guid? ParentId,

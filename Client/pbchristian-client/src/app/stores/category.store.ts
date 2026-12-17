@@ -20,6 +20,18 @@ export class CategoryStore {
   private requested = false;
 
   readonly tree = this._tree.asReadonly();
+
+  /** The tree without empty sections, for public pages: a category shows up once it has articles. */
+  readonly publicTree = computed(() => {
+    const prune = (nodes: CategoryNode[]): CategoryNode[] =>
+      nodes.filter((node) => node.articleCount > 0).map((node) => ({ ...node, children: prune(node.children) }));
+    return prune(this._tree());
+  });
+
+  /** Slug of an article → the category that holds it. */
+  categoryOfArticle(slug: string): FlatCategory | undefined {
+    return this.flat().find((item) => item.node.articles?.some((article) => article.slug === slug));
+  }
   readonly loaded = this._loaded.asReadonly();
 
   /** Depth-first list with each node's ancestors, for lookups by slug and admin dropdowns. */

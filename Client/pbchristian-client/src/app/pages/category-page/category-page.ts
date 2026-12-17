@@ -117,4 +117,8 @@ export class CategoryPage {
   protected description(node: CategoryNode): string {
     return pick(node.descriptionEn, node.descriptionRu, this.locale());
   }
+
+  protected visibleChildren(node: CategoryNode): CategoryNode[] {
+    return node.children.filter((child) => child.articleCount > 0);
+  }
 }

@@ -23,7 +23,7 @@ export class Home {
   protected readonly t = this.localeStore.t;
   protected readonly locale = this.localeStore.locale;
   protected readonly prefix = this.localeStore.prefix;
-  protected readonly categories = inject(CategoryStore).tree;
+  protected readonly categories = inject(CategoryStore).publicTree;
   protected readonly latest = signal<ArticleSummary[] | undefined>(undefined);
 
   constructor() {

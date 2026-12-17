@@ -50,6 +50,20 @@ public class EfArticleRepository(ApplicationDbContext db) : IArticleRepository
         db.Articles.Where(x => x.IsPublished).GroupBy(x => x.CategoryId)
             .ToDictionaryAsync(g => g.Key, g => g.Count(), cancellationToken);
 
+    public Task<List<Article>> ListPublishedTitlesAsync(CancellationToken cancellationToken) =>
+        db.Articles.AsNoTracking().Where(x => x.IsPublished)
+            .Select(x => new Article
+            {
+                Id = x.Id,
+                CategoryId = x.CategoryId,
+                Slug = x.Slug,
+                TitleEn = x.TitleEn,
+                TitleRu = x.TitleRu,
+                CreatedAt = x.CreatedAt,
+                PublishedAt = x.PublishedAt,
+            })
+            .ToListAsync(cancellationToken);
+
     public async Task AddAsync(Article article, CancellationToken cancellationToken)
     {
         db.Articles.Add(article);

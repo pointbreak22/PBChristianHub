@@ -24,7 +24,7 @@
       @for (node of nodes; track node.id) {
         <li>
           <div class="group flex items-center gap-1">
-            @if (node.children.length) {
+            @if (hasBranch(node)) {
               <button
                 type="button"
                 class="flex h-6 w-6 shrink-0 items-center justify-center rounded text-faint-foreground hover:bg-surface-hover hover:text-foreground
@@ -54,8 +54,29 @@
               }
             </a>
           </div>
-          @if (node.children.length && expanded().has(node.id)) {
-            <ng-container *ngTemplateOutlet="branch; context: { $implicit: node.children, depth: depth + 1 }" />
+          @if (hasBranch(node) && expanded().has(node.id)) {
+            @if (node.children.length) {
+              <ng-container *ngTemplateOutlet="branch; context: { $implicit: node.children, depth: depth + 1 }" />
+            }
+            @if (node.articles?.length) {
+              <ul class="ml-4 mt-0.5 space-y-0.5 border-l border-border">
+                @for (article of node.articles; track article.slug) {
+                  <li>
+                    <a
+                      [routerLink]="prefix() + '/articles/' + article.slug"
+                      routerLinkActive="bg-surface-hover !text-foreground font-medium"
+                      class="ml-1 flex items-start gap-2 rounded-lg px-2 py-1 text-[13px] leading-snug text-muted-foreground hover:bg-surface-hover
+                             hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                      [attr.title]="articleTitle(article)"
+                      (click)="navigated.emit()"
+                    >
+                      <svg appIcon="file-text" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint-foreground"></svg>
+                      <span class="line-clamp-2">{{ articleTitle(article) }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
           }
         </li>
       }
