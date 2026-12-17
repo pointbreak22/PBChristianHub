@@ -20,26 +20,6 @@
         <p class="mt-6 rounded-xl border border-busy/40 bg-busy/10 px-4 py-3 text-sm text-foreground" role="note">{{ t().article.missingTranslation }}</p>
       }
 
-      @if (videoEmbed(); as embed) {
-        <section class="mt-6" [attr.aria-label]="t().article.video">
-          <div class="overflow-hidden rounded-2xl border border-border bg-surface" [class]="verticalVideo() ? 'aspect-[9/16] max-w-xs' : 'aspect-video'">
-            <iframe
-              [src]="embed"
-              [title]="title()"
-              class="h-full w-full"
-              loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </section>
-      } @else if (mainVideo(); as videoUrl) {
-        <a [href]="videoUrl" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">
-          <svg appIcon="play" class="h-4 w-4 text-accent2-500"></svg>{{ t().article.watchVideo }}
-        </a>
-      }
-
       @if (toc().length > 1) {
         <nav class="mt-6 rounded-xl border border-border bg-surface p-4 xl:hidden" [attr.aria-label]="t().article.contents">
           <p class="text-xs font-semibold uppercase tracking-wide text-faint-foreground">{{ t().article.contents }}</p>
@@ -52,6 +32,48 @@
       }
 
       <div class="article-body mt-8" [innerHTML]="bodyHtml()" (click)="onBodyClick($event)"></div>
+
+      @if (a.links.length) {
+        <section class="mt-12" aria-labelledby="links-heading">
+          <h2 id="links-heading" class="text-xl font-bold text-foreground">{{ t().article.links }}</h2>
+          <ul class="mt-4 space-y-3">
+            @for (link of a.links; track $index) {
+              <li class="flex gap-3">
+                <svg appIcon="link" class="mt-1 h-4 w-4 shrink-0 text-accent-500"></svg>
+                <div>
+                  <a [href]="link.url" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-accent-500/50 underline-offset-4 hover:decoration-accent-500">{{ linkTitle(link) }}</a>
+                  @if (linkNote(link)) {
+                    <p class="text-sm text-muted-foreground">{{ linkNote(link) }}</p>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (videoEmbed(); as embed) {
+        <section class="mt-12" aria-labelledby="video-heading">
+          <h2 id="video-heading" class="flex items-center gap-2 text-xl font-bold text-foreground">
+            <svg appIcon="play" class="h-5 w-5 text-accent2-500"></svg>{{ t().article.video }}
+          </h2>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-border bg-surface" [class]="verticalVideo() ? 'aspect-[9/16] max-w-xs' : 'aspect-video'">
+            <iframe
+              [src]="embed"
+              [title]="title()"
+              class="h-full w-full"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+      } @else if (mainVideo(); as videoUrl) {
+        <a [href]="videoUrl" target="_blank" rel="noopener" class="mt-12 inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-foreground hover:bg-surface-hover">
+          <svg appIcon="play" class="h-4 w-4 text-accent2-500"></svg>{{ t().article.watchVideo }}
+        </a>
+      }
 
       @if (moreVideos().length) {
         <section class="mt-12" aria-labelledby="videos-heading">
@@ -81,25 +103,6 @@
                     <svg appIcon="play" class="h-4 w-4 text-accent2-500"></svg>{{ video.title || t().article.watchVideo }}
                   </a>
                 }
-              </li>
-            }
-          </ul>
-        </section>
-      }
-
-      @if (a.links.length) {
-        <section class="mt-12" aria-labelledby="links-heading">
-          <h2 id="links-heading" class="text-xl font-bold text-foreground">{{ t().article.links }}</h2>
-          <ul class="mt-4 space-y-3">
-            @for (link of a.links; track $index) {
-              <li class="flex gap-3">
-                <svg appIcon="link" class="mt-1 h-4 w-4 shrink-0 text-accent-500"></svg>
-                <div>
-                  <a [href]="link.url" target="_blank" rel="noopener" class="font-medium text-foreground underline decoration-accent-500/50 underline-offset-4 hover:decoration-accent-500">{{ linkTitle(link) }}</a>
-                  @if (linkNote(link)) {
-                    <p class="text-sm text-muted-foreground">{{ linkNote(link) }}</p>
-                  }
-                </div>
               </li>
             }
           </ul>
