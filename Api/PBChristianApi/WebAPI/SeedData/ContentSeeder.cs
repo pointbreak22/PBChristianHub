@@ -6,7 +6,7 @@ namespace WebAPI.SeedData;
 
 /// <summary>
 /// Starter categories and articles (a welcome article and the first real ones, based on the
-/// author's videos "Что такое Библия" and "Какая церковь правильная"), inserted only into an empty database so the
+/// author's videos "Что такое Библия", "Какая церковь правильная" and "Как появилась нефть"), inserted only into an empty database so the
 /// skeleton has something to show. Everything here is editable/deletable in the admin panel.
 /// </summary>
 public static class ContentSeeder
@@ -224,6 +224,62 @@ public static class ContentSeeder
             // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Какая церковь правильная".
             VideoUrl = "https://youtube.com/shorts/JcYY4ntbIjY",
             Tags = ["церковь", "church"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = science.Id,
+            Slug = "how-oil-formed",
+            TitleRu = "Как появилась нефть",
+            TitleEn = "How oil came to be",
+            SummaryRu = "Нефть можно получить за несколько часов при высокой температуре и давлении. Почему её так много по всей Земле и при чём здесь всемирный потоп.",
+            SummaryEn = "Oil can be made in a few hours under high heat and pressure. Why there is so much of it all over the Earth, and what the worldwide Flood has to do with it.",
+            BodyRu = """
+                Нефть — горючее жидкое полезное ископаемое, сложная смесь различных веществ, основную часть которой составляют углеводороды. Из неё делают разные виды топлива, пластмассы и синтетические материалы, её используют даже в пищевой промышленности. Залегает нефть на глубине примерно от 1 до 6 км.
+
+                ## Как образуется нефть
+
+                Чтобы получить нефть, не нужны миллионы лет. В лабораторных опытах достаточно взять любые влажные органические вещества, нагреть их примерно до **350 °C** и выдержать под давлением около **250 бар** в течение нескольких часов (порядка **4 часов**).
+
+                ## Почему нефть есть по всей Земле
+
+                Чтобы нефть оказалась распространена по всей планете, нужно несколько условий:
+
+                1. Изначально Земля должна быть наполнена органическими веществами — растениями и живыми существами.
+                2. Подземные воды под действием высокой температуры должны резко вырваться наружу.
+                3. Под высоким давлением все эти органические вещества должны быстро оказаться погребены в земле.
+
+                ## Всемирный потоп
+
+                Именно такую картину описывает Библия: во время всемирного потопа «разверзлись все источники великой бездны» (Быт. 7:11), а воды покрыли всю землю (Быт. 7:19–20). Огромные массы органики были быстро погребены под осадками, а тепло и давление сделали остальное. Поэтому, по мысли автора, всемирный потоп — единственное объяснение того, как на Земле образовалось столько нефти.
+                """,
+            BodyEn = """
+                Oil (petroleum) is a flammable liquid mineral, a complex mixture of substances made up mostly of hydrocarbons. It is used to make many kinds of fuel, plastics and synthetic materials, and even in the food industry. Oil is found at depths of roughly 1 to 6 km.
+
+                ## How oil forms
+
+                Making oil does not require millions of years. In laboratory experiments it is enough to take any wet organic matter, heat it to about **350 °C** and keep it under a pressure of about **250 bar** for a few hours (around **4 hours**).
+
+                ## Why oil is found all over the Earth
+
+                For oil to be spread across the whole planet, several conditions have to be met:
+
+                1. The Earth must first have been full of organic matter — plants and living creatures.
+                2. Underground waters, driven by high temperature, must suddenly burst out to the surface.
+                3. Under high pressure, all that organic matter must be rapidly buried in the ground.
+
+                ## The worldwide Flood
+
+                This is exactly the picture the Bible describes: during the worldwide Flood "all the fountains of the great deep burst forth" (Genesis 7:11), and the waters covered the whole earth (Genesis 7:19–20). Huge masses of organic matter were quickly buried under sediment, and heat and pressure did the rest. That is why, in the author's view, the worldwide Flood is the only explanation for how so much oil formed on Earth.
+                """,
+            // From the author's YouTube channel (POINTBREAK, Shorts, 2024-11-16), "Как появилась нефть".
+            VideoUrl = "https://youtube.com/shorts/dX1JZkc7epQ",
+            Tags = ["нефть", "потоп", "oil", "flood"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
