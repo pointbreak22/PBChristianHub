@@ -1276,6 +1276,8 @@ public static class ContentSeeder
                 ## Почему мир не может принять Его
 
                 Мир «не видит Его и не знает Его». Контроллер сам по себе не виден — видно только то, что он выводит. Поэтому Духа узнаёт тот, в ком Он действует: «вы знаете Его, ибо Он с вами пребывает и в вас будет» (Ин. 14:17).
+
+                Продолжение: [[how-human-nature-changes-relationships|как меняется природа человека — отношения]].
                 """,
             BodyEn = """
                 This is the sixth part of the series and a follow-up to [[how-god-is-model-view-controller|the fifth]]. There the Model–View–Controller pattern described how God is. Here, one passage from the Gospel that this pattern explains well.
@@ -1315,10 +1317,110 @@ public static class ContentSeeder
                 ## Why the world cannot receive Him
 
                 The world "neither sees Him nor knows Him". A controller is not visible by itself; only what it brings out is seen. So the Spirit is known by the one in whom He works: "you know Him, for He dwells with you and will be in you" (John 14:17).
+
+                Continued in [[how-human-nature-changes-relationships|how human nature changes — relationships]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Diagrams: tools/diagrams/mvc_comforter.py.
             VideoUrl = "https://youtube.com/shorts/NKHM34Vyb4E",
             Tags = ["mvc", "Утешитель", "Дух Святой", "programming", "comforter", "holy spirit"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = mvc.Id,
+            Slug = "how-human-nature-changes-relationships",
+            TitleRu = "Как меняется природа человека, часть 1: отношения",
+            TitleEn = "How human nature changes, part 1: relationships",
+            SummaryRu = "Природа человека меняется через отношения и через адаптацию и формирование. Первая часть: как в отношениях дух одного человека передаётся другому — через шаблон Model–View–Controller.",
+            SummaryEn = "Human nature changes through relationships and through adaptation and formation. Part one: how in a relationship the spirit of one person passes to another, through the Model–View–Controller pattern.",
+            BodyRu = """
+                Это продолжение цикла о шаблоне Model–View–Controller. В [[another-comforter-model-view-controller|предыдущей части]] речь шла о том, как дух выводит наружу то, что в душе. Теперь — о том, как меняется сама природа человека.
+
+                Природа человека меняется двумя путями:
+
+                1. **Отношения.**
+                2. **Адаптация и формирование.**
+
+                Эта статья — о первом пути.
+
+                ## Что такое отношения
+
+                Отношения — это когда один человек взаимодействует с другим, и между ними передаётся внутренняя природа. Они становятся как одно целое.
+
+                Библия говорит об этом прямо: «оставит человек отца своего и мать свою и прилепится к жене своей; и будут одна плоть» (Быт. 2:24).
+
+                ## Как это работает
+
+                Человек состоит из духа, души и тела (1 Фес. 5:23). В шаблоне:
+
+                - **Model** — душа: чувства, эмоции, характер;
+                - **View** — тело: то, как человек отображается;
+                - **Controller** — дух.
+
+                Возьмём двух людей, например Ромео и Джульетту. Когда один человек взаимодействует с другим, у него открывается доступ к внутренней природе другого, и в нём образуется дух другого человека. Теперь в его контроллере не только свой дух, но и дух того, с кем он связан.
+
+                Дальше всё идёт по шаблону. В зависимости от того, какой дух в человеке, меняется его душа — чувства, эмоции, характер. А в зависимости от души меняется и отображение человека: то, как он выглядит, говорит и поступает.
+
+                И это работает в обе стороны. Когда второй человек взаимодействует с первым, в него так же передаётся дух первого.
+
+                ![Схема: Ромео и Джульетта как два проекта с папками Controller (дух), Model (душа) и View (отображение); через общение JulietController попадает в папку Controller у Ромео](/images/articles/mvc-relations.ru.svg)
+
+                На схеме это видно как в коде: у Ромео в папке Controller рядом с его собственным RomeoController появляется JulietController — дух Джульетты. И уже он влияет на то, что происходит в его душе и как он отображается.
+
+                ## Что из этого следует
+
+                Раз дух передаётся, то не всё равно, с кем человек связан. «Общающийся с мудрыми будет мудр, а кто дружит с глупыми, развратится» (Притч. 13:20); «худые сообщества развращают добрые нравы» (1 Кор. 15:33).
+
+                Павел показывает то же самое с двух сторон: «совокупляющийся с блудницею становится одно тело с нею», а «соединяющийся с Господом есть один дух с Господом» (1 Кор. 6:16–17). Отношения с Богом работают по тому же шаблону: Его Дух приходит в человека и меняет его природу — об этом в [[how-god-is-model-view-controller|пятой части]].
+                """,
+            BodyEn = """
+                This continues the series on the Model–View–Controller pattern. [[another-comforter-model-view-controller|The previous part]] was about how the spirit brings out what is in the soul. Now, about how a person's very nature changes.
+
+                A person's nature changes in two ways:
+
+                1. **Relationships.**
+                2. **Adaptation and formation.**
+
+                This article is about the first one.
+
+                ## What relationships are
+
+                A relationship is when one person interacts with another, and their inner nature passes between them. They become like one whole.
+
+                The Bible says it plainly: "a man shall leave his father and mother and be joined to his wife, and they shall become one flesh" (Genesis 2:24).
+
+                ## How it works
+
+                A person consists of spirit, soul and body (1 Thessalonians 5:23). In the pattern:
+
+                - **Model** — the soul: feelings, emotions, character;
+                - **View** — the body: how the person is displayed;
+                - **Controller** — the spirit.
+
+                Take two people, for example Romeo and Juliet. When one interacts with the other, they gain access to the other's inner nature, and the other person's spirit forms in them. Now their controller holds not only their own spirit but also the spirit of the one they are joined to.
+
+                From there everything follows the pattern. Depending on what spirit is in a person, their soul changes: feelings, emotions, character. And depending on the soul, the person's display changes too: how they look, speak and act.
+
+                And it works both ways. When the second person interacts with the first, the spirit of the first passes into them in the same way.
+
+                ![Diagram: Romeo and Juliet as two projects with Controller (spirit), Model (soul) and View (display) folders; through contact JulietController ends up in Romeo's Controller folder](/images/articles/mvc-relations.en.svg)
+
+                The diagram shows it as in code: in Romeo's Controller folder, next to his own RomeoController, a JulietController appears: Juliet's spirit. And it now affects what happens in his soul and how he is displayed.
+
+                ## What follows from this
+
+                Since the spirit passes on, it matters whom a person is joined to. "He who walks with wise men will be wise, but the companion of fools will be destroyed" (Proverbs 13:20); "evil company corrupts good habits" (1 Corinthians 15:33).
+
+                Paul shows the same from two sides: "he who is joined to a harlot is one body with her", and "he who is joined to the Lord is one spirit with Him" (1 Corinthians 6:16–17). A relationship with God works by the same pattern: His Spirit comes into a person and changes their nature, as described in [[how-god-is-model-view-controller|part five]].
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Diagram: tools/diagrams/mvc_relations.py.
+            VideoUrl = "https://youtube.com/shorts/G-GLzH8wSVE",
+            Tags = ["mvc", "отношения", "природа человека", "programming", "relationships", "human nature"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
