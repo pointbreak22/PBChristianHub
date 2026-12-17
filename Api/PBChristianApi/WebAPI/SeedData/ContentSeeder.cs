@@ -1540,6 +1540,8 @@ public static class ContentSeeder
                 ## Зачем покаяние
 
                 Чтобы приобрести доброе сердце, как раз и работает покаяние: человек оборачивается от мёртвых дел — от гордости, безразличия, зависимости от обстоятельств, жадности — и обращается с верой к Богу.
+
+                Покаяние — первый шаг и в крещении: об этом в статье [[baptism|«Крещение»]].
                 """,
             BodyEn = """
                 Repentance is turning away from dead works and faith toward God. That is exactly how it is named among the foundations of the teaching: "leaving the discussion of the elementary principles of Christ, let us go on to perfection, not laying again the foundation of repentance from dead works and of faith toward God" (Hebrews 6:1).
@@ -1571,10 +1573,88 @@ public static class ContentSeeder
                 ## Why repentance
 
                 Repentance is exactly what works to gain a good heart: a person turns away from dead works (pride, indifference, dependence on circumstances, greed) and turns with faith to God.
+
+                Repentance is also the first step of baptism: see [[baptism|"Baptism"]].
                 """,
             // From the author's YouTube channel (POINTBREAK, Short). Matthew / 1 Corinthians refs as shown on screen in the video.
             VideoUrl = "https://youtube.com/shorts/ZWb9UwveW2o",
             Tags = ["покаяние", "сердце", "притча о сеятеле", "repentance", "heart", "parable of the sower"],
+            IsPublished = true,
+            CreatedAt = now,
+            UpdatedAt = now,
+            PublishedAt = now,
+        });
+
+        db.Articles.Add(new Article
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = foundations.Id,
+            Slug = "baptism",
+            TitleRu = "Крещение",
+            TitleEn = "Baptism",
+            SummaryRu = "Крещение — погружение, при котором человек становится подобным тому, в кого погружается. Три этапа крещения в Бога: в Отца, в Сына и в Духа.",
+            SummaryEn = "Baptism is immersion in which a person becomes like the one they are immersed into. The three stages of baptism into God: into the Father, the Son and the Spirit.",
+            BodyRu = """
+                Крещение — это погружение во что-либо или в кого-либо. При этом тот, кого погружают, становится подобным тому, в кого он погружается.
+
+                Чтобы быть крещённым в Бога, нужно пройти три этапа, и именно в таком порядке (Мф. 28:19, Деян. 2:38, Деян. 19:3–6).
+
+                ## Первый — крещение в Отца
+
+                Это крещение **в любовь** (Мф. 22:37, Мк. 12:27, 1 Ин. 4:8, 16) и крещение **в покаяние** (Деян. 19:4).
+
+                Покаяние — это обращение от мёртвых дел и вера в Бога (Евр. 6:1). Подробнее о нём — в статье [[repentance|«Покаяние»]].
+
+                При этом свой дух сменяется на Дух Божий, и происходит рождение свыше (Ин. 20:22, Ин. 3:3).
+
+                ## Второй — крещение в Сына
+
+                Это крещение в Иисуса Христа и в Его Слово (Деян. 19:5, Откр. 19:13).
+
+                Оно начинается с водного крещения: старая греховная природа уходит, и душа обновляется (Деян. 2:38). А дальше она продолжает обновляться через причастие (Мф. 26:26–28).
+
+                ## Третий — крещение в Духа
+
+                Это принятие дара Духа Святого и Его силы (Деян. 2:38, Деян. 1:8). При этом появляются новые возможности: дары исцеления, иные языки и другие дары, предназначенные для строительства церкви (1 Кор. 12:4–10). О том, как Бог строит Церковь, — в статье [[what-church-god-builds-model-view-presenter|«Какую церковь строит Бог»]].
+
+                ## Итог
+
+                Получается, чтобы быть крещённым в Бога, нужно, чтобы сначала было покаяние, потом наполнение Божьим словом, и чтобы человек был частью церкви.
+
+                И каждый может спокойно, для себя, задать себе вопрос: а во что или в кого я крещён?
+                """,
+            BodyEn = """
+                Baptism is immersion into something or someone. The one who is immersed becomes like the one into whom they are immersed.
+
+                To be baptized into God, a person goes through three stages, and in exactly this order (Matthew 28:19, Acts 2:38, Acts 19:3–6).
+
+                ## First: baptism into the Father
+
+                This is baptism **into love** (Matthew 22:37, Mark 12:27, 1 John 4:8, 16) and baptism **into repentance** (Acts 19:4).
+
+                Repentance is turning from dead works and faith toward God (Hebrews 6:1). More on it in [[repentance|"Repentance"]].
+
+                Here one's own spirit is exchanged for the Spirit of God, and the new birth from above takes place (John 20:22, John 3:3).
+
+                ## Second: baptism into the Son
+
+                This is baptism into Jesus Christ and into His Word (Acts 19:5, Revelation 19:13).
+
+                It begins with water baptism: the old sinful nature goes away and the soul is renewed (Acts 2:38). And after that it keeps being renewed through communion (Matthew 26:26–28).
+
+                ## Third: baptism into the Spirit
+
+                This is receiving the gift of the Holy Spirit and His power (Acts 2:38, Acts 1:8). New abilities appear: gifts of healing, other tongues and other gifts meant for building the church (1 Corinthians 12:4–10). How God builds the Church is covered in [[what-church-god-builds-model-view-presenter|"What church God builds"]].
+
+                ## Summary
+
+                So, to be baptized into God, there first has to be repentance, then being filled with God's word, and being part of the church.
+
+                And anyone can calmly ask themselves: into what, or into whom, am I baptized?
+                """,
+            // From the author's YouTube channel (POINTBREAK, Short). Scripture refs exactly as shown on screen in the video.
+            VideoUrl = "https://youtube.com/shorts/k8UYqwlvom4",
+            Tags = ["крещение", "покаяние", "Дух Святой", "baptism", "repentance", "holy spirit"],
             IsPublished = true,
             CreatedAt = now,
             UpdatedAt = now,
