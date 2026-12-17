@@ -428,31 +428,41 @@ public static class ContentSeeder
             SummaryRu = "Нейросеть выбирает и расставляет приоритеты — как душа человека. Чем они похожи, чем отличаются и что из этого следует о Создателе.",
             SummaryEn = "A neural network chooses and sets priorities — like the human soul. How they are alike, how they differ, and what that says about the Creator.",
             BodyRu = """
-                **Нейронная сеть** — компьютерная технология, на которой строится искусственный интеллект. Она работает на основе выбора и приоритетов: шаг за шагом взвешивает варианты, пока не придёт к определённому результату.
+                **Нейронная сеть** — компьютерная технология, на которой строится искусственный интеллект. Она работает на основе выбора и приоритетов: шаг за шагом взвешивает варианты, пока не придёт к определённому результату. Чтобы понять, чем нейросеть похожа на человека, полезно посмотреть на компьютер целиком.
 
-                ## Образец для нейросети
+                ## Аналогия: компьютер и человек
 
-                Создатели нейросетей с самого начала брали за образец человека — то, как мы воспринимаем, выбираем и учимся. В человеке эту способность выбирать и расставлять приоритеты во всех задачах, которые ведут к результату, несёт **душа**.
+                Это не буквальное сравнение, а образ, который помогает увидеть сходство замысла:
 
-                ## Как нейросеть «расставляет приоритеты»
+                | Компьютер | Человек |
+                |---|---|
+                | **Электричество** — без него железо мёртвое | **Душа** — дыхание жизни, благодаря которому мы живём |
+                | **Процессор** — выполняет вычисления | **Мозг** — обрабатывает то, что мы воспринимаем |
+                | **Нейросеть** — связи, которые складываются в комбинации и выбирают результат | **Нейроны** — связи, через которые мы выбираем и расставляем приоритеты |
 
-                Внутри нейросети — множество связей, у каждой из которых есть свой **вес**, то есть приоритет. Сигнал проходит через сеть, и чем больше вес связи, тем сильнее она влияет на итоговое решение. Во время обучения веса подстраиваются под примеры, которые дал разработчик, — и сеть постепенно начинает выбирать «правильно» в его понимании.
+                Компьютер без электричества — просто набор деталей. Так же и «тело без духа мертво» (Иак. 2:26).
 
-                Похоже устроен и человек: то, чем мы наполняем свою душу, со временем становится нашими приоритетами. Поэтому Писание говорит: «Больше всего хранимого храни сердце твоё, потому что из него источники жизни» (Притч. 4:23).
+                ## Нейроны — посредник между знанием и делом
+
+                Между тем, что мы знаем и помним, и тем, что видно снаружи — нашими словами и поступками, — есть слой посередине. Он берёт то, что накоплено внутри, взвешивает, расставляет приоритеты и решает, что в итоге проявится. Эту роль и выполняют нейроны.
+
+                Внутри нейросети множество связей, и у каждой свой **вес**, то есть приоритет. Во время обучения веса подстраиваются под примеры, и сеть начинает выбирать так, как её научили.
+
+                Похоже и у человека: то, чем мы наполняем себя, со временем становится нашими приоритетами, а они определяют, что проявится в словах и поступках. Поэтому Писание говорит: «Больше всего хранимого храни сердце твоё, потому что из него источники жизни» (Притч. 4:23).
 
                 ## Душа — дыхание жизни
 
-                Душа — это дыхание жизни, благодаря которому мы живём: «И создал Господь Бог человека из праха земного, и вдунул в лице его дыхание жизни, и стал человек душою живою» (Быт. 2:7). Она имеет доступ к духовному измерению.
+                Душа — это дыхание жизни: «И создал Господь Бог человека из праха земного, и вдунул в лице его дыхание жизни, и стал человек душою живою» (Быт. 2:7). Она имеет доступ к духовному измерению.
 
                 Как и нейросеть, душа не может возникнуть сама по себе. Её невозможно собрать из материи — она передаётся только через естественное рождение. Отсюда вывод: душа, как и нейросеть, была кем-то спроектирована.
 
                 ## В чём разница
 
-                Сходство есть, но есть и принципиальная разница:
+                Аналогия помогает, но у неё есть предел:
 
-                - нейросеть только вычисляет — в ней нет жизни, а душа живёт;
+                - в компьютере электричество — просто энергия, а душа живая;
                 - нейросеть выбирает так, как её обучили, а человеку Бог дал свободу выбора: «Жизнь и смерть предложил я тебе… избери жизнь» (Втор. 30:19);
-                - нейросеть служит задаче, которую поставил разработчик, а душа сама решает, кому служить.
+                - нейросеть служит задаче, которую поставил разработчик, а человек сам решает, кому служить.
 
                 ## Куда вы вкладываете свою душу?
 
@@ -461,31 +471,41 @@ public static class ContentSeeder
                 Создатель изначально задумал нашу жизнь без распрей и разногласий, без болезней и проклятий, без войн и разрушений — и обещает такую жизнь, где «не будет уже ни смерти, ни плача, ни вопля, ни болезни» (Откр. 21:4). Познайте Создателя, чтобы получить то, что Он для вас запланировал.
                 """,
             BodyEn = """
-                A **neural network** is the computer technology on which artificial intelligence is built. It works by choice and priority: step by step it weighs the options until it arrives at a particular result.
+                A **neural network** is the computer technology on which artificial intelligence is built. It works by choice and priority: step by step it weighs the options until it arrives at a particular result. To see how a neural network resembles a human being, it helps to look at the computer as a whole.
 
-                ## The model for the neural network
+                ## An analogy: the computer and the human being
 
-                From the very beginning, the creators of neural networks took the human being as their model — the way we perceive, choose and learn. In a human being, the ability to choose and to set priorities in every task that leads to a result belongs to the **soul**.
+                This is not a literal comparison but an image that helps us see a similarity of design:
 
-                ## How a neural network "sets priorities"
+                | Computer | Human being |
+                |---|---|
+                | **Electricity** — without it the hardware is dead | **The soul** — the breath of life by which we live |
+                | **Processor** — carries out the computation | **Brain** — processes what we perceive |
+                | **Neural network** — connections that form combinations and choose a result | **Neurons** — connections through which we choose and set priorities |
 
-                Inside a neural network there are a great many connections, each with its own **weight** — its priority. A signal passes through the network, and the larger a connection's weight, the more it influences the final decision. During training the weights adjust to the examples the developer provides, and the network gradually learns to choose "correctly" as its developer understands it.
+                A computer without electricity is just a set of parts. In the same way, "the body without the spirit is dead" (James 2:26).
 
-                People work in a similar way: whatever we fill our soul with becomes, over time, our priorities. That is why Scripture says: "Keep your heart with all diligence, for out of it spring the issues of life" (Proverbs 4:23).
+                ## Neurons — the go-between of knowing and doing
+
+                Between what we know and remember and what is visible from outside — our words and actions — there is a layer in the middle. It takes what has been stored inside, weighs it, sets priorities and decides what will finally show. That is the role the neurons play.
+
+                Inside a neural network there are many connections, each with its own **weight** — its priority. During training the weights adjust to the examples, and the network learns to choose the way it was taught.
+
+                People are similar: whatever we fill ourselves with becomes, over time, our priorities, and those decide what shows in our words and actions. That is why Scripture says: "Keep your heart with all diligence, for out of it spring the issues of life" (Proverbs 4:23).
 
                 ## The soul — the breath of life
 
-                The soul is the breath of life by which we live: "And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul" (Genesis 2:7). It has access to the spiritual dimension.
+                The soul is the breath of life: "And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul" (Genesis 2:7). It has access to the spiritual dimension.
 
                 Like a neural network, the soul cannot come into being by itself. It cannot be assembled from matter — it is passed on only through natural birth. From this we can conclude that the soul, like a neural network, was designed by someone.
 
                 ## The difference
 
-                There is a likeness, but there is also a fundamental difference:
+                The analogy helps, but it has its limits:
 
-                - a neural network only computes — there is no life in it, whereas the soul lives;
+                - in a computer electricity is just energy, whereas the soul is alive;
                 - a neural network chooses the way it was trained, whereas God gave people freedom of choice: "I have set before you life and death… therefore choose life" (Deuteronomy 30:19);
-                - a neural network serves the task its developer set, whereas the soul decides for itself whom to serve.
+                - a neural network serves the task its developer set, whereas a person decides for himself whom to serve.
 
                 ## Where do you invest your soul?
 
