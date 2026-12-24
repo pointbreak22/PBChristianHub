@@ -334,6 +334,94 @@
   }
 }
 
+/* ---------- "Alive" home blocks: entrance, hover lift, per-icon idle motion ---------- */
+
+/* Cards fade up one after another; the delay comes from --i (index) set in the template. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+
+/* Hover lift (desktop only: phones keep the idle motion below instead). */
+.lift {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s ease, box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--color-accent-500) 35%, transparent);
+  }
+}
+
+/* Icon tile: a soft halo that breathes; each card starts at its own phase. */
+@keyframes halo {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent-500) 0%, transparent); }
+  50% { box-shadow: 0 0 18px 2px color-mix(in oklab, var(--color-accent-500) 28%, transparent); }
+}
+.icon-tile {
+  animation: halo 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .lift:hover .icon-tile { transform: scale(1.08) rotate(-4deg); }
+}
+
+/* Each section icon has its own small motion. */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes code-blink {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  45% { transform: scaleX(0.82); opacity: 0.75; }
+  55% { transform: scaleX(1.08); opacity: 1; }
+}
+@keyframes page-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-3deg); }
+}
+@keyframes cross-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 5px var(--color-accent-400)); }
+}
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes layers-stack {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-1px) scaleY(0.9); }
+}
+.icon-live { transform-origin: 50% 50%; }
+.icon-live--atom { animation: spin-slow 14s linear infinite; }
+.icon-live--code { animation: code-blink 3.2s ease-in-out infinite; }
+.icon-live--book { animation: page-float 4.5s ease-in-out infinite; }
+.icon-live--cross { animation: cross-glow 4s ease-in-out infinite; }
+.icon-live--leaf { animation: leaf-sway 5s ease-in-out infinite; transform-origin: 50% 90%; }
+.icon-live--layers { animation: layers-stack 3.6s ease-in-out infinite; }
+
+/* Hero: a third, slower glow in the middle and a faint light passing over the grid. */
+@keyframes grid-sweep {
+  0% { transform: translateX(-60%); }
+  100% { transform: translateX(160%); }
+}
+.grid-sweep {
+  background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--color-accent-400) 7%, transparent) 50%, transparent 70%);
+  animation: grid-sweep 14s ease-in-out infinite 2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .icon-tile, .icon-live, .grid-sweep {
+    animation: none;
+  }
+  .lift, .lift:hover, .lift:hover .icon-tile {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ---------- Premium finish ---------- */
 
 /* Card surface with depth: soft top-down gradient, 1px inner top highlight, layered shadow. */

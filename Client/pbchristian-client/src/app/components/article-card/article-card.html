@@ -1,4 +1,4 @@
-<article class="card-glow surface-card group relative flex h-full flex-col rounded-2xl border border-border p-5 transition hover:border-border-strong">
+<article class="lift card-glow surface-card group relative flex h-full flex-col rounded-2xl border border-border p-5 hover:border-border-strong">
   <div class="flex items-center gap-2 text-xs text-faint-foreground">
     @if (category(); as c) {
       <a [routerLink]="prefix() + '/category/' + c.slug" class="relative z-10 rounded font-medium text-accent-500 hover:underline">{{ c.name }}</a>

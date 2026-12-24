@@ -2,6 +2,8 @@
   <div aria-hidden="true" class="bg-grid-edges absolute inset-0 -z-10"></div>
   <div aria-hidden="true" class="aurora-a absolute -left-24 -top-24 -z-10 h-72 w-72 rounded-full bg-accent-500/20 blur-3xl"></div>
   <div aria-hidden="true" class="aurora-b absolute -bottom-24 right-0 -z-10 h-72 w-72 rounded-full bg-accent2-500/20 blur-3xl"></div>
+  <div aria-hidden="true" class="aurora-c absolute left-1/2 top-1/3 -z-10 h-56 w-56 rounded-full bg-accent-500/10 blur-3xl"></div>
+  <div aria-hidden="true" class="grid-sweep pointer-events-none absolute inset-0 -z-10"></div>
 
   <p class="text-gradient-animated text-sm font-semibold uppercase tracking-[0.18em]">{{ t().home.eyebrow }}</p>
   <h1 class="mt-4 max-w-3xl text-3xl font-extrabold leading-tight text-foreground sm:text-5xl">{{ t().home.title }}</h1>
@@ -11,15 +13,15 @@
 <section class="mt-12" aria-labelledby="sections-heading">
   <h2 id="sections-heading" class="text-xl font-bold text-foreground sm:text-2xl">{{ t().home.sectionsHeading }}</h2>
   <ul class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-    @for (node of categories(); track node.id) {
-      <li>
+    @for (node of categories(); track node.id; let i = $index) {
+      <li class="rise-in" [style.--i]="i">
         <a
           [routerLink]="prefix() + '/category/' + node.slug"
-          class="card-glow surface-card relative flex h-full flex-col rounded-2xl border border-border p-5 transition hover:border-border-strong
+          class="lift card-glow surface-card relative flex h-full flex-col rounded-2xl border border-border p-5 hover:border-border-strong
                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
         >
-          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500">
-            <svg [appIcon]="node.icon" class="h-5 w-5"></svg>
+          <span class="icon-tile flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/10 text-accent-500" [style.--i]="i">
+            <svg [appIcon]="node.icon" class="icon-live icon-live--{{ node.icon }} h-5 w-5"></svg>
           </span>
           <span class="mt-4 font-display text-base font-semibold text-foreground">{{ name(node) }}</span>
           @if (description(node)) {
@@ -37,8 +39,8 @@
   @if (latest(); as items) {
     @if (items.length) {
       <ul class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        @for (article of items; track article.id) {
-          <li><app-article-card [article]="article" /></li>
+        @for (article of items; track article.id; let i = $index) {
+          <li class="rise-in" [style.--i]="i + 2"><app-article-card [article]="article" /></li>
         }
       </ul>
     } @else {
