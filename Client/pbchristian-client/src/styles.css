@@ -359,8 +359,14 @@
 
 /* Icon tile: its background brightens a little and back; each card starts at its own phase. */
 @keyframes halo {
-  0%, 100% { background-color: color-mix(in oklab, var(--color-accent-500) 10%, transparent); }
-  50% { background-color: color-mix(in oklab, var(--color-accent-500) 17%, transparent); }
+  0%, 100% {
+    background-color: color-mix(in oklab, var(--color-accent-500) 10%, transparent);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    background-color: color-mix(in oklab, var(--color-accent-500) 17%, transparent);
+    box-shadow: 0 0 8px 0 color-mix(in oklab, var(--color-accent-500) 12%, transparent);
+  }
 }
 .icon-tile {
   animation: halo 5s ease-in-out infinite;
