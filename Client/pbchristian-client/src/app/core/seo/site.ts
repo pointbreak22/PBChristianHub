@@ -4,7 +4,7 @@
 // allowedHosts in angular.json.
 export const SITE_URL = 'https://pbchristianhub.com';
 export const SITE_NAME = 'PBChristian Hub';
-export const SITE_LOGO = `${SITE_URL}/logo.svg`;
+export const SITE_LOGO = `${SITE_URL}/logo.png`;
 /**
  * Default link-preview picture. TODO: add 1200×630 public/og-ru.png and og-en.png (like
  * pointcraftaws) — until then the logo is used.
