@@ -357,10 +357,10 @@
   }
 }
 
-/* Icon tile: a soft halo that breathes; each card starts at its own phase. */
+/* Icon tile: its background brightens a little and back; each card starts at its own phase. */
 @keyframes halo {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent-500) 0%, transparent); }
-  50% { box-shadow: 0 0 18px 2px color-mix(in oklab, var(--color-accent-500) 28%, transparent); }
+  0%, 100% { background-color: color-mix(in oklab, var(--color-accent-500) 10%, transparent); }
+  50% { background-color: color-mix(in oklab, var(--color-accent-500) 17%, transparent); }
 }
 .icon-tile {
   animation: halo 5s ease-in-out infinite;
@@ -384,7 +384,7 @@
 }
 @keyframes cross-glow {
   0%, 100% { filter: drop-shadow(0 0 0 transparent); }
-  50% { filter: drop-shadow(0 0 5px var(--color-accent-400)); }
+  50% { filter: drop-shadow(0 0 1.5px color-mix(in oklab, var(--color-accent-400) 60%, transparent)); }
 }
 @keyframes leaf-sway {
   0%, 100% { transform: rotate(-6deg); }
