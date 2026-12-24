@@ -22,11 +22,11 @@ public static class ContentSeeder
         };
 
         var science = Cat("bible-and-science", "atom", "Библия и наука", "Bible & Science",
-            "Где Писание пересекается с естественными науками.", "Where Scripture meets the natural sciences.", 1);
+            "Где Писание пересекается с естественными науками.", "Where Scripture meets the natural sciences.", 2);
         var programming = Cat("bible-and-programming", "code", "Библия и программирование", "Bible & Programming",
-            "Библия через понятия программирования.", "The Bible through programming concepts.", 2);
+            "Библия через понятия программирования.", "The Bible through programming concepts.", 3);
         var studies = Cat("text-studies", "book", "Изучение текста", "Text studies",
-            "Толкование, переводы и языки оригинала.", "Interpretation, translations and the original languages.", 3);
+            "Толкование, переводы и языки оригинала.", "Interpretation, translations and the original languages.", 1);
 
         // Only sections that have articles; empty ones are added in the admin panel once content appears.
         var mvc = Cat("model-view-controller", "layers", "Шаблон Model View Controller", "Model View Controller pattern",
